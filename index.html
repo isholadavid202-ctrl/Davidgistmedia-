@@ -305,8 +305,8 @@
       #theme-toggle-btn{order:3}
     }
   </style>
-  <link rel="stylesheet" href="cnn-theme.css?v=4">
-</head><body>
+</head>
+<body>
 
   <!-- Splash screen -->
   <script src="js/splash.js?v=8"></script>
@@ -451,7 +451,9 @@
     }
   </script>
 
-  <script src="js/live-banner.js?v=1"></script><!-- The homepage, drawn in the same style as the Sport page -->
+  <script src="js/live-banner.js?v=1"></script>
+
+  <!-- The homepage, drawn in the same style as the Sport page -->
   <script>
     (function () {
       var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
@@ -631,7 +633,9 @@
         }
         return '<a class="lead lead-story' + (multi ? ' lead-multi' : '') + '" ' + href(a) + '>' + media +
           caption + '<h2>' + escapeHtml(a.title) + '</h2>' + tail + '</a>';
-      }/* makes the slideshow move by itself, shows the 1/3 counter, and plays videos when tapped */
+      }
+
+      /* makes the slideshow move by itself, shows the 1/3 counter, and plays videos when tapped */
       function wireLead(root) {
         if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
         root.querySelectorAll(".lead").forEach(function (card) {
