@@ -1,0 +1,143 @@
+/* =========================================================
+   Davidgistmedia — CNN-style theme
+   Load this LAST in <head> on every page, after all other CSS:
+   <link rel="stylesheet" href="cnn-theme.css?v=1">
+   ========================================================= */
+
+:root{
+  --cn-red:#cc0000;
+  --cn-black:#0c0c0c;
+  --cn-band:#f1f1f1;
+  --cn-sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --cn-serif:"Noto Serif",Georgia,"Times New Roman",serif;
+  --font:var(--cn-sans);
+  --dg-accent:var(--cn-black);
+  --red:var(--cn-black);
+  --ink:#0c0c0c;
+  --line:#e6e6e6;
+  --muted:#5f5f5f;
+  --card:#f6f6f6;
+}
+html[data-theme="dark"]{
+  --cn-band:#1c1c1c; --ink:#f2f2f2; --line:#2b2b2b; --muted:#a8a8a8; --card:#171717;
+  --cn-black:#f2f2f2;
+}
+body{font-family:var(--cn-sans);line-height:1.35;-webkit-font-smoothing:antialiased}
+
+/* ---------- Header: white bar, menu left, red logo, thick black rule ---------- */
+.sp-util{background:var(--bg,#fff);border-bottom:0}
+.sp-util .in,.sp-util .hd-in{padding:6px 16px 0;font-size:.72rem;color:var(--muted);justify-content:space-between}
+.sp-account{font-size:.75rem;font-weight:700}
+
+.sp-top{background:var(--bg,#fff);color:var(--ink);border-bottom:2px solid var(--ink)}
+.sp-top .in,.sp-top .hd-in{padding:10px 16px 10px}
+.sp-btn,#menu-btn,#search-btn{color:var(--ink);border:0;background:transparent}
+.sp-btn{border:0}
+#menu-btn{order:-2;margin-left:-8px}
+.sp-brand{order:-1;margin-left:4px;font:900 1.7rem/1 var(--cn-sans);letter-spacing:-.055em;color:var(--cn-red)}
+.sp-brand span{color:var(--cn-red)}
+.sp-spacer{flex:1}
+html[data-theme="dark"] .sp-top{background:#000;border-bottom-color:#f2f2f2}
+
+/* Menu strip under the header */
+.sp-nav{background:var(--bg,#fff);border-bottom:1px solid var(--line)}
+.sp-nav a{font-size:.88rem;font-weight:700;color:var(--ink);padding:12px 12px 9px;border-bottom:3px solid transparent}
+.sp-nav a:hover{color:var(--ink);border-bottom-color:var(--line)}
+.sp-nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* Menu drawer: black, big white links (like the CNN menu) */
+.sp-drawer{background:#0c0c0c;border-top:0}
+.sp-drawer .in,.sp-drawer .hd-in{padding:12px 22px 22px}
+.sp-drawer a{color:#fff;font-weight:500;font-size:1.05rem;padding:11px 0;border-bottom:0}
+.sp-drawer a:hover{color:#fff;text-decoration:underline}
+
+/* Search bar */
+.sp-search{background:var(--card);border-bottom:1px solid var(--line)}
+.sp-search input{border-radius:2px;border:1px solid #bdbdbd}
+.sp-search button{border-radius:2px;background:var(--cn-red);color:#fff}
+
+/* ---------- Section headings: black bar + small caps ---------- */
+.head,.cat-head .left{gap:9px}
+.head::before,.cat-head .bar{width:5px;height:1.05em;background:var(--cn-black);border-radius:0}
+.head h2,.cat-head h2{font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.head a{font-size:.78rem;font-weight:700;color:var(--muted)}
+.sp-page{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+
+/* ---------- Stories ---------- */
+.kick{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:700}
+.t{font-weight:600;letter-spacing:-.005em}
+.meta{font-size:.78rem;color:var(--muted)}
+.ph img,.noimg{border-radius:3px;aspect-ratio:16/10}
+.pic:hover .t,.item:hover .t,.mr a:hover{text-decoration:underline}
+
+/* List rows: small picture on the left, headline on the right */
+.item{gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.item .th{flex:0 0 33%}
+.item .th img,.item .th .noimg{aspect-ratio:1/1;border-radius:3px}
+.item .kick{display:none}
+.item .t{font-size:1.05rem;font-weight:500;line-height:1.25}
+.item .meta{margin-top:5px}
+
+/* "Most liked" list */
+.side .box{background:transparent;padding:0;border-radius:0}
+.mr li{border-top:1px solid var(--line);padding:13px 0}
+.mr li::before{color:var(--ink);-webkit-text-stroke:0;font-weight:800;font-size:1.5rem}
+.mr a{font-weight:600}
+
+/* ---------- Grey bands between sections (full width, like CNN) ---------- */
+.row4,.cols,.sec{
+  margin-top:26px;padding-top:22px;
+  margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;
+  border-top:10px solid var(--cn-band);
+}
+.row4{display:grid}
+@media (max-width:520px){
+  .row4,.cols,.sec{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+}
+
+/* ---------- Phone: lead story = headline, serif summary, picture ---------- */
+@media (max-width:899px){
+  .lead{display:flex;flex-direction:column;aspect-ratio:auto;background:transparent;color:var(--ink);border-radius:0;overflow:visible}
+  .lead::after{display:none}
+  .lead .cap{position:static;order:-1;padding:6px 0 14px;z-index:auto}
+  .lead .tag{background:none;color:var(--ink);padding:0;margin:0 0 6px;border-radius:0;font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none}
+  .lead h2{color:var(--ink);font-size:1.95rem;font-weight:700;line-height:1.1;letter-spacing:-.015em}
+  .lead p{color:#3b3b3b;font-family:var(--cn-serif);font-size:1.05rem;line-height:1.45;margin:12px 0 0}
+  .lead .meta{color:var(--muted);margin-top:10px}
+  .lead > img{position:static;width:100%;height:auto;aspect-ratio:16/10;border-radius:3px}
+  .lead .slides{position:relative;inset:auto;aspect-ratio:16/10;border-radius:3px}
+  .lead .count{top:auto;bottom:10px;right:10px}
+  .lead-media .cap h2 a{color:var(--ink)}
+  .hero{gap:0}
+  .hero-side{gap:0;margin-top:18px}
+  .hero-side .pic{padding:16px 0;border-top:1px solid var(--line)}
+  .hero-side .pic .t{font-size:1.25rem}
+}
+html[data-theme="dark"] .lead p{color:#cfcfcf}
+
+/* Live-now block in the headline spot */
+.lvh-live{background:var(--cn-red);border-radius:2px}
+.lvh-cat{color:var(--ink)}
+.lvh-box{border-radius:3px}
+.lvh-btn{border-radius:2px;border-color:var(--ink)}
+
+/* ---------- Desktop: keep the 3-column layout, restyle to CNN ---------- */
+@media (min-width:900px){
+  .sp-top{border-bottom:0}
+  .sp-top .in,.sp-top .hd-in{padding:18px 32px 14px}
+  .sp-brand{font-size:2.6rem;color:var(--cn-red);order:0;margin-left:12px}
+  .sp-brand span{color:var(--cn-red)}
+  #menu-btn{order:-2}
+  .sp-nav{border-top:0;border-bottom:2px solid var(--ink)}
+  .sp-nav a{font-size:.9rem;color:var(--ink)}
+  .sp-desk-link:hover{color:var(--cn-red)}
+  .cn-headline h1{font-weight:700}
+  .cn-sum{font-family:var(--cn-serif)}
+  .row4,.cols,.sec{margin-left:0;margin-right:0;padding-left:0;padding-right:0;border-top:1px solid var(--ink);margin-top:34px}
+}
+
+/* ---------- Other pages that use the same header ---------- */
+.pc-bar{background:#0c0c0c;border-bottom:3px solid var(--cn-red)}
+.pc-hero{background:linear-gradient(180deg,#1a1a1a,#0c0c0c)}
+.live-badge,.lv-pill.on,.ep-tag{background:var(--cn-red);border-radius:2px}
+.pc-sec h2{font-weight:700}
