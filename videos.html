@@ -1,65 +1,839 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>(function(){try{var t=localStorage.getItem("dg_theme")||localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QHB1S6KFV"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6QHB1S6KFV");</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#c8102e">
   <title>Videos | Davidgistmedia</title>
-  <meta name="description" content="Watch the latest Davidgistmedia news videos: Nigeria, entertainment, business, technology and more.">
-  <meta property="og:title" content="Davidgistmedia — Videos">
-  <meta property="og:description" content="Watch the latest Davidgistmedia news videos: Nigeria, entertainment, business, technology and more.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://davidgistmedia.onrender.com/videos.html">
-  <link rel="canonical" href="https://davidgistmedia.onrender.com/videos.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="bbc.css?v=16">
-  <link rel="stylesheet" href="site-header.css?v=1">
-  <link rel="stylesheet" href="cnn-theme.css?v=4">
-  <link rel="stylesheet" href="site-pages.css?v=1">
+  <meta name="description" content="Watch short and long videos from Davidgistmedia.">
+  <meta name="theme-color" content="#0d0d0d">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.json">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3106219138870596" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;background:#0d0d0d;color:#fff}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+    a{color:inherit;text-decoration:none}
+    [hidden]{display:none !important}
+
+    /* ---------- Header (same as the homepage) ---------- */
+    :root{--h-bg:#0d0d0d;--h-ink:#f0f0f0;--h-muted:#a6a6a2;--h-line:#2b2b2b;--h-card:#1b1b1b;--h-red:#c8102e}
+    .sp-util{background:var(--h-card);border-bottom:1px solid var(--h-line)}
+    .sp-util .hd-in{max-width:1400px;margin:0 auto;padding:7px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--h-muted)}
+    .sp-account{color:var(--h-ink);font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:65%;white-space:nowrap;padding:6px 0;text-decoration:none}
+    .sp-account span{overflow:hidden;text-overflow:ellipsis}
+    .sp-account img{flex:0 0 auto}
+    .sp-top{background:#111;color:#fff}
+    .sp-top .hd-in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:6px}
+    .sp-brand{margin-left:6px;font:700 1.5rem Georgia,"Times New Roman",serif;color:#fff;white-space:nowrap;text-decoration:none}
+    .sp-brand span{color:#e8344c}
+    .sp-spacer{flex:1}
+    .sp-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+    #menu-btn,#search-btn{border:0;width:36px;height:36px}
+    .sp-drawer{background:#111;border-top:1px solid #2b2b2b}
+    .sp-drawer .hd-in{max-width:1400px;margin:0 auto;padding:4px 20px 10px;display:flex;flex-direction:column}
+    .sp-drawer a{padding:12px 0;border-bottom:1px solid #2b2b2b;color:#e6e6e6;font-weight:700;font-size:.95rem;text-decoration:none}
+    .sp-drawer a:hover{color:#fff}
+    .sp-search{background:var(--h-card);border-bottom:1px solid var(--h-line)}
+    .sp-search form{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;gap:8px}
+    .sp-search input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--h-line);border-radius:8px;background:var(--h-bg);color:var(--h-ink);font-size:1rem;font-family:inherit}
+    .sp-search button{padding:11px 18px;border:0;border-radius:8px;background:var(--h-red);color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+    .sp-drawer[hidden],.sp-search[hidden]{display:none !important}
+    .sp-nav{position:sticky;top:0;z-index:30;background:var(--h-bg);border-bottom:1px solid var(--h-line)}
+    .sp-nav .hd-in{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;overflow-x:auto;scrollbar-width:none}
+    .sp-nav .hd-in::-webkit-scrollbar{display:none}
+    .sp-nav a{flex:0 0 auto;padding:15px 15px 12px;font-weight:700;font-size:.95rem;color:var(--h-muted);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+    .sp-nav a:hover{color:var(--h-ink)}
+    .sp-nav a.on{color:var(--h-ink);border-bottom-color:var(--h-red)}
+    @media (max-width:520px){
+      .sp-top .hd-in{padding:10px 14px}
+      .sp-brand{font-size:1.15rem}
+      .sp-util .hd-in{padding:7px 14px}
+      .sp-nav .hd-in{padding:0 8px}
+    }
+    @media (max-width:360px){
+      .sp-brand{font-size:1.02rem}
+      .sp-btn{width:30px;height:30px}
+    }
+
+    .vh-tabs{display:flex;max-width:1200px;margin:0 auto;padding:0 16px;border-bottom:1px solid #222}
+    .vh-tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#999;font-family:inherit;font-size:1rem;font-weight:700;padding:13px 0;cursor:pointer}
+    .vh-tabs button.on{color:#fff;border-bottom-color:#c8102e}
+    main{max-width:1200px;margin:0 auto;padding:16px}
+
+    /* Short videos */
+    #short-feed{position:relative;height:calc(100vh - 235px);height:calc(100dvh - 235px);min-height:420px;max-width:440px;margin:0 auto;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:14px;background:#000;scrollbar-width:none}
+    #short-feed::-webkit-scrollbar{display:none}
+    .short{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
+    .short video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+    .short .info{position:absolute;left:0;right:0;bottom:0;padding:70px 76px 16px 16px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);pointer-events:none}
+    .short h3{margin:0 0 4px;font-size:1.05rem}
+    .short p{margin:0 0 6px;font-size:.9rem;color:#ddd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .short .views{font-size:.8rem;color:#bbb}
+
+    /* Sound button: a red "Tap for sound" pill while the video is muted, a small round speaker once sound is on */
+    .mute{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;min-width:42px;height:42px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+    .mute span{display:none;white-space:nowrap}
+    .mute.off{background:#c8102e}
+    .mute.off span{display:inline}
+
+    /* Like, comment and share buttons */
+    .act{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;padding:0}
+    .act i,.act .ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.5);font-size:1.15rem}
+
+    /* Like button, Facebook style: thumbs-up outline; blue and filled once liked */
+    .like .ic svg{width:24px;height:24px;fill:currentColor}
+    .like .i-on{display:none}
+    .like.on .i-on{display:block}
+    .like.on .i-off{display:none}
+    .like.on{color:#1877f2}
+    .like.on .ic{color:#1877f2;animation:likepop .35s ease}
+    .like .lbl{display:none}
+    @keyframes likepop{0%{transform:scale(.7) rotate(-14deg)}55%{transform:scale(1.28) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+
+    .rail{position:absolute;right:10px;bottom:90px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+    .bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+    .bar .act{flex-direction:row;gap:8px;padding:10px 18px;border:1px solid #333;border-radius:999px;background:#1a1a1a;font-size:.92rem}
+    .bar .act i,.bar .act .ic{width:auto;height:auto;background:none;font-size:1rem}
+    .bar .like .ic svg{width:20px;height:20px}
+    .bar .like .lbl{display:inline}
+    .bar .like.on{border-color:#1877f2;background:rgba(24,119,242,.16)}
+
+    /* Long videos */
+    #long-grid{display:grid;grid-template-columns:1fr;gap:26px 20px}
+    @media(min-width:700px){#long-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:900px){#long-grid{grid-template-columns:repeat(3,1fr)}}
+    .lcard{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font-family:inherit;padding:0;cursor:pointer}
+    .thumb{position:relative;aspect-ratio:16/9;background:#1a1a1a;border-radius:10px;overflow:hidden}
+    .thumb img,.thumb video{display:block;width:100%;height:100%;object-fit:cover}
+    .thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+    .thumb .play i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.62);font-size:1.2rem;padding-left:3px}
+    .lcard h3{margin:10px 0 4px;font-size:1.1rem;line-height:1.3;font-weight:600}
+    .lcard .meta{font-size:.85rem;color:#9a9a9a}
+
+    .empty{padding:60px 16px;text-align:center;color:#999}
+
+    /* Player window */
+    .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;background:rgba(0,0,0,.93)}
+    .modal.open{display:flex}
+    .modal-box{width:100%;max-width:960px}
+    .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+    .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .modal h2{margin:14px 0 6px;font-size:1.25rem}
+    .modal p{margin:0;color:#cfcfcf;white-space:pre-line}
+    .modal-close{position:fixed;top:12px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.4rem;cursor:pointer}
+
+    /* Comments panel */
+    .sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+    .sheet.open{display:flex}
+    .sheet-box{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:82vh;background:#1a1a1a;border-radius:16px 16px 0 0;overflow:hidden}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #2a2a2a}
+    .sheet-head b{font-size:1.05rem}
+    .sheet-head button{width:36px;height:36px;border-radius:50%;border:0;background:#2a2a2a;color:#fff;font-size:1.2rem;cursor:pointer}
+    #c-list{flex:1;overflow-y:auto;padding:6px 18px;min-height:90px}
+    .c-item{padding:12px 0;border-bottom:1px solid #262626}
+    .c-item .h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .c-item .h b{font-size:.95rem}
+    .c-item .h span{font-size:.75rem;color:#8f8f8f}
+    .c-item p{margin:4px 0 0;font-size:.95rem;color:#ddd;white-space:pre-line;word-break:break-word}
+    .c-item .del{background:none;border:0;color:#ff7a8a;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;padding:6px 0 0}
+    .c-empty{padding:26px 0;text-align:center;color:#8f8f8f;font-size:.92rem}
+    .c-form{padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #2a2a2a;background:#161616}
+    .c-form textarea{width:100%;min-height:70px;resize:vertical;background:#0f0f0f;border:1px solid #333;color:#fff;border-radius:8px;padding:10px 12px;font:inherit;font-size:.95rem;outline:none}
+    .c-form textarea:focus{border-color:#c8102e}
+    .c-form .as{margin:0 0 8px;font-size:.82rem;color:#9a9a9a}
+    .c-form button.post{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#c8102e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .c-form button.post:disabled{opacity:.6;cursor:default}
+    .c-form .note{margin:8px 0 0;font-size:.85rem;min-height:1.2em}
+    .c-form .note.err{color:#ff7a8a}
+    .c-gate p{margin:0 0 12px;color:#cfcfcf;font-size:.95rem}
+    .c-gate a{display:block;padding:12px;border-radius:8px;background:#c8102e;text-align:center;font-weight:700}
+
+    .toast{position:fixed;left:50%;bottom:30px;z-index:90;transform:translateX(-50%);max-width:88vw;padding:11px 18px;border-radius:999px;background:#fff;color:#000;font-size:.9rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+    .toast.show{opacity:1}
+
+    /* Computers: a centred page, not stretched edge to edge */
+    @media (min-width:900px){
+      .sp-util .hd-in,.sp-top .hd-in,.sp-drawer .hd-in,.sp-nav .hd-in,.sp-search form,main{max-width:1400px;padding-left:32px;padding-right:32px}
+    }
+  </style>
 </head>
-<body class="pg vd" data-page="videos">
+<body>
 
-  <div class="sp-util"><div class="hd-in"><span id="today"></span><a class="sp-account" href="profile.html" id="top-account-link">Sign in</a></div></div>
+  <div class="sp-util">
+    <div class="hd-in">
+      <span id="today"></span>
+      <a class="sp-account" href="profile.html" id="top-account-link">Sign in</a>
+    </div>
+  </div>
 
-  <div class="sp-top"><div class="hd-in">
-    <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <button type="button" class="sp-btn" id="search-btn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-    <a class="sp-brand" href="/">David<span>gistmedia</span></a>
-    <span class="sp-spacer"></span><a class="sp-desk-link" href="live.html"><i class="dot"></i>Watch</a><a class="sp-desk-link" href="podcasts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
-    <button type="button" class="sp-btn" id="theme-toggle-btn" aria-label="Switch between light and dark"><span id="theme-icon" style="display:grid;place-items:center"></span></button>
-  </div></div>
+  <div class="sp-top">
+    <div class="hd-in">
+      <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" class="sp-btn" id="search-btn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <a class="sp-brand" href="/">David<span>gistmedia</span></a>
+      <span class="sp-spacer"></span>
+    </div>
+  </div>
 
-  <div class="sp-drawer" id="drawer" hidden><div class="hd-in">
-    <a href="about.html">About</a><a href="contact.html">Contact</a><a href="editorial-policy.html">Editorial Policy</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a>
-    <a href="podcasts.html">Podcasts</a><a href="live.html">Live</a><a href="live-audio.html">Live Audio</a><a href="videos.html">Videos</a><a href="staff.html">Staff login</a><a href="admin.html">Admin login</a>
-  </div></div>
+  <div class="sp-drawer" id="drawer" hidden>
+    <div class="hd-in">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="podcasts.html">Podcasts</a>
+      <a href="live.html">Live</a>
+      <a href="live-audio.html">Live Audio</a>
+      <a href="videos.html">Videos</a>
+      <a href="staff.html">Staff login</a>
+      <a href="admin.html">Admin login</a>
+    </div>
+  </div>
 
-  <div class="sp-search" id="search-bar" hidden><form id="search-form"><input type="text" id="search-input" placeholder="Search news..." aria-label="Search news"><button type="submit">Search</button></form></div>
+  <div class="sp-search" id="search-bar" hidden>
+    <form id="search-form">
+      <input type="text" id="search-input" placeholder="Search news..." aria-label="Search news">
+      <button type="submit">Search</button>
+    </form>
+  </div>
 
-  <nav class="sp-nav" aria-label="Main navigation"><div class="hd-in">
-    <a href="index.html">Home</a><a href="podcasts.html">Podcasts</a><a href="live.html">Live</a><a href="live-audio.html">Live Audio</a><a href="videos.html" class="on">Videos</a>
-  </div></nav>
+  <nav class="sp-nav" aria-label="Main navigation">
+    <div class="hd-in">
+      <a href="index.html">Home</a>
+      <a href="podcasts.html">Podcasts</a>
+      <a href="live.html">Live</a>
+      <a href="live-audio.html">Live Audio</a>
+      <a href="videos.html" class="on">Videos</a>
+    </div>
+  </nav>
 
-  <main class="vd-wrap"><div id="vd-root"><div class="vd-msg">Loading videos&hellip;</div></div></main>
+  <div class="vh-tabs">
+    <button type="button" id="t-short" class="on">Short</button>
+    <button type="button" id="t-long">Long</button>
+  </div>
+
+  <main>
+    <div id="short-feed"></div>
+    <div id="long-grid" hidden></div>
+  </main>
+
+  <!-- Long video player -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div class="modal-box">
+      <div class="player" id="player"></div>
+      <h2 id="m-title"></h2>
+      <div class="bar" id="m-actions"></div>
+      <p id="m-desc"></p>
+    </div>
+  </div>
+
+  <!-- Comments panel -->
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-box">
+      <div class="sheet-head"><b id="sheet-title">Comments</b><button type="button" id="sheet-close" aria-label="Close comments">&times;</button></div>
+      <div id="c-list"></div>
+      <div id="c-form"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
 
   <div id="site-footer"></div>
-  <script src="js/footer.js"></script>
+  <script src="js/footer.js?v=4"></script>
+  <!-- Sport and Yoruba are reached from the footer only: this points "Sport" at its own site and adds "Yorùbá" next to it -->
+  <script>
+    (function () {
+      function textOf(a) { return (a.textContent || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+      function footerLinks() { return [].slice.call(document.querySelectorAll("#site-footer a, footer a")); }
+      function find(links, names) { return links.filter(function (a) { return names.indexOf(textOf(a)) > -1; })[0]; }
+      function nodeOf(a) { return a.parentNode && a.parentNode.tagName === "LI" ? a.parentNode : a; }
+      function addAfter(node, href, label, mark) {
+        var copy = node.cloneNode(true);
+        var a = copy.tagName === "A" ? copy : copy.querySelector("a");
+        a.setAttribute("href", href);
+        a.setAttribute("data-dg", mark);
+        a.textContent = label;
+        node.parentNode.insertBefore(copy, node.nextSibling);
+        return copy;
+      }
+      function addSections() {
+        var links = footerLinks();
+        if (!links.length) return false;
+        if (links.some(function (a) { return a.getAttribute("data-dg") === "yoruba"; })) return true;
+        var sport = find(links, ["sport", "sports"]);
+        var node;
+        if (sport) {
+          sport.setAttribute("href", "sport.html");
+          node = nodeOf(sport);
+        } else {
+          var near = find(links, ["business", "entertainment", "live audio"]);
+          if (!near) return false;
+          node = addAfter(nodeOf(near), "sport.html", "Sport", "sport");
+        }
+        addAfter(node, "yoruba.html", "Yorùbá", "yoruba");
+        return true;
+      }
+      var tries = 0;
+      (function loop() {
+        if (addSections() || ++tries > 40) return;
+        setTimeout(loop, 250);
+      })();
+    })();
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase-client.js"></script>
-  <script src="site-header.js?v=1"></script>
-  <script src="site-pages.js?v=1"></script>
-  <script src="mini-player.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      $("menu-btn").addEventListener("click", function () {
+        var d = $("drawer"); d.hidden = !d.hidden;
+        this.setAttribute("aria-expanded", String(!d.hidden));
+      });
+      $("search-btn").addEventListener("click", function () {
+        var b = $("search-bar"); b.hidden = !b.hidden;
+        this.setAttribute("aria-expanded", String(!b.hidden));
+        if (!b.hidden) $("search-input").focus();
+      });
+      $("search-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = $("search-input").value.trim();
+        if (q) location.href = "index.html?q=" + encodeURIComponent(q);
+      });
+      var today = $("today");
+      if (today) {
+        var shortDate = window.innerWidth < 600;
+        today.textContent = new Date().toLocaleDateString("en-NG", shortDate
+          ? { weekday: "short", day: "numeric", month: "short", year: "numeric" }
+          : { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      }    })();
+
+    function dgHeadEsc(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    /* shows the member's name and picture instead of "Sign in" when logged in */
+    async function updateHeaderAccount() {
+      const accountBtn = document.getElementById("top-account-link");
+      if (!accountBtn || typeof supabaseClient === "undefined") return;
+      try {
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (user) {
+          accountBtn.href = "profile.html";
+          const { data: profile } = await supabaseClient.from("profiles").select("full_name, avatar_url").eq("id", user.id).single();
+          const displayName = (profile && profile.full_name) || (user.user_metadata && user.user_metadata.full_name) || "My account";
+          const avatarUrl = profile && profile.avatar_url;
+          if (avatarUrl) {
+            accountBtn.innerHTML = '<img src="' + dgHeadEsc(avatarUrl) + '" alt="" style="width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid #e8344c;"><span>' + dgHeadEsc(displayName) + '</span>';
+          } else {
+            accountBtn.innerHTML = "<span>" + dgHeadEsc(displayName) + "</span>";
+          }
+        } else {
+          accountBtn.textContent = "Sign in";
+          accountBtn.href = "profile.html";
+        }
+      } catch (e) { console.error("Auth check error:", e); }
+    }
+    document.addEventListener("DOMContentLoaded", updateHeaderAccount);
+  </script>
+
+  <script>
+    (function () {
+      var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
+      var $ = function (id) { return document.getElementById(id); };
+      var shorts = [], longs = [];
+      var byId = {};
+      var commentCounts = {};
+      var soundOn = false;
+      var counted = {};
+      var io = null;
+      var likeBusy = false;
+      var sheetVideo = null;
+      var myUserId = null;
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function isHttps(u) { return /^https:\/\//i.test(String(u || "")); }
+      function isFile(u) { return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(u || "")); }
+      function ytId(url) {
+        try {
+          var u = new URL(url);
+          if (u.hostname.indexOf("youtu.be") > -1) return u.pathname.slice(1);
+          if (u.hostname.indexOf("youtube.com") > -1) {
+            if (u.searchParams.get("v")) return u.searchParams.get("v");
+            var m = u.pathname.match(/\/(shorts|embed)\/([\w-]+)/);
+            if (m) return m[2];
+          }
+        } catch (e) {}
+        return null;
+      }
+      function dateText(d) {
+        var t = new Date(d);
+        if (isNaN(t.getTime())) return "";
+        return t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos" });
+      }
+      function whenText(d) {
+        var t = new Date(d);
+        if (isNaN(t.getTime())) return "";
+        return t.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Lagos" });
+      }
+      function viewsText(n) {
+        n = Number(n) || 0;
+        return n + (n === 1 ? " view" : " views");
+      }
+      function countView(id) {
+        if (!sb || counted[id]) return;
+        counted[id] = true;
+        sb.rpc("increment_video_views", { video_id: id }).then(function () {}, function () {});
+      }
+
+      var toastTimer = null;
+      function toast(text) {
+        var t = $("toast");
+        t.textContent = text;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+      }
+
+      /* ---------- Likes (remembered on this phone) ---------- */
+      function getLiked() {
+        try { return JSON.parse(localStorage.getItem("dg_vliked_v1") || "[]"); } catch (e) { return []; }
+      }
+      function setLiked(list) {
+        try { localStorage.setItem("dg_vliked_v1", JSON.stringify(list)); } catch (e) {}
+      }
+      function isLiked(id) { return getLiked().indexOf(id) > -1; }
+
+      /* thumbs-up icons: outline when not liked, solid when liked */
+      var THUMB_OFF = '<svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.58 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2zM9 9l4.34-4.34L12 10h9v2l-3 7H9V9zM1 9h4v12H1z"/></svg>';
+      var THUMB_ON = '<svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>';
+
+      function actionsHtml(v) {
+        var liked = isLiked(v.id);
+        return '<button type="button" class="act like' + (liked ? " on" : "") + '" data-act="like" data-id="' + esc(v.id) + '" aria-label="Like">' +
+          '<span class="ic">' + THUMB_OFF + THUMB_ON + '</span>' +
+          '<span class="lbl" data-ll="' + esc(v.id) + '">' + (liked ? "Liked" : "Like") + '</span>' +
+          '<span data-lc="' + esc(v.id) + '">' + (Number(v.likes) || 0) + '</span></button>' +
+          '<button type="button" class="act" data-act="comment" data-id="' + esc(v.id) + '" aria-label="Comments">' +
+          '<i class="fa-solid fa-comment"></i><span data-cc="' + esc(v.id) + '">' + (commentCounts[v.id] || 0) + '</span></button>' +
+          '<button type="button" class="act" data-act="share" data-id="' + esc(v.id) + '" aria-label="Share">' +
+          '<i class="fa-solid fa-share"></i><span>Share</span></button>';
+      }
+
+      function paintLike(id) {
+        var v = byId[id];
+        if (!v) return;
+        document.querySelectorAll('[data-lc="' + id + '"]').forEach(function (el) { el.textContent = Number(v.likes) || 0; });
+        document.querySelectorAll('[data-act="like"][data-id="' + id + '"]').forEach(function (b) {
+          b.classList.toggle("on", isLiked(id));
+        });
+        document.querySelectorAll('[data-ll="' + id + '"]').forEach(function (el) { el.textContent = isLiked(id) ? "Liked" : "Like"; });
+      }
+      function paintComments(id) {
+        document.querySelectorAll('[data-cc="' + id + '"]').forEach(function (el) { el.textContent = commentCounts[id] || 0; });
+      }
+
+      async function handleLike(id) {
+        var v = byId[id];
+        if (!v || likeBusy || !sb) return;
+        likeBusy = true;
+        var was = isLiked(id);
+        var before = Number(v.likes) || 0;
+        var after = was ? Math.max(before - 1, 0) : before + 1;
+
+        v.likes = after;
+        var list = getLiked().filter(function (x) { return x !== id; });
+        if (!was) list.push(id);
+        setLiked(list);
+        paintLike(id);
+
+        var failed = false;
+        try {
+          var r = await sb.rpc(was ? "decrement_video_likes" : "increment_video_likes", { video_id: id });
+          if (r.error) failed = true;
+        } catch (e) { failed = true; }
+
+        if (failed) {
+          v.likes = before;
+          var back = getLiked().filter(function (x) { return x !== id; });
+          if (was) back.push(id);
+          setLiked(back);
+          paintLike(id);
+          toast("Couldn't save that. Please try again.");
+        }
+        likeBusy = false;
+      }
+
+      /* ---------- Share ---------- */
+      function shareVideo(id) {
+        var v = byId[id];
+        if (!v) return;
+        var url = location.origin + location.pathname + "?v=" + encodeURIComponent(id);
+        if (navigator.share) {
+          navigator.share({ title: v.title, url: url }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { toast("Link copied"); }, function () { window.prompt("Copy this link", url); });
+        } else {
+          window.prompt("Copy this link", url);
+        }
+      }
+
+      /* ---------- Comments ---------- */
+      async function getUser() {
+        try {
+          var r = await sb.auth.getSession();
+          return r && r.data && r.data.session ? r.data.session.user : null;
+        } catch (e) { return null; }
+      }
+      async function myName(user) {
+        var m = (user && user.user_metadata) || {};
+        var n = String(m.full_name || m.name || "").trim();
+        if (n) return n;
+        try {
+          var r = await sb.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
+          if (r && r.data && r.data.full_name && String(r.data.full_name).trim()) return String(r.data.full_name).trim();
+        } catch (e) {}
+        return String(user.email || "Reader").split("@")[0];
+      }
+
+      function openComments(id) {
+        var v = byId[id];
+        if (!v) return;
+        sheetVideo = id;
+        $("sheet-title").textContent = "Comments";
+        $("sheet").classList.add("open");
+        $("sheet").setAttribute("aria-hidden", "false");
+        $("c-list").innerHTML = '<div class="c-empty">Loading...</div>';
+        loadComments();
+        renderForm();
+      }
+      function closeComments() {
+        $("sheet").classList.remove("open");
+        $("sheet").setAttribute("aria-hidden", "true");
+        sheetVideo = null;
+      }
+
+      async function loadComments() {
+        var id = sheetVideo;
+        if (!id) return;
+        var r = await sb.from("video_comments").select("id,user_id,name,content,created_at")
+          .eq("video_id", id).order("created_at", { ascending: false }).limit(100);
+        if (id !== sheetVideo) return;
+        var list = $("c-list");
+        if (r.error) {
+          list.innerHTML = '<div class="c-empty">Couldn\'t load comments right now.</div>';
+          return;
+        }
+        var data = r.data || [];
+        commentCounts[id] = data.length;
+        paintComments(id);
+        $("sheet-title").textContent = "Comments" + (data.length ? " (" + data.length + ")" : "");
+        if (!data.length) {
+          list.innerHTML = '<div class="c-empty">No comments yet. Be the first to say something.</div>';
+          return;
+        }
+        list.innerHTML = data.map(function (c) {
+          var mine = myUserId && c.user_id === myUserId;
+          return '<div class="c-item"><div class="h"><b>' + esc(c.name || "Reader") + '</b><span>' + whenText(c.created_at) + '</span></div>' +
+            '<p>' + esc(c.content) + '</p>' +
+            (mine ? '<button type="button" class="del" data-cid="' + esc(c.id) + '">Delete</button>' : "") + '</div>';
+        }).join("");
+      }
+
+      async function renderForm() {
+        var box = $("c-form");
+        var user = await getUser();
+        myUserId = user ? user.id : null;
+        if (!user) {
+          box.innerHTML = '<div class="c-form c-gate"><p>Sign in to join the conversation. After you sign in, come back to this page.</p>' +
+            '<a href="profile.html">Sign in or create account</a></div>';
+          return;
+        }
+        var name = await myName(user);
+        box.innerHTML = '<form class="c-form" id="cf" novalidate>' +
+          '<input id="cf-site" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+          '<p class="as">Commenting as <b>' + esc(name) + '</b></p>' +
+          '<textarea id="cf-text" maxlength="1000" placeholder="Write a comment..."></textarea>' +
+          '<button type="submit" class="post" id="cf-btn">Post comment</button>' +
+          '<p class="note" id="cf-note" role="status"></p></form>';
+        $("cf").addEventListener("submit", function (e) { e.preventDefault(); postComment(user, name); });
+        loadComments();
+      }
+
+      async function postComment(user, name) {
+        var id = sheetVideo;
+        var text = $("cf-text").value.trim();
+        var note = $("cf-note");
+        if ($("cf-site").value.trim()) { $("cf-text").value = ""; return; }
+        if (!text || !id) return;
+        var btn = $("cf-btn");
+        btn.disabled = true;
+        note.className = "note";
+        note.textContent = "Posting...";
+        var r = await sb.from("video_comments").insert({ video_id: id, user_id: user.id, name: name, content: text });
+        btn.disabled = false;
+        if (r.error) {
+          var blocked = r.error.code === "42501" || /row-level security|permission/i.test(r.error.message || "");
+          note.className = "note err";
+          note.textContent = blocked ? "Please sign in again to post your comment." : "Couldn't post your comment. Try again.";
+          return;
+        }
+        note.textContent = "";
+        $("cf-text").value = "";
+        loadComments();
+      }
+
+      $("c-list").addEventListener("click", async function (e) {
+        var b = e.target.closest(".del");
+        if (!b) return;
+        if (!confirm("Delete your comment?")) return;
+        var r = await sb.from("video_comments").delete().eq("id", b.getAttribute("data-cid")).select();
+        if (r.error || !r.data || !r.data.length) { toast("Couldn't delete that comment."); return; }
+        loadComments();
+      });
+      $("sheet-close").addEventListener("click", closeComments);
+      $("sheet").addEventListener("click", function (e) { if (e.target === $("sheet")) closeComments(); });
+
+      /* One handler for every like, comment and share button */
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-act]");
+        if (!b) return;
+        var id = b.getAttribute("data-id");
+        var act = b.getAttribute("data-act");
+        if (act === "like") handleLike(id);
+        else if (act === "comment") openComments(id);
+        else if (act === "share") shareVideo(id);
+      });
+
+      /* ---------- Short videos ---------- */
+      function renderShorts() {
+        var feed = $("short-feed");
+        if (!shorts.length) {
+          feed.style.height = "auto";
+          feed.style.background = "transparent";
+          feed.innerHTML = '<div class="empty">No short videos yet. Check back soon.</div>';
+          return;
+        }
+        feed.innerHTML = shorts.map(function (v) {
+          return '<article class="short" data-id="' + esc(v.id) + '">' +
+            '<video src="' + esc(v.video_url) + '"' + (v.thumbnail_url ? ' poster="' + esc(v.thumbnail_url) + '"' : "") +
+            ' loop muted playsinline preload="metadata"></video>' +
+            '<button type="button" class="mute off" aria-label="Turn sound on or off"><i class="fa-solid fa-volume-xmark"></i><span>Tap for sound</span></button>' +
+            '<div class="rail">' + actionsHtml(v) + '</div>' +
+            '<div class="info"><h3>' + esc(v.title) + '</h3>' +
+            (v.description ? '<p>' + esc(v.description) + '</p>' : "") +
+            '<div class="views">' + viewsText(v.views) + ' &middot; ' + dateText(v.created_at) + '</div></div>' +
+            '</article>';
+        }).join("");
+
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            var v = en.target.querySelector("video");
+            if (!v) return;
+            if (en.isIntersecting && en.intersectionRatio >= 0.6) {
+              v.muted = !soundOn;
+              var p = v.play();
+              if (p && p.catch) p.catch(function () {
+                /* the browser refused to play with sound: play it muted instead and show "Tap for sound" again */
+                if (!v.muted) {
+                  v.muted = true;
+                  soundOn = false;
+                  applySound();
+                  var q = v.play();
+                  if (q && q.catch) q.catch(function () {});
+                }
+              });
+              if (soundOn) checkAudio(v);
+              countView(en.target.getAttribute("data-id"));
+            } else {
+              v.pause();
+            }
+          });
+        }, { root: feed, threshold: [0, 0.6, 1] });
+        feed.querySelectorAll(".short").forEach(function (el) { io.observe(el); });
+      }
+
+      /* Does this video file contain an audio track at all? (true, false, or null if the browser can't tell) */
+      function audioState(v) {
+        if (typeof v.webkitAudioDecodedByteCount === "number") return v.webkitAudioDecodedByteCount > 0;
+        if (typeof v.mozHasAudio === "boolean") return v.mozHasAudio;
+        if (v.audioTracks && typeof v.audioTracks.length === "number") return v.audioTracks.length > 0;
+        return null;
+      }
+      var warned = {};
+      function checkAudio(v) {
+        setTimeout(function () {
+          if (!soundOn || v.paused || v.currentTime < 0.5) return;
+          var card = v.closest(".short");
+          var id = card ? card.getAttribute("data-id") : "";
+          if (audioState(v) === false && !warned[id]) {
+            warned[id] = true;
+            toast("This video has no sound. It was uploaded without an audio track.");
+          }
+        }, 1800);
+      }
+
+      function applySound() {
+        document.querySelectorAll("#short-feed video").forEach(function (v) { v.muted = !soundOn; if (soundOn) v.volume = 1; });
+        document.querySelectorAll("#short-feed .mute").forEach(function (b) {
+          b.classList.toggle("off", !soundOn);
+          var i = b.querySelector("i");
+          if (i) i.className = soundOn ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+        });
+      }
+
+      $("short-feed").addEventListener("click", function (e) {
+        if (e.target.closest("[data-act]")) return;
+        var card = e.target.closest(".short");
+        var v = card && card.querySelector("video");
+
+        /* the speaker button turns the sound on or off */
+        if (e.target.closest(".mute")) {
+          soundOn = !soundOn;
+          applySound();
+          if (soundOn && v && v.paused) v.play().catch(function () {});
+          if (soundOn && v) checkAudio(v);
+          return;
+        }
+        /* the first tap on a muted video turns the sound on, like TikTok */
+        if (!soundOn) {
+          soundOn = true;
+          applySound();
+          if (v && v.paused) v.play().catch(function () {});
+          if (v) checkAudio(v);
+          return;
+        }
+        /* after that, a tap pauses or plays */
+        if (v) { if (v.paused) v.play().catch(function () {}); else v.pause(); }
+      });
+
+      /* ---------- Long videos ---------- */
+      function thumbHtml(v) {
+        var id = ytId(v.video_url);
+        var img = v.thumbnail_url || (id ? "https://img.youtube.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg" : "");
+        var media = img
+          ? '<img src="' + esc(img) + '" alt="" loading="lazy">'
+          : (isFile(v.video_url) ? '<video src="' + esc(v.video_url) + '#t=0.5" preload="metadata" muted playsinline></video>' : "");
+        return '<div class="thumb">' + media + '<div class="play"><i class="fa-solid fa-play"></i></div></div>';
+      }
+
+      function renderLongs() {
+        var grid = $("long-grid");
+        if (!longs.length) {
+          grid.style.display = "block";
+          grid.innerHTML = '<div class="empty">No long videos yet. Check back soon.</div>';
+          return;
+        }
+        grid.innerHTML = longs.map(function (v, i) {
+          return '<button type="button" class="lcard" data-i="' + i + '">' + thumbHtml(v) +
+            '<h3>' + esc(v.title) + '</h3>' +
+            '<div class="meta">' + dateText(v.created_at) + ' &middot; ' + viewsText(v.views) + '</div></button>';
+        }).join("");
+      }
+
+      $("long-grid").addEventListener("click", function (e) {
+        var card = e.target.closest(".lcard");
+        if (card) openVideo(longs[Number(card.getAttribute("data-i"))]);
+      });
+
+      function openVideo(v) {
+        if (!v) return;
+        var id = ytId(v.video_url);
+        $("player").innerHTML = id
+          ? '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="' + esc(v.title) +
+            '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+          : '<video src="' + esc(v.video_url) + '" controls autoplay playsinline></video>';
+        $("m-title").textContent = v.title;
+        $("m-actions").innerHTML = actionsHtml(v);
+        $("m-desc").textContent = v.description || "";
+        $("modal").classList.add("open");
+        $("modal").setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        countView(v.id);
+      }
+      function closeVideo() {
+        $("player").innerHTML = "";
+        $("modal").classList.remove("open");
+        $("modal").setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      $("modal-close").addEventListener("click", closeVideo);
+      $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeVideo(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if ($("sheet").classList.contains("open")) closeComments(); else closeVideo();
+      });
+
+      /* ---------- Tabs ---------- */
+      function tab(name) {
+        var isShort = name === "short";
+        $("t-short").classList.toggle("on", isShort);
+        $("t-long").classList.toggle("on", !isShort);
+        $("short-feed").hidden = !isShort;
+        $("long-grid").hidden = isShort;
+        if (!isShort) {
+          document.querySelectorAll("#short-feed video").forEach(function (v) { v.pause(); });
+        }
+      }
+      $("t-short").addEventListener("click", function () { tab("short"); history.replaceState(null, "", location.pathname + "#short"); });
+      $("t-long").addEventListener("click", function () { tab("long"); history.replaceState(null, "", location.pathname + "#long"); });
+
+      /* ---------- Load ---------- */
+      async function loadCommentCounts() {
+        try {
+          var r = await sb.from("video_comments").select("video_id").limit(5000);
+          if (r.error || !r.data) return;
+          commentCounts = {};
+          r.data.forEach(function (c) { commentCounts[c.video_id] = (commentCounts[c.video_id] || 0) + 1; });
+          Object.keys(commentCounts).forEach(paintComments);
+        } catch (e) {}
+      }
+
+      async function load() {
+        if (!sb) {
+          $("short-feed").innerHTML = '<div class="empty">Videos are not available right now.</div>';
+          return;
+        }
+        var r = await sb.from("videos").select("*").eq("published", true)
+          .order("created_at", { ascending: false }).limit(100);
+        if (r.error) {
+          $("short-feed").innerHTML = '<div class="empty">Couldn\'t load videos right now. Please try again.</div>';
+          return;
+        }
+        var all = (r.data || []).filter(function (v) { return isHttps(v.video_url); });
+        all.forEach(function (v) { byId[v.id] = v; });
+        shorts = all.filter(function (v) { return v.kind === "short"; });
+        longs = all.filter(function (v) { return v.kind === "long"; });
+        renderShorts();
+        renderLongs();
+
+        /* A shared link (videos.html?v=...) opens that exact video */
+        var wanted = new URLSearchParams(location.search).get("v");
+        var target = wanted ? byId[wanted] : null;
+        var start;
+        if (target) start = target.kind === "long" ? "long" : "short";
+        else start = location.hash === "#long" ? "long" : (shorts.length || !longs.length ? "short" : "long");
+        tab(start);
+
+        if (target && target.kind === "short") {
+          var el = document.querySelector('.short[data-id="' + wanted + '"]');
+          if (el) $("short-feed").scrollTop = el.offsetTop;
+        } else if (target && target.kind === "long") {
+          openVideo(target);
+        }
+
+        getUser().then(function (u) { myUserId = u ? u.id : null; });
+        loadCommentCounts();
+      }
+      load();
+    })();
+  </script>
   <script src="js/notifications.js?v=1"></script>
 </body>
 </html>
