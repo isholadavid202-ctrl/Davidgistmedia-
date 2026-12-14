@@ -105,6 +105,17 @@
     .ap-id{min-width:0}
     .author-title{display:block;font-size:clamp(1.45rem,5.6vw,1.9rem);font-weight:800;line-height:1.15;color:var(--ink)}
     .author-title .name-end{white-space:nowrap}
+
+    /* Verified badge: sized in em so it scales with the name, like Facebook */
+    .author-title .vbadge{
+      display:inline-block;
+      width:.78em;           /* about the height of the capital letters */
+      height:.78em;
+      margin-left:.2em;      /* small gap after the last letter */
+      vertical-align:-.06em; /* sits on the same baseline as the name */
+      flex:none;
+    }
+
     .author-role{margin:6px 0 0;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red);line-height:1.35}
     .author-bio{margin:16px 0 0;font-size:1rem;line-height:1.65;color:var(--ink)}
 
@@ -276,16 +287,17 @@
       img.onerror = next;
       next();
 
-      /* Verified badge: the same orange seal the article page draws for the owner */
+      /* Verified badge: the same orange seal the article page draws for the owner.
+         Size comes from the .vbadge CSS rule, so it scales with the name. */
       (function () {
-        var size = 22, pts = [];
+        var pts = [];
         for (var k = 0; k < 48; k++) {
           var a = (k / 48) * Math.PI * 2;
           var r = 9.2 + 1.1 * Math.cos(8 * a);
           pts.push((12 + r * Math.cos(a)).toFixed(2) + "," + (12 + r * Math.sin(a)).toFixed(2));
         }
         document.getElementById("author-badge").innerHTML =
-          '<svg viewBox="1.5 1.5 21 21" width="' + size + '" height="' + size + '" role="img" aria-label="Verified owner" style="display:inline-block;vertical-align:-3px;margin-left:2px"><title>Verified owner</title>' +
+          '<svg class="vbadge" viewBox="1.5 1.5 21 21" role="img" aria-label="Verified owner"><title>Verified owner</title>' +
           '<polygon points="' + pts.join(" ") + '" fill="#f97316"/>' +
           '<path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       })();
