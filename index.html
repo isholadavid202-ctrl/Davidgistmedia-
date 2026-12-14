@@ -16,11 +16,23 @@
     if (location.hash === "#sports") location.replace("sport.html");
   </script>
 
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) with cookie consent: readers in Europe/UK start "denied" until they accept -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QHB1S6KFV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag("consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+    gtag("consent", "default", {
+      ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
+    });
+    try {
+      var dgc = localStorage.getItem("dg_consent");
+      if (dgc) {
+        var v = dgc === "granted" ? "granted" : "denied";
+        gtag("consent", "update", { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
+      }
+    } catch (e) {}
     gtag("js", new Date());
     gtag("config", "G-6QHB1S6KFV");
   </script>
@@ -28,13 +40,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Davidgistmedia | Home</title>
   <meta name="description" content="Davidgistmedia — your source for entertainment, Nigeria, sports and business news.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#111111">
+  <meta property="og:site_name" content="Davidgistmedia">
   <meta property="og:title" content="Davidgistmedia">
   <meta property="og:description" content="Your Source for Entertainment & Breaking News across Nigeria.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davidgistmedia.onrender.com/">
+  <meta property="og:locale" content="en_NG">
+  <!-- Picture shown when the site is shared on WhatsApp, X and Facebook. Replace with a 1200x630 image when you have one. -->
+  <meta property="og:image" content="https://davidgistmedia.onrender.com/apple-touch-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Davidgistmedian">
+  <meta name="twitter:title" content="Davidgistmedia">
+  <meta name="twitter:description" content="Your Source for Entertainment & Breaking News across Nigeria.">
+  <meta name="twitter:image" content="https://davidgistmedia.onrender.com/apple-touch-icon.png">
   <link rel="canonical" href="https://davidgistmedia.onrender.com/">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Faster loading: connect early to the places the page loads things from -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <!-- Icons load without holding up the page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -45,6 +77,10 @@
     "@type": "NewsMediaOrganization",
     "name": "Davidgistmedia",
     "url": "https://davidgistmedia.onrender.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://davidgistmedia.onrender.com/apple-touch-icon.png"
+    },
     "sameAs": [
       "https://www.wikidata.org/wiki/Q141446255",
       "https://x.com/Davidgistmedian",
@@ -52,6 +88,20 @@
       "https://www.instagram.com/davidgistmediang/",
       "https://www.youtube.com/@davidgistmediang"
     ]
+  }
+  </script>
+  <!-- Lets Google show the site name and a search box in results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Davidgistmedia",
+    "url": "https://davidgistmedia.onrender.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://davidgistmedia.onrender.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
   }
   </script>
   <!-- Google AdSense -->
@@ -70,10 +120,18 @@
     }
     *{box-sizing:border-box}
     html,body{margin:0}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.4}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.4;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
     h1,h2,h3{margin:0}
     [hidden]{display:none !important}
+
+    /* ---------- accessibility ---------- */
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .skip{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 16px;border-radius:8px;background:var(--dg-accent);color:#fff;font-weight:800;font-size:.9rem;transition:top .15s}
+    .skip:focus{top:12px}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2684ff;outline-offset:2px;border-radius:4px}
+    main:focus{outline:none}
 
     /* ---------- grey bar: date on the left, account on the right ---------- */
     .sp-util{background:var(--card);border-bottom:1px solid var(--line)}
@@ -109,9 +167,28 @@
     .sp-nav a:hover{color:var(--ink)}
     .sp-nav a.on{color:var(--ink);border-bottom-color:var(--dg-accent)}
 
+    /* ---------- latest-story strip under the menu ---------- */
+    .tk{background:var(--card);border-bottom:1px solid var(--line)}
+    .tk .in{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:42px;overflow:hidden}
+    .tk-label{flex:0 0 auto;padding:4px 9px;border-radius:3px;background:var(--dg-accent);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .tk-link{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;font-weight:600;transition:opacity .3s}
+    .tk-link.out{opacity:0}
+    .tk-link:hover{text-decoration:underline}
+    .tk-time{flex:0 0 auto;font-size:.78rem;color:var(--muted)}
+
     main{max-width:1400px;margin:0 auto;padding:24px 20px 8px}
     .sp-page{margin:0 0 20px;font-size:2rem;font-weight:800;text-transform:capitalize}
     .sp-empty{padding:60px 10px;text-align:center;color:var(--muted)}
+    .sp-retry{margin-top:14px;padding:10px 20px;border:0;border-radius:999px;background:var(--dg-accent);color:#fff;font:800 .9rem var(--font);cursor:pointer}
+
+    /* ---------- loading placeholders ---------- */
+    .sk{background:linear-gradient(90deg,var(--card) 25%,var(--line) 37%,var(--card) 63%);background-size:400% 100%;animation:skm 1.4s ease infinite;border-radius:6px}
+    @keyframes skm{0%{background-position:100% 50%}100%{background-position:0 50%}}
+    .sk-lead{aspect-ratio:4/5;border-radius:10px}
+    .sk-line{height:16px;margin-top:14px;width:92%}
+    .sk-line.s{width:60%}
+    .sk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+    .sk-card{aspect-ratio:16/10}
 
     /* ---------- story blocks ---------- */
     .ph{display:block;margin:0 0 10px}
@@ -120,6 +197,9 @@
     .t{display:block;font-size:1.12rem;font-weight:700;line-height:1.28}
     .meta{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
     .pic:hover .t,.item:hover .t,.mr a:hover{text-decoration:underline}
+
+    /* verified badge: sized with the text, like on the author page */
+    .vbadge{display:inline-block;width:1em;height:1em;margin-left:.25em;vertical-align:-.14em;flex:none}
 
     /* big story with the words on the picture */
     .lead{position:relative;display:block;overflow:hidden;border-radius:10px;background:#111;aspect-ratio:4/5;color:#fff}
@@ -186,6 +266,30 @@
     html[data-theme="dark"] #dgm-install{background:#1b1b1d;color:#ececea;border-color:#333}
     html[data-theme="dark"] #dgm-install span{color:#bdbdbd}
 
+    /* ---------- newsletter sign-up ---------- */
+    .nl{max-width:1400px;margin:48px auto 0;padding:0 20px}
+    .nl-box{display:grid;gap:16px;padding:28px 22px;border:1px solid var(--line);border-top:4px solid var(--dg-accent);border-radius:10px;background:var(--card)}
+    .nl-box h2{font-size:1.35rem;font-weight:800;line-height:1.2}
+    .nl-box p{margin:6px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+    .nl-form{display:flex;flex-wrap:wrap;gap:10px}
+    .nl-form input[type=email]{flex:1 1 220px;min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+    .nl-form button{padding:13px 24px;border:0;border-radius:999px;background:var(--dg-accent);color:#fff;font:800 .95rem var(--font);cursor:pointer}
+    .nl-form button[disabled]{opacity:.6;cursor:default}
+    .nl-msg{margin:0;min-height:1.2em;font-size:.88rem;color:var(--muted)}
+    .nl-msg.ok{color:#15803d}
+    .nl-msg.err{color:var(--red)}
+    .nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+    /* ---------- back to top and cookie notice ---------- */
+    .totop{position:fixed;right:16px;bottom:92px;z-index:60;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+    .totop.show{opacity:1;pointer-events:auto;transform:none}
+    html[data-theme="dark"] .totop{background:#f0f0f0;color:#111}
+    .ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:600px;margin:0 auto;padding:16px;border-radius:12px;background:#111;color:#ececec;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:.88rem;line-height:1.5}
+    .ck p{margin:0 0 12px}
+    .ck a{color:#fff;text-decoration:underline}
+    .ck-acts{display:flex;gap:10px;flex-wrap:wrap}
+    .ck button{padding:10px 20px;border-radius:999px;border:1px solid #555;background:transparent;color:#fff;font:800 .85rem var(--font);cursor:pointer}
+    .ck button.yes{background:#ffd230;border-color:#ffd230;color:#111}
 
     /* ---------- live broadcast in the headline spot ---------- */
     .lvh-box{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
@@ -220,6 +324,9 @@
       .sp-brand{font-size:1.15rem}
       .sp-util .in{padding:7px 14px}
       .sp-nav .in{padding:0 8px}
+      .tk .in{padding:0 14px}
+      .tk-time{display:none}
+      .nl{padding:0 14px}
       main{padding-left:14px;padding-right:14px}
     }
     @media (max-width: 360px) {
@@ -239,6 +346,9 @@
       .item .th{flex-basis:230px}
       .item .t{font-size:1.2rem}
       .grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+      .sk-lead{aspect-ratio:16/9}
+      .sk-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .nl-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:30px 34px;gap:34px}
     }
     @media (min-width: 900px) and (max-width: 1199px) {
       .item .th{flex-basis:190px}
@@ -247,7 +357,7 @@
 
     /* Computers: a centred page, not stretched edge to edge */
     @media (min-width:900px){
-      .sp-util .in,.sp-top .in,.sp-drawer .in,.sp-nav .in,.sp-search form,main{max-width:1400px;padding-left:32px;padding-right:32px}
+      .sp-util .in,.sp-top .in,.sp-drawer .in,.sp-nav .in,.sp-search form,main,.tk .in,.nl{max-width:1400px;padding-left:32px;padding-right:32px}
     }
 
     /* ---- Computers: a clean news-site header and front page ---- */
@@ -304,9 +414,23 @@
       #search-btn{order:2}
       #theme-toggle-btn{order:3}
     }
+
+    /* people who switched animations off in their phone settings */
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    }
+
+    /* printing a page */
+    @media print{
+      .sp-util,.sp-top,.sp-nav,.sp-drawer,.sp-search,.tk,.nl,.ck,.totop,.skip,#site-footer,#dgm-install,#dg-livebar{display:none !important}
+      body{background:#fff;color:#000}
+      a{text-decoration:underline}
+    }
   </style>
 </head>
 <body>
+
+  <a class="skip" href="#main">Skip to main content</a>
 
   <!-- Splash screen -->
   <script src="js/splash.js?v=8"></script>
@@ -320,15 +444,15 @@
   </div>
 
   <!-- Black bar: menu, search, logo, night mode -->
-  <div class="sp-top">
+  <header class="sp-top">
     <div class="in">
-      <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <button type="button" class="sp-btn" id="search-btn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" class="sp-btn" id="search-btn" aria-label="Search" aria-expanded="false" aria-controls="search-bar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <a class="sp-brand" href="/">David<span>gistmedia</span></a>
       <span class="sp-spacer"></span><a class="sp-desk-link" href="live.html"><i class="dot"></i>Watch</a><a class="sp-desk-link" href="podcasts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
       <button type="button" class="sp-btn" id="theme-toggle-btn" aria-label="Switch between light and dark"><span id="theme-icon" style="display:grid;place-items:center"></span></button>
     </div>
-  </div>
+  </header>
 
   <div class="sp-drawer" id="drawer" hidden>
     <div class="in">
@@ -343,8 +467,8 @@
   </div>
 
   <div class="sp-search" id="search-bar" hidden>
-    <form id="search-form">
-      <input type="text" id="search-input" placeholder="Search news..." aria-label="Search news">
+    <form id="search-form" role="search">
+      <input type="search" id="search-input" placeholder="Search news..." aria-label="Search news">
       <button type="submit">Search</button>
     </form>
   </div>
@@ -353,8 +477,18 @@
     <div class="in" id="sp-nav"></div>
   </nav>
 
-  <main>
-    <div id="hero-section"><div class="sp-empty">Loading stories...</div></div>
+  <!-- Latest story strip (filled in by the script below) -->
+  <div class="tk" id="dg-ticker" aria-label="Latest story" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <div id="hero-section">
+      <div aria-busy="true" aria-label="Loading stories">
+        <div class="sk sk-lead"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-line s"></div>
+        <div class="sk-row"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+      </div>
+    </div>
     <div id="live-banner"></div>
     <div id="dg-media"></div>
     <div id="podcast-home"></div>
@@ -362,6 +496,23 @@
     <div id="video-home"></div>
     <div id="dg-rest"></div>
   </main>
+
+  <!-- Newsletter sign-up (home page only) -->
+  <section class="nl" id="dg-news" aria-labelledby="nl-title" hidden>
+    <div class="nl-box">
+      <div>
+        <h2 id="nl-title">Get the top stories in your inbox</h2>
+        <p>Breaking news and the biggest stories from Nigeria and the world, sent to you. No spam, unsubscribe any time.</p>
+      </div>
+      <form class="nl-form" id="nl-form" novalidate>
+        <label class="sr-only" for="nl-email">Email address</label>
+        <input type="email" id="nl-email" placeholder="Your email address" autocomplete="email" required>
+        <input class="nl-hp" type="text" id="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" id="nl-btn">Subscribe</button>
+        <p class="nl-msg" id="nl-msg" role="status" aria-live="polite" style="flex-basis:100%"></p>
+      </form>
+    </div>
+  </section>
 
   <div id="site-footer"></div>
   <script src="js/footer.js?v=4"></script>
@@ -405,6 +556,15 @@
       })();
     })();
   </script>
+
+  <!-- Back to top button -->
+  <button type="button" class="totop" id="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+
+  <!-- Cookie notice -->
+  <div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
+    <p>We use cookies to run the site, measure how it is used and show ads. You can accept or decline. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    <div class="ck-acts"><button type="button" class="yes" id="ck-yes">Accept</button><button type="button" id="ck-no">Decline</button></div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/config.js"></script>
@@ -458,6 +618,7 @@
     (function () {
       var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
       var $ = function (id) { return document.getElementById(id); };
+      var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
       /* The sections in the menu: [key in the database, name shown] */
       var CATS = [
@@ -502,7 +663,7 @@
           pts.push((12 + r * Math.cos(ang)).toFixed(2) + "," + (12 + r * Math.sin(ang)).toFixed(2));
         }
         var t = escapeHtml(b.title);
-        return '<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="' + t + '" style="display:inline-block;vertical-align:-2px;margin-left:4px"><title>' + t + '</title><polygon points="' + pts.join(" ") + '" fill="' + color + '"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        return '<svg class="vbadge" viewBox="1.5 1.5 21 21" role="img" aria-label="' + t + '"><title>' + t + '</title><polygon points="' + pts.join(" ") + '" fill="' + color + '"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       }
       function leadBy(a) {
         var name = a.author || "Davidgistmedia";
@@ -569,7 +730,7 @@
 
       /* ---------- Story blocks ---------- */
       function picture(a, w) {
-        return a.image_url ? '<img src="' + escapeHtml(getOptimizedImage(a.image_url, w)) + '" alt="" loading="lazy">' : '<span class="noimg"></span>';
+        return a.image_url ? '<img src="' + escapeHtml(getOptimizedImage(a.image_url, w)) + '" alt="" loading="lazy" decoding="async">' : '<span class="noimg"></span>';
       }
       function pic(a) {
         return '<a class="pic" ' + href(a) + '><span class="ph">' + picture(a, 600) + '</span>' +
@@ -592,7 +753,7 @@
       }
       var CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
       function slideImg(u, i) {
-        return '<div class="slide"><img src="' + escapeHtml(getOptimizedImage(u, 1200)) + '" alt="" draggable="false" ' +
+        return '<div class="slide"><img src="' + escapeHtml(getOptimizedImage(u, 1200)) + '" alt="" draggable="false" decoding="async" ' +
           (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '></div>';
       }
       function slideVideo(u, poster) {
@@ -629,7 +790,7 @@
           media = '<div class="slides">' + pics.map(slideImg).join("") + '</div>' +
             '<div class="count" aria-hidden="true">' + CAMERA + '<span>1</span>/' + pics.length + '</div>';
         } else if (a.image_url) {
-          media = '<img src="' + escapeHtml(getOptimizedImage(a.image_url, 1200)) + '" alt="" fetchpriority="high">';
+          media = '<img src="' + escapeHtml(getOptimizedImage(a.image_url, 1200)) + '" alt="" fetchpriority="high" decoding="async">';
         }
         return '<a class="lead lead-story' + (multi ? ' lead-multi' : '') + '" ' + href(a) + '>' + media +
           caption + '<h2>' + escapeHtml(a.title) + '</h2>' + tail + '</a>';
@@ -687,7 +848,7 @@
             if (i !== idx) { idx = i; list.forEach(reset); }
           }, { passive: true });
 
-          if (list.length > 1) {
+          if (list.length > 1 && !reduceMotion) {
             ["touchstart", "pointerdown", "wheel"].forEach(function (ev) {
               slides.addEventListener(ev, function () { paused = true; }, { passive: true });
             });
@@ -712,13 +873,41 @@
 
       /* ---------- Menu ---------- */
       function renderNav(active) {
-        var links = ['<a href="#" data-k="home" class="' + (active === "home" ? "on" : "") + '">Home</a>'];
+        var links = ['<a href="#" data-k="home" class="' + (active === "home" ? "on" : "") + '"' + (active === "home" ? ' aria-current="page"' : '') + '>Home</a>'];
         CATS.forEach(function (c) {
           if (c[0] === "sports" || c[0] === "yoruba") return; /* Sport and Yoruba have their own separate sites */
-          links.push('<a href="#' + c[0] + '" data-k="' + c[0] + '" class="' + (active === c[0] ? "on" : "") + '">' + escapeHtml(c[1]) + '</a>');
+          links.push('<a href="#' + c[0] + '" data-k="' + c[0] + '" class="' + (active === c[0] ? "on" : "") + '"' + (active === c[0] ? ' aria-current="page"' : '') + '>' + escapeHtml(c[1]) + '</a>');
         });
         links.push('<a href="podcasts.html">Podcasts</a>', '<a href="live.html">Live</a>', '<a href="live-audio.html">Live Audio</a>', '<a href="videos.html">Videos</a>');
         $("sp-nav").innerHTML = links.join("");
+      }
+
+      /* ---------- Latest-story strip under the menu ---------- */
+      var tkTimer = null, tkIdx = 0;
+      function setTicker(on) {
+        var box = $("dg-ticker");
+        if (!box) return;
+        if (tkTimer) { clearInterval(tkTimer); tkTimer = null; }
+        var list = all.slice(0, 6);
+        if (!on || !list.length) { box.hidden = true; return; }
+        if (tkIdx >= list.length) tkIdx = 0;
+        function paint() {
+          var a = list[tkIdx];
+          var isBreaking = /^breaking/i.test(a.title || "");
+          box.innerHTML = '<div class="in"><span class="tk-label">' + (isBreaking ? "Breaking" : "Latest") + '</span>' +
+            '<a class="tk-link" ' + href(a) + '>' + escapeHtml(a.title) + '</a>' +
+            '<span class="tk-time">' + timeAgo(a.published_at) + '</span></div>';
+        }
+        paint();
+        box.hidden = false;
+        if (list.length > 1 && !reduceMotion) {
+          tkTimer = setInterval(function () {
+            if (document.hidden || box.matches(":hover")) return;
+            var link = box.querySelector(".tk-link");
+            if (link) link.classList.add("out");
+            setTimeout(function () { tkIdx = (tkIdx + 1) % list.length; paint(); }, 300);
+          }, 5000);
+        }
       }
 
       /* ---------- Computers: a news-site front page (3 columns, headline above the picture) ---------- */
@@ -792,7 +981,9 @@
           .sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 5);
         if (!liked.length) liked = list.slice(0, 5);
 
-        var top = '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side">' + side.map(pic).join("") + '</div></div>';
+        /* phones have no big headline, so add a hidden one for search engines and screen readers */
+        var top = '<h1 class="sr-only">Davidgistmedia: latest news from Nigeria, Africa and the world</h1>' +
+          '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side">' + side.map(pic).join("") + '</div></div>';
         if (row.length) top += '<div class="row4">' + row.map(pic).join("") + '</div>';
         top += '<div class="cols"><div>' + head("Latest news") +
           (latest.length ? latest.map(item).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
@@ -854,7 +1045,10 @@
         }
         wireLead($("hero-section"));
         wireLive($("hero-section"));
-        document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
+        var onHome = !q && key === "home";
+        setTicker(onHome);
+        $("dg-news").hidden = !onHome;
+        document.body.classList.toggle("dg-live-hero", !!live && onHome);
         document.title = (key === "home" || q ? "Davidgistmedia | Home" : LABEL[key] + " | Davidgistmedia");
       }
 
@@ -907,12 +1101,66 @@
         try { localStorage.setItem("dg_theme", dark ? "dark" : "light"); localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
       });
 
+      /* ---------- Back to top ---------- */
+      var toTop = $("to-top");
+      window.addEventListener("scroll", function () {
+        toTop.classList.toggle("show", window.scrollY > 700);
+      }, { passive: true });
+      toTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+
+      /* ---------- Cookie notice ---------- */
+      (function () {
+        var box = $("ck"), saved = null;
+        try { saved = localStorage.getItem("dg_consent"); } catch (e) {}
+        if (saved) return;
+        function choose(v) {
+          try { localStorage.setItem("dg_consent", v); } catch (e) {}
+          if (typeof gtag === "function") gtag("consent", "update", { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
+          box.hidden = true;
+        }
+        $("ck-yes").addEventListener("click", function () { choose("granted"); });
+        $("ck-no").addEventListener("click", function () { choose("denied"); });
+        setTimeout(function () { box.hidden = false; }, 1500);
+      })();
+
+      /* ---------- Newsletter sign-up ---------- */
+      (function () {
+        var form = $("nl-form");
+        if (!form) return;
+        var msg = $("nl-msg"), btn = $("nl-btn");
+        function say(text, cls) { msg.textContent = text; msg.className = "nl-msg" + (cls ? " " + cls : ""); }
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          if ($("nl-hp").value.trim()) return; /* hidden field: only robots fill it in */
+          var email = $("nl-email").value.trim().toLowerCase();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("Please enter a valid email address.", "err"); return; }
+          if (!sb) { say("Sign-up is not available right now. Please try again later.", "err"); return; }
+          btn.disabled = true; say("Subscribing...");
+          try {
+            var r = await sb.from("newsletter_subscribers").insert({ email: email });
+            if (r.error && r.error.code === "23505") { say("You are already subscribed. Thank you!", "ok"); }
+            else if (r.error) { say("Couldn't subscribe right now. Please try again.", "err"); }
+            else { say("Thank you! You are now subscribed.", "ok"); form.reset(); }
+          } catch (err) { say("Couldn't subscribe right now. Please try again.", "err"); }
+          btn.disabled = false;
+        });
+      })();
+
       /* ---------- Load the stories ---------- */
       function readCache() {
         try { var c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); return c && Array.isArray(c.articles) ? c.articles : null; } catch (e) { return null; }
       }
       function writeCache(list) {
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), articles: list })); } catch (e) {}
+      }
+      function showLoadError() {
+        $("hero-section").innerHTML = '<div class="sp-empty">Couldn\'t load stories right now.<br><button type="button" class="sp-retry" id="retry-btn">Try again</button></div>';
+        $("retry-btn").addEventListener("click", function () {
+          $("hero-section").innerHTML = '<div class="sk sk-lead"></div><div class="sk sk-line"></div><div class="sk sk-line s"></div>';
+          load();
+        });
       }
       async function load() {
         var cached = readCache();
@@ -931,7 +1179,7 @@
           if (!/images|video_url|column/i.test(res.error.message || "")) break;
         }
         if (res.error) {
-          if (!cached || !cached.length) $("hero-section").innerHTML = '<div class="sp-empty">Couldn\'t load stories right now. Please try again.</div>';
+          if (!cached || !cached.length) showLoadError();
           return;
         }
         all = (res.data || []).filter(function (a) { return a && a.slug && a.title && isMain(a); });
