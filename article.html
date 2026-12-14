@@ -76,12 +76,22 @@
     .art .cat{display:block;margin:0 0 6px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
     .art h1{margin:4px 0 14px;font-family:var(--font);font-size:clamp(1.4rem,5.8vw,2rem);font-weight:700;line-height:1.28;color:var(--ink)}
 
+    /* byline: picture on the left, name and date on the right */
     .byline{margin:0 0 18px;color:var(--muted);font-size:.88rem}
-    .byline-author{margin:0 0 6px;color:var(--ink)}
+    .byline-row{display:flex;align-items:center;gap:12px}
+    .by-avatar{position:relative;flex:0 0 48px;width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+    .by-avatar .ini{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:var(--muted)}
+    .by-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+    .by-text{min-width:0}
+    .byline-author{margin:0 0 3px;font-size:1rem;line-height:1.25;color:var(--ink)}
     .byline-author a{color:inherit;font-weight:700}
-    .byline-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .byline-author a:hover{text-decoration:underline}
+    .byline-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
     .byline-info svg{width:14px;height:14px;margin-right:5px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .by-bar{width:1px;height:12px;background:var(--line)}
+
+    /* verified badge: sized in em so it scales with the name */
+    .vbadge{display:inline-block;width:.95em;height:.95em;margin-left:.25em;vertical-align:-.14em;flex:none}
 
     .hero-fig{margin:0 0 20px}
     .hero-fig img{display:block;width:100%;height:auto;border-radius:8px}
@@ -334,6 +344,10 @@
       var CANONICAL_TO_MAIN = true;
       var MAIN = "https://davidgistmedia.onrender.com";
 
+      /* Picture for the site owner if no profile picture is found in the database.
+         Same file the author page uses. */
+      var OWNER_PHOTO = "Snapchat-1872033241%20(1)_1748345725348.jpg";
+
       var CATS = [
         ["nigeria", "Nigeria"], ["africa", "Africa"], ["politics", "Politics"],
         ["entertainment", "Entertainment"], ["sports", "Sport"], ["yoruba", "Yorùbá"], ["business", "Business"],
@@ -423,7 +437,47 @@
           pts.push((12 + r * Math.cos(ang)).toFixed(2) + "," + (12 + r * Math.sin(ang)).toFixed(2));
         }
         var t = escapeHtml(b.title);
-        return '<svg viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="' + t + '" style="display:inline-block;vertical-align:-2px;margin-left:4px"><title>' + t + '</title><polygon points="' + pts.join(" ") + '" fill="' + color + '"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        return '<svg class="vbadge" viewBox="1.5 1.5 21 21" role="img" aria-label="' + t + '"><title>' + t + '</title><polygon points="' + pts.join(" ") + '" fill="' + color + '"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      }
+
+      /* ---- author picture ---- */
+      function initialsOf(name) {
+        var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "DG";
+        return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+      }
+      function cleanLike(name) { return String(name || "").trim().replace(/[%_,]/g, " "); }
+
+      /* Looks for the picture in this order:
+         1. avatar_url on the verified_authors table (only if you add that column)
+         2. avatar_url on the profiles table, matched by full name
+         3. the owner photo, if this author is the owner
+         If none is found, the initials stay in the circle. */
+      async function findAvatar(name) {
+        var key = nkey(name), url = null;
+        try {
+          var v = await sb.from("verified_authors").select("avatar_url").ilike("name", cleanLike(name)).limit(1);
+          if (!v.error && v.data && v.data[0] && isHttps(v.data[0].avatar_url)) url = v.data[0].avatar_url;
+        } catch (e) {}
+        if (!url) {
+          try {
+            var p = await sb.from("profiles").select("avatar_url").ilike("full_name", cleanLike(name)).limit(1);
+            if (!p.error && p.data && p.data[0] && isHttps(p.data[0].avatar_url)) url = p.data[0].avatar_url;
+          } catch (e) {}
+        }
+        if (!url && badges[key] && badges[key].kind === "owner") url = OWNER_PHOTO;
+        return url;
+      }
+      async function showAvatar(name) {
+        var holder = $("by-avatar");
+        if (!holder) return;
+        var url = await findAvatar(name);
+        if (!url) return;
+        var img = new Image();
+        img.alt = "";
+        img.decoding = "async";
+        img.onload = function () { holder.appendChild(img); };
+        img.src = url;
       }
 
       /* ---- likes (remembered in this browser) ---- */
@@ -457,6 +511,7 @@
         addSeo(a);
 
         var author = a.author || "Davidgistmedia";
+        var authorHref = "author.html?name=" + encodeURIComponent(author);
         var words = String(a.content || "").trim().split(/\s+/).filter(Boolean).length;
         var mins = Math.max(1, Math.ceil(words / 200));
         var paras = String(a.content || "").split(/\n+/).filter(function (p) { return p.trim(); }).map(function (p) { return "<p>" + escapeHtml(p) + "</p>"; });
@@ -490,10 +545,13 @@
           '<a class="back" href="/">&larr; Back to home</a>' +
           '<div class="cat">' + escapeHtml(kickerOf(a)) + "</div>" +
           "<h1>" + escapeHtml(a.title) + "</h1>" +
-          '<div class="byline">' +
-            '<div class="byline-author">By <a href="author.html?name=' + encodeURIComponent(author) + '">' + escapeHtml(author) + "</a>" + badgeFor(author) + "</div>" +
-            '<div class="byline-info">' + whenHtml(a.published_at) + updatedHtml + '<span class="by-bar" aria-hidden="true"></span><span>' + mins + " min read</span></div>" +
-          "</div>" +
+          '<div class="byline"><div class="byline-row">' +
+            '<a class="by-avatar" id="by-avatar" href="' + authorHref + '" aria-label="' + escapeHtml(author) + '"><span class="ini" aria-hidden="true">' + escapeHtml(initialsOf(author)) + "</span></a>" +
+            '<div class="by-text">' +
+              '<div class="byline-author">By <a href="' + authorHref + '">' + escapeHtml(author) + "</a>" + badgeFor(author) + "</div>" +
+              '<div class="byline-info">' + whenHtml(a.published_at) + updatedHtml + '<span class="by-bar" aria-hidden="true"></span><span>' + mins + " min read</span></div>" +
+            "</div>" +
+          "</div></div>" +
           media + shareRowHtml(a) +
           '<div class="article-body">' + body.join("") + "</div>" +
           '<div class="engage-row">' +
@@ -507,6 +565,7 @@
 
         $("like-btn").addEventListener("click", handleLike);
         $("share-btn").addEventListener("click", handleShare);
+        showAvatar(author);
         renderCommentBox();
         loadComments();
         loadRelated();
