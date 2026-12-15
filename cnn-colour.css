@@ -1,0 +1,46 @@
+/* =====================================================
+   Davidgistmedia colour theme
+   Add AFTER cnn-style.css:
+   <link rel="stylesheet" href="cnn-colors.css">
+   To change a colour later, edit only the numbers below.
+   ===================================================== */
+
+:root {
+  --bg: #ffffff;            /* page */
+  --ink: #111111;           /* headlines and text */
+  --muted: #5f5f5f;         /* dates, small text */
+  --line: #dcdcd8;          /* thin lines */
+  --card: #f5f3ef;          /* soft warm grey boxes */
+  --red: #b80d28;           /* small labels (kickers) */
+  --dg-accent: #c8102e;     /* main brand red */
+  --dg-green: #0b7a4b;      /* second colour (Nigeria green) */
+}
+
+html[data-theme="dark"] {
+  --bg: #0f0f10;
+  --ink: #f2f2ef;
+  --muted: #a9a9a4;
+  --line: #2a2a2c;
+  --card: #1a1a1c;
+  --red: #ff5468;           /* brighter red so it can be read on black */
+  --dg-accent: #e11d3a;
+  --dg-green: #35c98a;
+}
+
+/* logo: "DGM" in red, "News" in the text colour */
+.sp-brand { color: var(--dg-accent); }
+.sp-brand span { color: var(--ink); }
+
+/* red stays the main colour: tags, active menu line, buttons, numbers */
+.sp-nav a.on { border-bottom-color: var(--dg-accent); }
+.lead .tag, .sp-search button { background: var(--dg-accent); }
+.mr li::before { color: var(--dg-accent); }
+.lvh-live, .lv-play { background: var(--dg-accent); }
+
+/* green second colour: "More ..." links and the Nigeria label */
+.head a { color: var(--dg-green); }
+.head a:hover { color: var(--ink); }
+.sp-desk-link:hover { color: var(--dg-accent); }
+.sp-desk-link .dot { background: var(--dg-accent); }
+
+.sp-util { background: var(--card); }
