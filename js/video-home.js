@@ -9,25 +9,40 @@
 #video-home .cat-section{border-top:1px solid var(--line);margin-top:30px;padding-top:22px}
 #video-home .cat-section:first-child{margin-top:30px}
 
+/* ===== CNN-style dark video band (phone first) ===== */
+#video-home.dgv-band{background:#111;color:#fff;margin:36px -14px 0;padding:22px 14px 28px}
+#video-home.dgv-band .cat-section{border-top:1px solid #2b2b2b}
+#video-home.dgv-band .cat-section:first-child{border-top:0;margin-top:0;padding-top:0}
+#video-home.dgv-band .cat-head h2,
+#video-home.dgv-band .cat-head h2 a{color:#fff;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+#video-home.dgv-band .cat-head .bar{background:#c8102e}
+@media(min-width:521px){
+  #video-home.dgv-band{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
+
 .dgv-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 0 6px}
 .dgv-row::-webkit-scrollbar{display:none}
-.dgv-short{position:relative;display:block;flex:0 0 150px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#111;color:#fff;scroll-snap-align:start}
+.dgv-short{position:relative;display:block;flex:0 0 150px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#222;color:#fff;scroll-snap-align:start}
 .dgv-short img,.dgv-short video,.dgv-thumb img,.dgv-thumb video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.dgv-short .dgv-cap{position:absolute;left:0;right:0;bottom:0;padding:46px 10px 10px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0))}
-.dgv-short .dgv-cap b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;line-height:1.25;font-weight:700;color:#fff}
-.dgv-short .dgv-cap span{display:block;margin-top:4px;font-size:.72rem;color:#cfcfcf}
-/* the play-icon-and-length line is only for computers (below) */
-.dgv-short .dgv-cap .dgv-dur{display:none}
-.dgv-badge{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;padding-left:2px}
+.dgv-short .dgv-cap{position:absolute;left:0;right:0;bottom:0;padding:60px 10px 10px;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 50%,rgba(0,0,0,0) 100%)}
+.dgv-short .dgv-cap b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;line-height:1.25;font-weight:700;color:#fff}
+.dgv-short .dgv-cap .dgv-views{display:none}
+.dgv-short .dgv-cap .dgv-dur{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.75rem;font-weight:700;color:#fff}
+.dgv-dur svg,.dgv-time svg{flex:0 0 auto;width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.dgv-dur svg path,.dgv-time svg path{fill:#fff;stroke:none}
+.dgv-badge{display:none}
 
 .dgv-long-grid{display:grid;grid-template-columns:1fr}
-.dgv-lcard{display:flex;flex-direction:column;padding:22px 0 26px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.dgv-lcard h3{order:1;margin:0 0 16px;padding:0;font-family:var(--font);font-weight:500;font-size:1.45rem;line-height:1.25;letter-spacing:-.005em;color:var(--ink)}
-.dgv-thumb{order:2;position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#111}
+.dgv-lcard{display:flex;flex-direction:column;padding:18px 0 22px;border-bottom:1px solid #2b2b2b;color:inherit;text-decoration:none}
+.dgv-lcard .dgv-thumb{order:1;position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#222}
+.dgv-lcard h3{order:2;margin:12px 0 4px;padding:0;font-family:var(--font);font-weight:700;font-size:1.2rem;line-height:1.25;color:#fff}
+.dgv-lcard .dgv-meta{order:3;margin:0;font-size:.82rem;color:#a6a6a6}
 .dgv-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.dgv-play i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:1.2rem;padding-left:3px}
-.dgv-lcard .dgv-meta{order:3;margin:12px 0 0;font-size:.85rem;color:var(--muted)}
-.dgv-more{display:inline-block;margin:14px 0 0;font-weight:700;font-size:.9rem;color:var(--ink);text-decoration:none}
+.dgv-play i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.62);border:2px solid #fff;color:#fff;font-size:1.1rem;padding-left:3px}
+.dgv-time{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:4px 9px 4px 6px;border-radius:4px;background:rgba(0,0,0,.78);color:#fff;font-size:.75rem;font-weight:700}
+.dgv-time[hidden]{display:none}
+.dgv-lcard:hover h3{text-decoration:underline}
+.dgv-more{display:inline-block;margin:14px 0 0;font-weight:700;font-size:.9rem;color:#fff;text-decoration:none}
 .dgv-more:hover{text-decoration:underline}
 
 @media(min-width:820px){
@@ -35,33 +50,28 @@
   .dgv-long-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 }
 
-/* ===== COMPUTERS ONLY (900px and wider): CNN "Shorts" look =====
-   A big bold title, then a row of tall picture cards that fills the page width.
-   Each card has the headline on the picture, and a play icon with the video length. */
+/* ===== COMPUTERS (900px and wider): CNN "Shorts" look inside the dark band ===== */
 @media(min-width:900px){
+  #video-home.dgv-band{margin:48px 0 0;padding:30px 32px 36px;border-radius:4px}
   #video-home .cat-section{margin-top:44px;padding-top:0;border-top:0}
+  #video-home.dgv-band .cat-section:first-child{margin-top:0}
   #video-home .cat-head .bar{display:none}
-  #video-home .cat-head h2,#video-home .cat-head h2 a{font-size:26px;font-weight:800;line-height:1.15;color:var(--ink)}
+  #video-home.dgv-band .cat-head h2,
+  #video-home.dgv-band .cat-head h2 a{font-size:26px;font-weight:800;line-height:1.15;text-transform:none;letter-spacing:0}
   #video-home .cat-head{margin-bottom:16px}
 
   .dgv-row{--cols:4;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px;overflow:visible;scroll-snap-type:none;padding:0}
-  .dgv-short{flex:none;width:auto;border-radius:8px}
+  .dgv-short{flex:none;width:auto}
   .dgv-short:nth-child(n+5){display:none}
-  .dgv-short .dgv-cap{padding:70px 14px 14px;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,0) 100%)}
-  .dgv-short .dgv-cap b{font-size:1.02rem;line-height:1.28;-webkit-line-clamp:4}
-  .dgv-short .dgv-cap .dgv-views{display:none}
-  .dgv-short .dgv-cap .dgv-dur{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:.78rem;font-weight:700;color:#fff}
-  .dgv-dur svg{flex:0 0 auto;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
-  .dgv-dur svg path{fill:#fff;stroke:none}
-  .dgv-badge{display:none}
+  .dgv-short .dgv-cap{padding:70px 14px 14px}
+  .dgv-short .dgv-cap b{font-size:1.02rem;line-height:1.28}
+  .dgv-short .dgv-cap .dgv-dur{margin-top:10px;font-size:.78rem}
   .dgv-short:hover b{text-decoration:underline}
 
-  /* long videos: picture first so every picture lines up, then the headline under it */
   .dgv-long-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px}
   .dgv-lcard{padding:0;border-bottom:0}
-  .dgv-lcard .dgv-thumb{order:1}
-  .dgv-lcard h3{order:2;margin:12px 0 6px;font-size:1.1rem;font-weight:700}
-  .dgv-lcard .dgv-meta{order:3;margin:0}
+  .dgv-lcard h3{margin:12px 0 6px;font-size:1.1rem}
+  .dgv-lcard .dgv-meta{margin:0}
 }
 @media(min-width:1100px){
   .dgv-row{--cols:5}
@@ -149,20 +159,23 @@
     if (longs.length) {
       html += '<section class="cat-section">' + heading("Long Videos", "videos.html#long") +
         '<div class="dgv-long-grid">' + longs.map(function (v) {
-          return '<a class="dgv-lcard" href="videos.html#long"><h3>' + esc(v.title) + '</h3>' +
-            '<div class="dgv-thumb">' + cover(v) + '<div class="dgv-play"><i class="fa-solid fa-play"></i></div></div>' +
+          return '<a class="dgv-lcard" href="videos.html#long" data-src="' + esc(v.video_url) + '">' +
+            '<div class="dgv-thumb">' + cover(v) + '<div class="dgv-play"><i class="fa-solid fa-play"></i></div>' +
+            '<span class="dgv-time" hidden>' + PLAY + '<em></em></span></div>' +
+            '<h3>' + esc(v.title) + '</h3>' +
             '<div class="dgv-meta">' + ago(v.created_at) + ' | ' + viewsText(v.views) + '</div></a>';
         }).join("") + '</div>' +
         '<a class="dgv-more" href="videos.html#long">More long videos &rsaquo;</a></section>';
     }
 
     root.innerHTML = html;
-    if (window.matchMedia("(min-width: 900px)").matches) fillLengths();
+    root.classList.toggle("dgv-band", !!html);
+    if (html) fillLengths();
   }
 
-  /* Computers only: read each video file's length (just the first bytes of the file) and show it, like CNN */
+  /* Phone and computer: read each video file's length (only the first bytes of the file) and show it, like CNN */
   function fillLengths() {
-    root.querySelectorAll(".dgv-short[data-src]").forEach(function (card) {
+    root.querySelectorAll(".dgv-short[data-src], .dgv-lcard[data-src]").forEach(function (card) {
       var src = card.getAttribute("data-src");
       if (!isFile(src)) return;
       var tmp = document.createElement("video");
@@ -170,8 +183,12 @@
       tmp.muted = true;
       tmp.onloadedmetadata = function () {
         var d = tmp.duration;
-        var em = card.querySelector(".dgv-dur em");
-        if (em && isFinite(d) && d > 0) em.textContent = clock(d);
+        if (isFinite(d) && d > 0) {
+          var em = card.querySelector(".dgv-dur em") || card.querySelector(".dgv-time em");
+          if (em) em.textContent = clock(d);
+          var pill = card.querySelector(".dgv-time");
+          if (pill) pill.hidden = false;
+        }
         tmp.removeAttribute("src");
         tmp.load();
       };
