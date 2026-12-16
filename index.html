@@ -26,10 +26,10 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Davidgistmedia | Home</title>
-  <meta name="description" content="Davidgistmedia — your source for entertainment, Nigeria, sports and business news.">
+  <title>David Gist Media | Home</title>
+  <meta name="description" content="David Gist Media — your source for entertainment, Nigeria, sports and business news.">
   <meta name="theme-color" content="#111111">
-  <meta property="og:title" content="Davidgistmedia">
+  <meta property="og:title" content="David Gist Media">
   <meta property="og:description" content="Your Source for Entertainment & Breaking News across Nigeria.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davidgistmedia.onrender.com/">
@@ -43,7 +43,7 @@
   {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
-    "name": "Davidgistmedia",
+    "name": "David Gist Media",
     "url": "https://davidgistmedia.onrender.com/",
     "sameAs": [
       "https://www.wikidata.org/wiki/Q141446255",
@@ -305,6 +305,155 @@
       #theme-toggle-btn{order:3}
     }
   </style>
+
+  <!-- CNN-style look, kept inside this file so nothing else has to be uploaded -->
+  <style id="dgm-cnn">
+/* ===== CNN look (this used to be cnn-style.css and cnn-colors.css) ===== */
+/* =====================================================
+   David Gist Media - CNN phone/computer look
+   Built from a screen recording of the real CNN phone site.
+   ===================================================== */
+
+/* ---------- Both ---------- */
+/* section headings: small black bar + bold uppercase label (like "CNN SHORTS", "US") */
+.head::before, .cat-head .bar { display: block; width: 4px; height: 1.05em; background: var(--ink); border-radius: 0; }
+.head h2, .cat-head h2 { font-size: .85rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.head { margin-bottom: 12px; }
+
+/* labels above headlines are plain bold, not red capitals */
+.kick { font-size: .8rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.t { font-weight: 500; }
+
+
+/* ---------- Big picture story card (headline, grey serif summary, wide picture) ---------- */
+.big { display: block; }
+.big .bph { display: block; }
+.big .bph img, .big .bph .noimg { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: var(--card); }
+.big .bt { display: block; font-weight: 500; }
+.big:hover .bt { text-decoration: underline; }
+
+/* ---------- Swipe-left rows (like "CNN Shorts") ---------- */
+.swrow { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 0 6px; }
+.swrow::-webkit-scrollbar { display: none; }
+.swc { position: relative; flex: 0 0 min(70%, 280px); aspect-ratio: 4/5; border-radius: 6px; overflow: hidden; background: #222; color: #fff; scroll-snap-align: start; display: block; }
+.swc img, .swc .noimg { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; background: #2a2a2c; }
+.swc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.5) 42%, rgba(0,0,0,0) 72%); }
+.swt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 16px 14px 16px; }
+.swt .kick { color: #fff; opacity: .85; margin-bottom: 5px; }
+.swt b { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.08rem; line-height: 1.22; font-weight: 700; color: #fff; }
+.swc:hover b { text-decoration: underline; }
+@media (max-width: 899px) { .swrow { margin-right: -14px; padding-right: 14px; } }
+@media (min-width: 521px) and (max-width: 899px) { .swrow { margin-right: -20px; padding-right: 20px; } }
+
+/* =====================================================
+   PHONE (below 900px)
+   ===================================================== */
+@media (max-width: 899px) {
+
+  /* header, date bar and scrolling menu tabs stay exactly as they are */
+
+  main { padding-top: 16px; }
+
+  /* the first (featured) story keeps its original look: words on the picture, slideshow counter, badge */
+  .hero-side { margin-top: 8px; }
+
+  /* every other story: small picture on the LEFT, headline on the right, thin line between */
+  .hero { gap: 4px; }
+  .hero-side, .row4, .grid4 { display: block; margin-top: 0; }
+  .pic {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    grid-template-areas: "ph k" "ph t" "ph m";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .pic .ph { grid-area: ph; margin: 0; }
+  .pic .ph img, .pic .noimg { aspect-ratio: 4/3; border-radius: 3px; }
+  .pic .kick { grid-area: k; margin-bottom: 4px; }
+  .pic .t { grid-area: t; font-size: 1.12rem; line-height: 1.28; }
+  .pic .meta { grid-area: m; }
+
+  .item { flex-direction: row; padding: 16px 0; border-top: 1px solid var(--line); }
+  .item:first-of-type { border-top: 1px solid var(--line); padding-top: 16px; }
+  .item .th { flex: 0 0 34%; }
+  .item .t { font-size: 1.12rem; line-height: 1.28; }
+
+
+  /* every story: label, headline, grey serif summary, then a wide picture (like the CNN phone page) */
+  .big { padding: 22px 0 26px; border-top: 1px solid var(--line); }
+  .big .kick { margin: 0 0 6px; }
+  .big .bt { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.01em; }
+  .big .bx { margin: 10px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.4; color: var(--muted); }
+  .big .bph { margin: 16px 0 0; }
+
+  /* sections are separated by a wide light-grey band, edge to edge */
+  .sec, .cols { margin: 26px -14px 0; padding: 18px 14px 0; border-top: 8px solid var(--card); }
+  .side .box { background: transparent; border-radius: 0; padding: 0; }
+  .mr li::before { color: var(--ink); -webkit-text-stroke: 0; }
+}
+@media (min-width: 521px) and (max-width: 899px) {
+  .sec, .cols { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+}
+
+/* =====================================================
+   COMPUTER (900px and wider)
+   ===================================================== */
+@media (min-width: 900px) {
+  .sp-nav a { font-weight: 700; }
+  .sp-nav a.on { border-bottom-color: #c8102e; }
+  .cn-img .t { font-weight: 600; }
+  .cn-text .t, .cn-thumb .t { color: var(--ink); font-weight: 400; }
+  .cn-headline h1 { font-weight: 800; }
+  .side .box { background: var(--card); }
+  .big { display: flex; flex-direction: column; }
+  .big .bph { order: -1; margin: 0 0 10px; }
+  .big .bt { font-size: 1.02rem; font-weight: 600; line-height: 1.28; }
+  .big .bx { display: none; }
+}
+
+/* =====================================================
+   Davidgistmedia colour theme
+   To change a colour later, edit only the numbers below.
+   ===================================================== */
+
+:root {
+  --bg: #ffffff;            /* page */
+  --ink: #111111;           /* headlines and text */
+  --muted: #5f5f5f;         /* dates, small text */
+  --line: #dcdcd8;          /* thin lines */
+  --card: #f1f1f1;          /* light grey bands and boxes */
+  --red: #b80d28;           /* small labels (kickers) */
+  --dg-accent: #c8102e;     /* main brand red */
+}
+
+html[data-theme="dark"] {
+  --bg: #0f0f10;
+  --ink: #f2f2ef;
+  --muted: #a9a9a4;
+  --line: #2a2a2c;
+  --card: #1a1a1c;
+  --red: #ff5468;           /* brighter red so it can be read on black */
+  --dg-accent: #e11d3a;
+}
+
+
+/* red stays the main colour: tags, active menu line, buttons, numbers */
+.sp-nav a.on { border-bottom-color: var(--dg-accent); }
+.lead .tag, .sp-search button { background: var(--dg-accent); }
+.mr li::before { color: var(--dg-accent); }
+.lvh-live, .lv-play { background: var(--dg-accent); }
+
+/* "More ..." links stay quiet grey, like CNN */
+.head a { color: var(--muted); }
+.head a:hover { color: var(--ink); }
+.sp-desk-link:hover { color: var(--dg-accent); }
+.sp-desk-link .dot { background: var(--dg-accent); }
+
+.sp-util { background: var(--card); }
+
+</style>
 </head>
 <body>
 
@@ -319,12 +468,13 @@
     </div>
   </div>
 
-  <!-- Black bar: menu, search, logo, night mode -->
+  <!-- Top bar: menu, search, logo, night mode -->
   <div class="sp-top">
     <div class="in">
       <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <button type="button" class="sp-btn" id="search-btn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-      <a class="sp-brand" href="/">David<span>gistmedia</span></a>
+      <!-- NEW logo name -->
+      <a class="sp-brand" href="/">David<span> Gist Media</span></a>
       <span class="sp-spacer"></span><a class="sp-desk-link" href="live.html"><i class="dot"></i>Watch</a><a class="sp-desk-link" href="podcasts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
       <button type="button" class="sp-btn" id="theme-toggle-btn" aria-label="Switch between light and dark"><span id="theme-icon" style="display:grid;place-items:center"></span></button>
     </div>
@@ -460,9 +610,11 @@
       var $ = function (id) { return document.getElementById(id); };
 
       /* The sections in the menu: [key in the database, name shown] */
+      /* NEW: Health and Opinion added, in a CNN-like order */
       var CATS = [
         ["nigeria", "Nigeria"], ["africa", "Africa"], ["politics", "Politics"],
-        ["entertainment", "Entertainment"], ["sports", "Sport"], ["yoruba", "Yorùbá"], ["business", "Business"],
+        ["business", "Business"], ["health", "Health"], ["opinion", "Opinion"],
+        ["entertainment", "Entertainment"], ["sports", "Sport"], ["yoruba", "Yorùbá"],
         ["technology", "Technology"], ["science", "Science"], ["education", "Education"],
         ["fashion", "Fashion"], ["europe", "Europe"], ["world", "World"], ["local", "Local News"]
       ];
@@ -526,7 +678,7 @@
           var yt = youtubeId(v), isFile = /^https:\/\/\S+\.(mp4|webm|mov|m4v)(\?\S*)?$/i.test(v);
           if (yt || isFile) {
             var s = await Promise.all([setting("live_headline"), setting("live_category"), setting("live_summary"), setting("live_audio_url")]);
-            next = { yt: yt, file: isFile ? v : "", headline: s[0] || "Davidgistmedia Live", category: s[1] || "Live",
+            next = { yt: yt, file: isFile ? v : "", headline: s[0] || "David Gist Media Live", category: s[1] || "Live",
               summary: s[2] || "We are live right now. Watch the broadcast as it happens.", audio: !!s[3] };
           }
         }
@@ -559,7 +711,7 @@
           b.addEventListener("click", function () {
             var f = document.createElement("iframe");
             f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&playsinline=1&rel=0";
-            f.title = "Davidgistmedia live broadcast";
+            f.title = "David Gist Media live broadcast";
             f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
             f.setAttribute("allowfullscreen", "");
             b.parentNode.replaceChild(f, b);
@@ -575,6 +727,17 @@
         return '<a class="pic" ' + href(a) + '><span class="ph">' + picture(a, 600) + '</span>' +
           '<span class="kick">' + escapeHtml(kickerOf(a)) + '</span><h3 class="t">' + escapeHtml(a.title) + '</h3>' +
           '<span class="meta">' + timeAgo(a.published_at) + '</span></a>';
+      }
+      /* a tall card for the swipe-left rows */
+      function swc(a) {
+        return '<a class="swc" ' + href(a) + '>' + picture(a, 700) + '<span class="swt"><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><b>' + escapeHtml(a.title) + '</b></span></a>';
+      }
+      /* every other story: label, headline, summary, then a wide picture */
+      function big(a) {
+        return '<a class="big" ' + href(a) + '><span class="kick">' + escapeHtml(kickerOf(a)) + '</span>' +
+          '<h3 class="bt">' + escapeHtml(a.title) + '</h3>' +
+          (a.excerpt ? '<p class="bx">' + escapeHtml(a.excerpt) + '</p>' : '') +
+          '<span class="bph">' + picture(a, 900) + '</span></a>';
       }
       /* ---------- Big story: one picture, or a slideshow when there are more ---------- */
       var slideTimer = null;
@@ -786,26 +949,27 @@
         var lead0 = live ? null : (list.find(function (a) { return a.featured; }) || list[0]);
         var pool = lead0 ? list.filter(function (a) { return a.id !== lead0.id; }) : list.slice();
         function take(n) { return pool.splice(0, n); }
-        var side = take(2), row = take(4), latest = take(8);
+        var side = take(2), swipe = take(6), row = take(4), latest = take(8);
 
         var liked = list.filter(function (a) { return (a.likes || 0) > 0; })
           .sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 5);
         if (!liked.length) liked = list.slice(0, 5);
 
-        var top = '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side">' + side.map(pic).join("") + '</div></div>';
-        if (row.length) top += '<div class="row4">' + row.map(pic).join("") + '</div>';
+        var top = '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side">' + side.map(big).join("") + '</div></div>';
+        if (swipe.length > 1) top += '<section class="sec swp">' + head("Top stories") + '<div class="swrow">' + swipe.map(swc).join("") + '</div></section>';
+        if (row.length) top += '<div class="row4">' + row.map(big).join("") + '</div>';
         top += '<div class="cols"><div>' + head("Latest news") +
-          (latest.length ? latest.map(item).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
+          (latest.length ? latest.map(big).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
           '</div><aside class="side"><div class="box">' + head("Most liked") +
           '<ol class="mr">' + liked.map(function (a) { return '<li><a ' + href(a) + '>' + escapeHtml(a.title) + '</a></li>'; }).join("") + '</ol></div></aside></div>';
 
         /* a section for each category that still has stories */
         var rest = "";
         CATS.forEach(function (c) {
-          var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 4);
+          var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 6);
           if (items.length < 2) return;
           rest += '<section class="sec">' + head(c[1], sectionLink(c[0]), "More " + escapeHtml(c[1]) + " &rsaquo;") +
-            '<div class="grid4">' + items.map(pic).join("") + '</div></section>';
+            '<div class="swrow">' + items.map(swc).join("") + '</div></section>';
         });
         return { top: top, rest: rest };
       }
@@ -816,8 +980,8 @@
         if (!list.length) return html + '<div class="sp-empty">No ' + escapeHtml(LABEL[key]) + ' stories yet.</div>';
         var pool = list.slice();
         var lead0 = pool.shift(), side = pool.splice(0, 2), rest = pool;
-        html += '<div class="hero"><div>' + lead(lead0) + '</div><div class="hero-side">' + side.map(pic).join("") + '</div></div>';
-        if (rest.length) html += '<section class="sec">' + head("More " + LABEL[key]) + '<div class="grid4">' + rest.map(pic).join("") + '</div></section>';
+        html += '<div class="hero"><div>' + lead(lead0) + '</div><div class="hero-side">' + side.map(big).join("") + '</div></div>';
+        if (rest.length) html += '<section class="sec">' + head("More " + LABEL[key]) + '<div class="grid4">' + rest.map(big).join("") + '</div></section>';
         return html;
       }
 
@@ -827,7 +991,7 @@
         });
         var html = '<h1 class="sp-page">Search results</h1>';
         if (!list.length) return html + '<div class="sp-empty">No stories match &ldquo;' + escapeHtml(q) + '&rdquo;.</div>';
-        return html + '<div class="grid4">' + list.map(pic).join("") + '</div>';
+        return html + '<div class="grid4">' + list.map(big).join("") + '</div>';
       }
 
       function show() {
@@ -855,7 +1019,7 @@
         wireLead($("hero-section"));
         wireLive($("hero-section"));
         document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
-        document.title = (key === "home" || q ? "Davidgistmedia | Home" : LABEL[key] + " | Davidgistmedia");
+        document.title = (key === "home" || q ? "David Gist Media | Home" : LABEL[key] + " | David Gist Media");
       }
 
       window.addEventListener("hashchange", function () { query = ""; $("search-input").value = ""; show(); window.scrollTo(0, 0); });
@@ -983,7 +1147,10 @@
 
   <script src="js/live-audio-home.js?v=2"></script>
   <script src="js/podcast-home.js"></script>
-  <script src="js/video-home.js?v=2"></script>
+  <!-- NEW version number so phones load the new video section -->
+  <script src="js/video-home.js?v=4"></script>
+  <!-- NEW: Weather, Features, Newsletter, dropdown menus and Weather / Features / Games links -->
+  <script src="js/dgm-extras.js?v=3"></script>
   <script src="js/install-banner.js?v=1"></script>
 
   <script>
