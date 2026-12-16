@@ -1,80 +1,104 @@
 /* =====================================================
-   David Gist Media - CNN phone/computer look
-   Built from a screen recording of the real CNN phone site.
-   Keep this AFTER the <style> block in index.html.
+   Davidgistmedia — CNN-style look (phone + computer)
+   Add this AFTER your existing <style> block in index.html
    ===================================================== */
 
-/* ---------- Both ---------- */
-/* section headings: small black bar + bold uppercase label (like "CNN SHORTS", "US") */
-.head::before, .cat-head .bar { display: block; width: 4px; height: 1.05em; background: var(--ink); border-radius: 0; }
-.head h2, .cat-head h2 { font-size: .85rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+/* ---------- Both: red logo, bold CNN-style headlines ---------- */
+.sp-brand { color: #c8102e; }
+.sp-brand span { color: var(--ink); }
+.sp-brand { font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-weight: 900; letter-spacing: -.03em; }
+.t, .cn-headline h1, .lead h2, .lvh-cap h2 { font-weight: 800; }
+.kick { color: #c8102e; letter-spacing: .05em; }
 .head { margin-bottom: 12px; }
-
-/* labels above headlines are plain bold, not red capitals */
-.kick { font-size: .8rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--ink); }
-.t { font-weight: 500; }
+.head h2 { text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.head::before { display: none; }
 
 /* =====================================================
-   PHONE (below 900px)
+   PHONE  (below 900px)
+   White header with centred red logo, big picture with the
+   headline UNDER it, then a list: headline left, small picture right
    ===================================================== */
 @media (max-width: 899px) {
 
-  /* header, date bar and scrolling menu tabs stay exactly as they are */
+  /* header: white bar, menu left, logo in the middle, night mode right */
+  .sp-top { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+  .sp-top .in { position: relative; min-height: 52px; padding: 8px 12px; }
+  .sp-btn { color: var(--ink); border-color: var(--line); }
+  #menu-btn, #search-btn { color: var(--ink); }
+  .sp-brand { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 1.2rem; white-space: nowrap; }
+  .sp-drawer { background: var(--bg); border-top: 1px solid var(--line); }
+  .sp-drawer a { color: var(--ink); border-bottom: 1px solid var(--line); }
+  .sp-util { background: var(--bg); }
 
-  main { padding-top: 16px; }
+  /* menu: bold, black, red line under the active one */
+  .sp-nav { border-bottom: 1px solid var(--line); }
+  .sp-nav a { color: var(--ink); font-size: .88rem; padding: 13px 12px 10px; }
+  .sp-nav a.on { border-bottom-color: #c8102e; }
 
-  /* big story: label, headline, grey serif summary, then the picture */
-  .lead { display: flex; flex-direction: column; aspect-ratio: auto; background: transparent; color: var(--ink); border-radius: 0; overflow: visible; }
+  main { padding-top: 14px; }
+
+  /* big story: picture on top, headline underneath (not on the picture) */
+  .lead { aspect-ratio: auto; background: transparent; color: var(--ink); border-radius: 0; overflow: visible; }
   .lead::after { display: none; }
-  .lead .cap { order: 1; position: static; padding: 0 0 12px; pointer-events: auto; }
-  .lead > img { order: 2; position: static; width: 100%; height: auto; aspect-ratio: 16/10; border-radius: 4px; }
-  .lead .slides { order: 2; position: relative; inset: auto; aspect-ratio: 16/10; border-radius: 4px; }
-  .lead .tag { background: none; color: #c8102e; padding: 0; margin: 0 0 6px; font-size: .8rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
-  .lead h2 { color: var(--ink); font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
-  .lead p { margin: 10px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; line-height: 1.4; color: var(--muted); }
-  .lead .meta { color: var(--muted); margin-top: 8px; }
-  .lead .count { top: auto; bottom: 10px; right: 10px; }
+  .lead > img { position: static; width: 100%; height: auto; aspect-ratio: 16/10; border-radius: 3px; }
+  .lead .slides { position: relative; inset: auto; aspect-ratio: 16/10; border-radius: 3px; }
+  .lead .cap { position: static; padding: 12px 0 4px; }
+  .lead .tag { background: none; color: #c8102e; padding: 0; margin: 0 0 6px; font-size: .72rem; }
+  .lead h2 { color: var(--ink); font-size: 1.65rem; line-height: 1.12; }
+  .lead p { color: var(--muted); font-size: .98rem; }
+  .lead .meta { color: var(--muted); }
+  .lead .count { top: 10px; right: 10px; }
+  .lead-media .cap, .lead-multi .cap { pointer-events: auto; }
 
-  /* every other story: small picture on the LEFT, headline on the right, thin line between */
-  .hero { gap: 4px; }
+  /* all other stories become a list: words on the left, small picture on the right */
+  .hero { gap: 6px; }
   .hero-side, .row4, .grid4 { display: block; margin-top: 0; }
   .pic {
     display: grid;
-    grid-template-columns: 34% minmax(0, 1fr);
-    grid-template-areas: "ph k" "ph t" "ph m";
+    grid-template-columns: minmax(0, 1fr) 34%;
+    grid-template-areas: "k ph" "t ph" "m ph";
     grid-template-rows: auto auto 1fr;
     column-gap: 14px;
-    padding: 16px 0;
+    padding: 14px 0;
     border-top: 1px solid var(--line);
   }
   .pic .ph { grid-area: ph; margin: 0; }
   .pic .ph img, .pic .noimg { aspect-ratio: 4/3; border-radius: 3px; }
-  .pic .kick { grid-area: k; margin-bottom: 4px; }
-  .pic .t { grid-area: t; font-size: 1.12rem; line-height: 1.28; }
+  .pic .kick { grid-area: k; }
+  .pic .t { grid-area: t; font-size: 1.08rem; }
   .pic .meta { grid-area: m; }
+  .row4 { margin-top: 0; }
 
-  .item { flex-direction: row; padding: 16px 0; border-top: 1px solid var(--line); }
-  .item:first-of-type { border-top: 1px solid var(--line); padding-top: 16px; }
+  .item { flex-direction: row-reverse; border-top: 1px solid var(--line); padding: 14px 0; }
+  .item:first-of-type { border-top: 1px solid var(--line); padding-top: 14px; }
   .item .th { flex: 0 0 34%; }
-  .item .t { font-size: 1.12rem; line-height: 1.28; }
 
-  /* sections are separated by a wide light-grey band, edge to edge */
-  .sec, .cols { margin: 26px -14px 0; padding: 18px 14px 0; border-top: 8px solid var(--card); }
-  .side .box { background: transparent; border-radius: 0; padding: 0; }
-  .mr li::before { color: var(--ink); -webkit-text-stroke: 0; }
-}
-@media (min-width: 521px) and (max-width: 899px) {
-  .sec, .cols { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+  .cols { margin-top: 28px; }
+  .sec { margin-top: 30px; border-top: 2px solid var(--ink); padding-top: 12px; }
+  .side .box { border-radius: 0; background: transparent; padding: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
 }
 
 /* =====================================================
-   COMPUTER (900px and wider)
+   COMPUTER  (900px and wider)
    ===================================================== */
 @media (min-width: 900px) {
-  .sp-nav a { font-weight: 700; }
+  .sp-brand { font-size: 2.2rem; }
+  .sp-nav a { text-transform: none; font-weight: 700; letter-spacing: .01em; }
   .sp-nav a.on { border-bottom-color: #c8102e; }
-  .cn-img .t { font-weight: 600; }
-  .cn-text .t, .cn-thumb .t { color: var(--ink); font-weight: 400; }
-  .cn-headline h1 { font-weight: 800; }
-  .side .box { background: var(--card); }
+
+  /* bolder headlines like CNN */
+  .cn-img .t { font-weight: 700; font-size: 1.15rem; }
+  .cn-text .t { color: var(--ink); font-weight: 500; }
+  .cn-thumb .t { color: var(--ink); font-weight: 500; }
+  .cn-headline h1 { font-weight: 900; font-size: clamp(2.1rem, 2.9vw, 2.9rem); }
+
+  /* section blocks: thick black line on top, uppercase title */
+  .cn-sec .head { border-top: 2px solid var(--ink); padding-top: 10px; }
+  .cols .head, .side .head { border-top: 2px solid var(--ink); padding-top: 10px; }
+  .side .box { border-radius: 0; background: transparent; padding: 0; }
+}
+
+/* very small phones: keep the long name inside the header */
+@media (max-width: 380px) {
+  .sp-brand { font-size: 1.02rem; }
 }
