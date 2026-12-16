@@ -365,6 +365,12 @@
 .adb { margin: 22px 0 6px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 0 12px; min-height: 120px; }
 .adb .adl { display: block; margin-bottom: 8px; font-size: .78rem; color: var(--muted); }
 
+.big.plain { border-top: 0; padding: 2px 0 20px; }
+.big.plain .bph { margin: 14px 0 0; }
+.catrows .rw { padding: 12px 0; }
+.catrows .rw .kick { display: none; }
+.swt .vt { color: #fff; margin-top: 8px; font-size: .85rem; }
+
 /* =====================================================
    PHONE (below 900px)
    ===================================================== */
@@ -801,7 +807,12 @@ html[data-theme="dark"] {
       }
       /* a tall card for the swipe-left rows */
       function swc(a) {
-        return '<a class="swc" ' + href(a) + '>' + picture(a, 700) + '<span class="swt"><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><b>' + escapeHtml(a.title) + '</b></span></a>';
+        var d = videoList(a).length ? dur(a) : "";
+        return '<a class="swc" ' + href(a) + '>' + picture(a, 700) + '<span class="swt"><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><b>' + escapeHtml(a.title) + '</b>' + d + '</span></a>';
+      }
+      /* headline above a wide picture, nothing else (the way CNN opens each section) */
+      function bigp(a) {
+        return '<a class="big plain" ' + href(a) + '><h3 class="bt">' + escapeHtml(a.title) + '</h3><span class="bph">' + picture(a, 900) + '</span></a>';
       }
       /* every other story: label, headline, summary, then a wide picture */
       function big(a, noSummary) {
@@ -1039,14 +1050,29 @@ html[data-theme="dark"] {
           '<ol class="mr">' + liked.map(function (a) { return '<li><a ' + href(a) + '>' + escapeHtml(a.title) + '</a></li>'; }).join("") + '</ol></div></aside></div>';
         top += adBlock();
 
-        /* a section for each category that still has stories */
-        var rest = "";
+        /* each category the way CNN does it: a big headline + picture, a grey band, then the section title with picture rows.
+           Swipe-left rows are placed between the categories. */
+        function swipeSec(title, arr) { return '<section class="sec swp">' + head(title) + '<div class="swrow">' + arr.map(swc).join("") + '</div></section>'; }
+        var groups = [], used = {};
         CATS.forEach(function (c) {
-          var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 6);
+          var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 5);
           if (items.length < 2) return;
-          rest += '<section class="sec">' + head(c[1], sectionLink(c[0]), "More " + escapeHtml(c[1]) + " &rsaquo;") +
-            '<div class="swrow">' + items.map(swc).join("") + '</div></section>';
+          items.forEach(function (a) { used[a.id] = 1; });
+          groups.push({ c: c, items: items });
         });
+        var likedAll = list.filter(function (a) { return (a.likes || 0) > 0; }).sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 8);
+        var gens = [
+          function () { return likedAll.length > 1 ? swipeSec("Most liked", likedAll) : ""; },
+          function () { var v = list.filter(function (a) { return videoList(a).length; }).slice(0, 8); return v.length > 1 ? swipeSec("Watch", v) : ""; },
+          function () { var m = pool.filter(function (a) { return !used[a.id]; }).slice(0, 8); return m.length > 1 ? swipeSec("More to explore", m) : ""; }
+        ];
+        var rest = "", g = 0;
+        groups.forEach(function (gr, i) {
+          rest += '<section class="sec">' + bigp(gr.items[0]) + '</section>' +
+            '<section class="sec catrows">' + head(gr.c[1], sectionLink(gr.c[0]), "More " + escapeHtml(gr.c[1]) + " &rsaquo;") + gr.items.slice(1).map(rw).join("") + '</section>';
+          if ((i + 1) % 2 === 0 && g < gens.length) rest += gens[g++]();
+        });
+        while (g < gens.length) rest += gens[g++]();
         return { top: top, rest: rest };
       }
 
