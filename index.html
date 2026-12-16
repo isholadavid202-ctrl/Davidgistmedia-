@@ -74,6 +74,8 @@
     a{color:inherit;text-decoration:none}
     h1,h2,h3{margin:0}
     [hidden]{display:none !important}
+    /* the "Watch & Listen" block in the middle of the homepage is removed (Watch and Listen stay in the menu) */
+    #dg-media{display:none !important}
 
     /* ---------- grey bar: date on the left, account on the right ---------- */
     .sp-util{background:var(--card);border-bottom:1px solid var(--line)}
@@ -91,11 +93,22 @@
     .sp-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
     #menu-btn,#search-btn{border:0;width:36px;height:36px}
 
-    /* menu drawer and search bar */
-    .sp-drawer{background:#111;border-top:1px solid #2b2b2b}
-    .sp-drawer .in{max-width:1400px;margin:0 auto;padding:4px 20px 10px;display:flex;flex-direction:column}
-    .sp-drawer a{padding:12px 0;border-bottom:1px solid #2b2b2b;color:#e6e6e6;font-weight:700;font-size:.95rem}
-    .sp-drawer a:hover{color:#fff}
+    /* full-screen menu (like the CNN menu): close button, search, sign in, Listen / Watch, then every section */
+    .sp-drawer{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .sp-drawer .in{max-width:640px;margin:0 auto;padding:0 20px 48px}
+    .dr-top{display:flex;align-items:center;gap:14px;padding:16px 0 12px;border-bottom:2px solid var(--ink)}
+    .dr-x{border:0;background:transparent;color:var(--ink);cursor:pointer;padding:4px;display:grid;place-items:center}
+    .dr-logo{font:700 1.35rem Georgia,"Times New Roman",serif;color:var(--ink)}
+    .dr-logo span{color:var(--dg-accent)}
+    .dr-search{display:flex;margin:22px 0 6px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+    .dr-search input{flex:1;min-width:0;border:0;padding:14px;font-size:1rem;background:transparent;color:var(--ink);font-family:inherit;outline:none}
+    .dr-search button{border:0;background:transparent;color:var(--ink);padding:0 14px;cursor:pointer;display:grid;place-items:center}
+    .sp-drawer a.dr-big{display:block;padding:20px 0 16px;font-size:1.3rem;font-weight:800;color:var(--ink)}
+    .sp-drawer a.dr-l{display:block;padding:12px 0;font-size:1.05rem;font-weight:500;color:var(--ink)}
+    .sp-drawer a.dr-l:hover,.sp-drawer a.dr-big:hover{text-decoration:underline}
+    .dr-sep{height:1px;background:var(--line);margin:10px 0}
+    .dr-small a.dr-l{font-size:.92rem;color:var(--muted)}
+    body.dr-open{overflow:hidden}
     .sp-search{background:var(--card);border-bottom:1px solid var(--line)}
     .sp-search form{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;gap:8px}
     .sp-search input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit}
@@ -247,7 +260,7 @@
 
     /* Computers: a centred page, not stretched edge to edge */
     @media (min-width:900px){
-      .sp-util .in,.sp-top .in,.sp-drawer .in,.sp-nav .in,.sp-search form,main{max-width:1400px;padding-left:32px;padding-right:32px}
+      .sp-util .in,.sp-top .in,.sp-nav .in,.sp-search form,main{max-width:1400px;padding-left:32px;padding-right:32px}
     }
 
     /* ---- Computers: a clean news-site header and front page ---- */
@@ -260,8 +273,6 @@
       #menu-btn,#search-btn{color:var(--ink,var(--h-ink,#141414))}
       .sp-nav{border-top:1px solid var(--line,var(--h-line,#e3e3e3));border-bottom:2px solid var(--ink,var(--h-ink,#141414))}
       .sp-nav a{padding:13px 16px 11px;font-size:.92rem;color:var(--ink,var(--h-ink,#141414))}
-      .sp-drawer .in,.sp-drawer .hd-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;padding:26px 24px 34px}
-      .sp-drawer a{border-bottom:0;padding:8px 0;font-size:.98rem}
       .head h2{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase}
       .head::before{width:4px;height:1.15em}
     }
@@ -541,15 +552,7 @@ html[data-theme="dark"] {
   </div>
 
   <div class="sp-drawer" id="drawer" hidden>
-    <div class="in">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="editorial-policy.html">Editorial Policy</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="staff.html">Staff login</a>
-      <a href="admin.html">Admin login</a>
-    </div>
+    <div class="in" id="drawer-in"></div>
   </div>
 
   <div class="sp-search" id="search-bar" hidden>
@@ -673,10 +676,10 @@ html[data-theme="dark"] {
       /* NEW: Health and Opinion added, in a CNN-like order */
       var CATS = [
         ["nigeria", "Nigeria"], ["africa", "Africa"], ["politics", "Politics"],
-        ["business", "Business"], ["health", "Health"], ["opinion", "Opinion"],
+        ["business", "Business"], ["markets", "Markets"], ["health", "Health"], ["opinion", "Opinion"],
         ["entertainment", "Entertainment"], ["sports", "Sport"], ["yoruba", "Yorùbá"],
-        ["technology", "Technology"], ["science", "Science"], ["education", "Education"],
-        ["fashion", "Fashion"], ["europe", "Europe"], ["world", "World"], ["local", "Local News"]
+        ["technology", "Technology"], ["science", "Science"], ["climate", "Climate"], ["education", "Education"],
+        ["fashion", "Fashion"], ["travel", "Travel"], ["europe", "Europe"], ["world", "World"], ["local", "Local News"]
       ];
       var LABEL = {};
       CATS.forEach(function (c) { LABEL[c[0]] = c[1]; });
@@ -1214,11 +1217,79 @@ html[data-theme="dark"] {
       });
       $("search-form").addEventListener("submit", function (e) { e.preventDefault(); query = $("search-input").value; show(); });
       $("search-input").addEventListener("input", function (e) { query = e.target.value; show(); });
-      $("menu-btn").addEventListener("click", function () {
-        var d = $("drawer");
-        d.hidden = !d.hidden;
-        this.setAttribute("aria-expanded", String(!d.hidden));
+      /* ---------- Full-screen menu (the three lines button) ---------- */
+      var XI = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+      var SI = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+      function dl(href, label) { return '<a class="dr-l" href="' + href + '">' + escapeHtml(label) + '</a>'; }
+      function renderDrawer() {
+        var cats = CATS.map(function (c) {
+          return '<a class="dr-l" href="' + sectionLink(c[0]) + '">' + escapeHtml(c[1]) + '</a>';
+        }).join("");
+        $("drawer-in").innerHTML =
+          '<div class="dr-top"><button type="button" class="dr-x" id="drawer-close" aria-label="Close menu">' + XI + '</button>' +
+          '<a class="dr-logo" href="/">David<span> Gist Media</span></a></div>' +
+          '<form class="dr-search" id="drawer-search"><input type="text" id="drawer-q" placeholder="Search David Gist Media..." aria-label="Search">' +
+          '<button type="submit" aria-label="Search">' + SI + '</button></form>' +
+          '<a class="dr-big" id="drawer-account" href="profile.html">Sign in</a>' +
+          '<div class="dr-sep"></div>' + dl("podcasts.html", "Listen") + dl("live.html", "Watch") +
+          '<div class="dr-sep"></div>' +
+          '<a class="dr-l" href="#" id="drawer-home">Home</a>' + cats +
+          dl("index.html?go=dgm-weather", "Weather") + dl("index.html?go=dgm-features", "Features") +
+          dl("index.html?q=Ukraine", "Ukraine-Russia War") + dl("index.html?q=Gaza", "Israel-Hamas War") +
+          '<div class="dr-sep"></div>' +
+          dl("videos.html", "Videos") + dl("live-audio.html", "Live Audio") + dl("games.html", "Games") +
+          '<div class="dr-sep"></div><div class="dr-small">' +
+          dl("about.html", "About") + dl("contact.html", "Contact") + dl("editorial-policy.html", "Editorial Policy") +
+          dl("privacy-policy.html", "Privacy") + dl("terms.html", "Terms") + dl("staff.html", "Staff login") + dl("admin.html", "Admin login") +
+          '</div>';
+      }
+      function openDrawer() {
+        var d = $("drawer"), acc = $("top-account-link"), me = $("drawer-account");
+        if (me && acc) me.textContent = (acc.textContent || "").trim() || "Sign in";
+        d.hidden = false;
+        d.scrollTop = 0;
+        document.body.classList.add("dr-open");
+        $("menu-btn").setAttribute("aria-expanded", "true");
+      }
+      function closeDrawer() {
+        $("drawer").hidden = true;
+        document.body.classList.remove("dr-open");
+        $("menu-btn").setAttribute("aria-expanded", "false");
+      }
+      renderDrawer();
+      $("menu-btn").addEventListener("click", openDrawer);
+      $("drawer").addEventListener("click", function (e) {
+        if (e.target.closest("#drawer-close")) { closeDrawer(); return; }
+        var home = e.target.closest("#drawer-home");
+        if (home) {
+          e.preventDefault();
+          closeDrawer();
+          query = ""; $("search-input").value = "";
+          history.pushState(null, "", location.pathname);
+          show(); window.scrollTo(0, 0);
+          return;
+        }
+        if (e.target.closest("a")) closeDrawer();
       });
+      $("drawer").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = $("drawer-q").value;
+        closeDrawer();
+        $("search-input").value = v;
+        query = v; show(); window.scrollTo(0, 0);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("drawer").hidden) closeDrawer(); });
+
+      /* safety net: if a "Watch & Listen" heading is drawn by another script, hide that block */
+      function hideWatchListen() {
+        [].slice.call(document.querySelectorAll("main h1, main h2, main h3, main div, main span")).forEach(function (el) {
+          if (el.children.length === 0 && /^\s*watch\s*(&|and)\s*listen\s*$/i.test(el.textContent || "")) {
+            var box = el.closest("section") || (el.parentElement && el.parentElement.parentElement && el.parentElement.parentElement.tagName !== "MAIN" ? el.parentElement : null);
+            if (box && box.tagName !== "MAIN" && box.tagName !== "BODY") box.style.display = "none";
+          }
+        });
+      }
+      [800, 2500, 5000].forEach(function (t) { setTimeout(hideWatchListen, t); });
 
       var themeIcon = $("theme-icon");
       var MOON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
