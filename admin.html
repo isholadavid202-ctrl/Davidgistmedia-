@@ -150,6 +150,19 @@
             </div>
           </div>
 
+          <!-- NEW: label shown above the headline on the homepage, like CNN -->
+          <label for="story-label">Label (shown above the headline, like CNN)</label>
+          <select id="story-label">
+            <option value="">No label (show the section name)</option>
+            <option value="Analysis">Analysis</option>
+            <option value="Developing">Developing</option>
+            <option value="Exclusive">Exclusive</option>
+            <option value="Breaking">Breaking</option>
+            <option value="Opinion">Opinion</option>
+            <option value="Explainer">Explainer</option>
+          </select>
+          <small class="dgm-hint">Choose "Developing" to put this story in the DEVELOPING box on the homepage.</small>
+
           <!-- Sport: appears when the category is Sports. It adds the sport's tag for you, so the story shows under that sport on the Sport page. -->
           <div id="sport-pick" style="display:none">
             <label for="sport-kind">Sport (shows this story under that sport on the Sport page)</label>
@@ -331,6 +344,61 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase-client.js"></script>
+
+  <!-- NEW: adds the Label to the story when it is published or edited -->
+  <script>
+    (function () {
+      var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
+      var sel = document.getElementById("story-label");
+      var idEl = document.getElementById("article-id") || document.getElementById("story-id");
+      if (!sb || !sel) return;
+
+      function withLabel(v) {
+        function one(row) {
+          if (row && typeof row === "object" && "title" in row) {
+            var copy = Object.assign({}, row);
+            copy.label = sel.value || null;
+            return copy;
+          }
+          return row;
+        }
+        return Array.isArray(v) ? v.map(one) : one(v);
+      }
+
+      var prev = sb.from.bind(sb);
+      sb.from = function (table) {
+        var q = prev(table);
+        if (table !== "articles") return q;
+        var oi = q.insert.bind(q), ou = q.update.bind(q);
+        q.insert = function (v, o) { return oi(withLabel(v), o); };
+        q.update = function (v, o) { return ou(withLabel(v), o); };
+        return q;
+      };
+
+      /* when a story is opened for editing, show its saved label */
+      var lastId = "";
+      setInterval(async function () {
+        if (!idEl) return;
+        var id = idEl.value || "";
+        if (id === lastId) return;
+        lastId = id;
+        if (!id) { sel.value = ""; return; }
+        try {
+          var r = await prev("articles").select("label").eq("id", id).maybeSingle();
+          if (r && r.data) sel.value = r.data.label || "";
+        } catch (e) {}
+      }, 600);
+
+      /* after publishing, clear the label box */
+      var form = document.getElementById("article-form") || document.getElementById("story-form");
+      if (form) form.addEventListener("submit", function () {
+        setTimeout(function () {
+          var t = document.getElementById("title");
+          if (t && !t.value.trim()) sel.value = "";
+        }, 2500);
+      });
+    })();
+  </script>
 
   <!-- Photo caption: adds the caption to the story when it is published or edited -->
   <script>
@@ -913,8 +981,9 @@
       function closePv() { pv.classList.remove("on"); }
       $("dgm-prev").addEventListener("click", function () {
         var cat = $("category"), label = cat.options[cat.selectedIndex].text;
+        var lab = $("story-label") ? $("story-label").value : "";
         var paras = $("content").value.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
-        pvb.innerHTML = '<div style="color:#c8102e;font-weight:800;font-size:.8rem;margin-bottom:6px">' + esc(label) + '</div>' +
+        pvb.innerHTML = '<div style="color:#c8102e;font-weight:800;font-size:.8rem;margin-bottom:6px">' + esc(lab || label) + '</div>' +
           '<h1>' + esc($("title").value || "Your headline") + '</h1>' +
           ($("excerpt").value.trim() ? '<p class="ex">' + esc($("excerpt").value) + '</p>' : '') +
           '<div class="by">By ' + esc($("author").value || "Davidgistmedia") + ' &middot; just now</div>' +
@@ -928,7 +997,7 @@
 
       /* ----- automatic draft saved on this device ----- */
       var KEY = "dgm_admin_draft_v1";
-      var FIELDS = ["title", "category", "author", "tags", "excerpt", "content", "image-caption"];
+      var FIELDS = ["title", "category", "author", "story-label", "tags", "excerpt", "content", "image-caption"];
       var bar = $("dgm-draft-bar"), submittedAt = 0, dirty = false;
 
       function readDraft() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
