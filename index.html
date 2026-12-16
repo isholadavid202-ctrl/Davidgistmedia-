@@ -372,6 +372,33 @@
 .swt .vt { color: #fff; margin-top: 8px; font-size: .85rem; }
 
 /* =====================================================
+   NEW: CNN top story (label, headline, grey serif summary, wide picture)
+   and the DEVELOPING block (time on the left, headline on the right)
+   ===================================================== */
+.topstory { display: block; padding: 2px 0 22px; }
+.topstory .kick { margin: 0 0 8px; font-size: .95rem; }
+.topstory .bt { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.13; letter-spacing: -.01em; }
+.topstory .bx { margin: 12px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.4; color: var(--muted); }
+.topstory .bph { display: block; margin: 16px 0 0; }
+.topstory .bph img, .topstory .bph .noimg { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; background: var(--card); }
+.topstory .meta { margin-top: 10px; }
+.topstory:hover .bt { text-decoration: underline; }
+
+.dev { margin-top: 30px; }
+.dev .head { margin-bottom: 4px; }
+.dev .head::before { background: var(--ink); }
+.dev-row { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+.dev-time { flex: 0 0 27%; font-size: .9rem; color: var(--red); line-height: 1.35; padding-top: 2px; }
+.dev-t { flex: 1; min-width: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.dev-row:hover .dev-t { text-decoration: underline; }
+@media (max-width: 899px) {
+  .dev { margin: 26px -14px 0; padding: 18px 14px 0; border-top: 8px solid var(--card); }
+}
+@media (min-width: 521px) and (max-width: 899px) {
+  .dev { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+}
+
+/* =====================================================
    PHONE (below 900px)
    ===================================================== */
 @media (max-width: 899px) {
@@ -654,10 +681,15 @@ html[data-theme="dark"] {
       /* Sport and Yoruba stories live on their own pages, so they are not listed on the main site */
       function isMain(a) { return a && a.category !== "sports" && a.category !== "yoruba"; }
       var query = "";
-      var CACHE_KEY = "dg_home_cache_v3";
+      var CACHE_KEY = "dg_home_cache_v4";
 
       function href(a) { return 'href="article.html?slug=' + encodeURIComponent(a.slug) + '"'; }
-      function kickerOf(a) { return LABEL[a.category] || a.category || "News"; }
+      /* NEW: if a story has a "label" (Analysis, Developing, Exclusive, Opinion...), that is shown above the headline like on CNN.
+         If it has no label, the section name is shown as before. */
+      function kickerOf(a) {
+        var l = String(a.label == null ? "" : a.label).trim();
+        return l || LABEL[a.category] || a.category || "News";
+      }
       function by(a) { return escapeHtml(a.author || "Davidgistmedia") + " &middot; " + timeAgo(a.published_at); }
       function sectionLink(key) { return key === "sports" ? "sport.html" : key === "yoruba" ? "yoruba.html" : "#" + key; }
 
@@ -821,6 +853,24 @@ html[data-theme="dark"] {
           (a.excerpt && noSummary !== true ? '<p class="bx">' + escapeHtml(a.excerpt) + '</p>' : '') +
           '<span class="bph">' + picture(a, 900) + '</span></a>';
       }
+
+      /* NEW: the CNN top story on the phone: label, big headline, grey serif summary, wide picture */
+      function topStory(a) {
+        return '<a class="topstory" ' + href(a) + '><span class="kick">' + escapeHtml(kickerOf(a)) + '</span>' +
+          '<h2 class="bt">' + escapeHtml(a.title) + '</h2>' +
+          (a.excerpt ? '<p class="bx">' + escapeHtml(a.excerpt) + '</p>' : '') +
+          '<span class="bph">' + picture(a, 1000) + '</span>' + dur(a) +
+          '<span class="meta">' + leadBy(a) + '</span></a>';
+      }
+      /* NEW: DEVELOPING block. Shows stories whose label is "Developing": time on the left, headline on the right. */
+      function devBlock(list) {
+        var d = list.filter(function (a) { return /^developing$/i.test(String(a.label == null ? "" : a.label).trim()); }).slice(0, 5);
+        if (!d.length) return "";
+        return '<section class="dev">' + head("Developing") + d.map(function (a) {
+          return '<a class="dev-row" ' + href(a) + '><span class="dev-time">' + timeAgo(a.published_at) + '</span><span class="dev-t">' + escapeHtml(a.title) + '</span></a>';
+        }).join("") + '</section>';
+      }
+
       /* ---------- Big story: one picture, or a slideshow when there are more ---------- */
       var slideTimer = null;
       function isHttps(u) { return /^https:\/\//i.test(String(u || "")); }
@@ -1026,7 +1076,7 @@ html[data-theme="dark"] {
           var dgroups = CATS.map(function (c) {
             return { label: c[1], link: sectionLink(c[0]), more: "More " + c[1] + " &rsaquo;", items: dpool.filter(function (a) { return a.category === c[0]; }).slice(0, 3) };
           }).filter(function (g) { return g.items.length; });
-          return { top: dh.html + cnnCols(dlatest, list, "Latest news", "Most liked"), rest: cnnRows(dgroups) };
+          return { top: dh.html + devBlock(list) + cnnCols(dlatest, list, "Latest news", "Most liked"), rest: cnnRows(dgroups) };
         } catch (err) { if (window.console) console.error("desktop layout", err); } }
         var lead0 = live ? null : (list.find(function (a) { return a.featured; }) || list[0]);
         var pool = lead0 ? list.filter(function (a) { return a.id !== lead0.id; }) : list.slice();
@@ -1040,7 +1090,12 @@ html[data-theme="dark"] {
         /* two "packages": a main story with its summary and picture, then plain links under it */
         var pk1 = (side[0] ? big(side[0]) : "") + [links[0], links[1]].filter(Boolean).map(tl).join("");
         var pk2 = (side[1] ? big(side[1]) : "") + [links[2], links[3]].filter(Boolean).map(tl).join("");
-        var top = '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side"><div class="pkg">' + pk1 + '</div><div class="pkg">' + pk2 + '</div></div></div>';
+        /* NEW: a story with no video and one picture opens like CNN (label, headline, grey summary, picture).
+           A story with video or many pictures keeps the card with the player / slideshow. */
+        var useTop = lead0 && !videoList(lead0).length && leadPictures(lead0).length < 2;
+        var leadHtml = lead0 ? (useTop ? topStory(lead0) : lead(lead0)) : liveMob();
+        var top = '<div class="hero"><div>' + leadHtml + '</div><div class="hero-side"><div class="pkg">' + pk1 + '</div><div class="pkg">' + pk2 + '</div></div></div>';
+        top += devBlock(list);
         if (swipe.length > 1) top += '<section class="sec swp">' + head("Top stories") + '<div class="swrow">' + swipe.map(swc).join("") + '</div></section>';
         top += adBlock();
         if (more.length) top += '<section class="sec">' + head("More top stories") + big(more[0], true) + more.slice(1).map(rw).join("") + '</section>';
@@ -1189,12 +1244,13 @@ html[data-theme="dark"] {
           return;
         }
         var base = "id,slug,title,excerpt,image_url,category,author,published_at,likes,featured";
-        var sets = [base + ",images,video_url", base + ",images", base];
+        /* NEW: tries to read the optional "label" column first; if it does not exist yet it falls back to the old lists */
+        var sets = [base + ",images,video_url,label", base + ",images,video_url", base + ",images", base];
         var res = null;
         for (var i = 0; i < sets.length; i++) {
           res = await sb.from("articles").select(sets[i]).not("category", "in", "(sports,yoruba)").order("published_at", { ascending: false }).limit(100);
           if (!res.error) break;
-          if (!/images|video_url|column/i.test(res.error.message || "")) break;
+          if (!/images|video_url|label|column/i.test(res.error.message || "")) break;
         }
         if (res.error) {
           if (!cached || !cached.length) $("hero-section").innerHTML = '<div class="sp-empty">Couldn\'t load stories right now. Please try again.</div>';
