@@ -345,6 +345,26 @@
 @media (max-width: 899px) { .swrow { margin-right: -14px; padding-right: 14px; } }
 @media (min-width: 521px) and (max-width: 899px) { .swrow { margin-right: -20px; padding-right: 20px; } }
 
+/* ---------- CNN-style text links, picture rows, play + length, ad label ---------- */
+.tl { display: block; padding: 16px 0; border-top: 1px solid var(--line); }
+.tl .kick { margin: 0 0 4px; }
+.tl .tlt { display: block; font-size: 1.12rem; line-height: 1.3; font-weight: 400; }
+.tl:hover .tlt, .rw:hover .rwt { text-decoration: underline; }
+.vt { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: .95rem; font-weight: 800; color: var(--ink); }
+.vt svg { flex: 0 0 auto; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.vt svg path { fill: currentColor; stroke: none; }
+.vt em { font-style: normal; }
+.vt em:empty { display: none; }
+.rw { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.rw .rwi { flex: 0 0 29%; }
+.rw .rwi img, .rw .rwi .noimg { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 6px; background: var(--card); }
+.rw .rwb { flex: 1; min-width: 0; }
+.rw .kick { margin: 0 0 4px; }
+.rw .rwt { display: block; font-size: 1.12rem; line-height: 1.3; font-weight: 400; }
+.pkg { margin-top: 6px; }
+.adb { margin: 22px 0 6px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 0 12px; min-height: 120px; }
+.adb .adl { display: block; margin-bottom: 8px; font-size: .78rem; color: var(--muted); }
+
 /* =====================================================
    PHONE (below 900px)
    ===================================================== */
@@ -356,6 +376,9 @@
 
   /* the first (featured) story keeps its original look: words on the picture, slideshow counter, badge */
   .hero-side { margin-top: 8px; }
+  /* section titles are bigger on the phone: thick black bar + bold capitals, like "MORE TOP STORIES" */
+  .head h2, .cat-head h2 { font-size: 1.02rem; letter-spacing: .01em; }
+  .head::before, .cat-head .bar { width: 6px; height: 1.1em; }
 
   /* every other story: small picture on the LEFT, headline on the right, thin line between */
   .hero { gap: 4px; }
@@ -728,15 +751,63 @@ html[data-theme="dark"] {
           '<span class="kick">' + escapeHtml(kickerOf(a)) + '</span><h3 class="t">' + escapeHtml(a.title) + '</h3>' +
           '<span class="meta">' + timeAgo(a.published_at) + '</span></a>';
       }
+      /* play circle + video length, used on stories that have a video */
+      var PLAYI = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><path d="M10 8l6 4-6 4z"/></svg>';
+      function dur(a) {
+        var v = videoList(a)[0];
+        if (!v) return "";
+        var isF = /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(v);
+        return '<span class="vt"' + (isF ? ' data-src="' + escapeHtml(v) + '"' : '') + '>' + PLAYI + '<em></em></span>';
+      }
+      /* reads the length of uploaded video files (only the first bytes) and writes it next to the play circle */
+      function fillDur(root) {
+        if (!root) return;
+        root.querySelectorAll(".vt[data-src]").forEach(function (el) {
+          var src = el.getAttribute("data-src");
+          el.removeAttribute("data-src");
+          var tmp = document.createElement("video");
+          tmp.preload = "metadata"; tmp.muted = true;
+          tmp.onloadedmetadata = function () {
+            var d = tmp.duration;
+            if (isFinite(d) && d > 0) {
+              var m = Math.floor(d / 60), sec = Math.round(d % 60);
+              el.querySelector("em").textContent = m + ":" + (sec < 10 ? "0" : "") + sec;
+            }
+            tmp.removeAttribute("src"); tmp.load();
+          };
+          tmp.src = src;
+        });
+      }
+      /* text-only link under a main story: bold label, plain headline, play + length when it is a video */
+      function tl(a) {
+        return '<a class="tl" ' + href(a) + '><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><span class="tlt">' + escapeHtml(a.title) + '</span>' + dur(a) + '</a>';
+      }
+      /* list row: square picture on the left, label + headline on the right */
+      function rw(a) {
+        return '<a class="rw" ' + href(a) + '><span class="rwi">' + picture(a, 400) + '</span><span class="rwb"><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><span class="rwt">' + escapeHtml(a.title) + '</span>' + dur(a) + '</span></a>';
+      }
+      /* Advertisement box. Put your AdSense "ad unit" number between the quotes to turn it on. */
+      var AD_SLOT = "";
+      function adBlock() {
+        if (!AD_SLOT) return "";
+        return '<div class="adb"><span class="adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3106219138870596" data-ad-slot="' + AD_SLOT + '" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
+      }
+      function fireAds(root) {
+        if (!AD_SLOT || !root) return;
+        root.querySelectorAll("ins.adsbygoogle:not([data-done])").forEach(function (ins) {
+          ins.setAttribute("data-done", "1");
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        });
+      }
       /* a tall card for the swipe-left rows */
       function swc(a) {
         return '<a class="swc" ' + href(a) + '>' + picture(a, 700) + '<span class="swt"><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><b>' + escapeHtml(a.title) + '</b></span></a>';
       }
       /* every other story: label, headline, summary, then a wide picture */
-      function big(a) {
+      function big(a, noSummary) {
         return '<a class="big" ' + href(a) + '><span class="kick">' + escapeHtml(kickerOf(a)) + '</span>' +
           '<h3 class="bt">' + escapeHtml(a.title) + '</h3>' +
-          (a.excerpt ? '<p class="bx">' + escapeHtml(a.excerpt) + '</p>' : '') +
+          (a.excerpt && noSummary !== true ? '<p class="bx">' + escapeHtml(a.excerpt) + '</p>' : '') +
           '<span class="bph">' + picture(a, 900) + '</span></a>';
       }
       /* ---------- Big story: one picture, or a slideshow when there are more ---------- */
@@ -949,19 +1020,24 @@ html[data-theme="dark"] {
         var lead0 = live ? null : (list.find(function (a) { return a.featured; }) || list[0]);
         var pool = lead0 ? list.filter(function (a) { return a.id !== lead0.id; }) : list.slice();
         function take(n) { return pool.splice(0, n); }
-        var side = take(2), swipe = take(6), row = take(4), latest = take(8);
+        var side = take(2), links = take(4), swipe = take(6), more = take(5), latest = take(8);
 
         var liked = list.filter(function (a) { return (a.likes || 0) > 0; })
           .sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 5);
         if (!liked.length) liked = list.slice(0, 5);
 
-        var top = '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side">' + side.map(big).join("") + '</div></div>';
+        /* two "packages": a main story with its summary and picture, then plain links under it */
+        var pk1 = (side[0] ? big(side[0]) : "") + [links[0], links[1]].filter(Boolean).map(tl).join("");
+        var pk2 = (side[1] ? big(side[1]) : "") + [links[2], links[3]].filter(Boolean).map(tl).join("");
+        var top = '<div class="hero"><div>' + (lead0 ? lead(lead0) : liveMob()) + '</div><div class="hero-side"><div class="pkg">' + pk1 + '</div><div class="pkg">' + pk2 + '</div></div></div>';
         if (swipe.length > 1) top += '<section class="sec swp">' + head("Top stories") + '<div class="swrow">' + swipe.map(swc).join("") + '</div></section>';
-        if (row.length) top += '<div class="row4">' + row.map(big).join("") + '</div>';
+        top += adBlock();
+        if (more.length) top += '<section class="sec">' + head("More top stories") + big(more[0], true) + more.slice(1).map(rw).join("") + '</section>';
         top += '<div class="cols"><div>' + head("Latest news") +
-          (latest.length ? latest.map(big).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
+          (latest.length ? latest.map(rw).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
           '</div><aside class="side"><div class="box">' + head("Most liked") +
           '<ol class="mr">' + liked.map(function (a) { return '<li><a ' + href(a) + '>' + escapeHtml(a.title) + '</a></li>'; }).join("") + '</ol></div></aside></div>';
+        top += adBlock();
 
         /* a section for each category that still has stories */
         var rest = "";
@@ -1018,6 +1094,7 @@ html[data-theme="dark"] {
         }
         wireLead($("hero-section"));
         wireLive($("hero-section"));
+        fillDur($("hero-section")); fillDur($("dg-rest")); fireAds($("hero-section")); fireAds($("dg-rest"));
         document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
         document.title = (key === "home" || q ? "David Gist Media | Home" : LABEL[key] + " | David Gist Media");
       }
