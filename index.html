@@ -339,7 +339,7 @@
 .swc img, .swc .noimg { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; background: #2a2a2c; }
 .swc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.5) 42%, rgba(0,0,0,0) 72%); }
 .swt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 16px 14px 16px; }
-.swt .kick { color: #ff5468; opacity: 1; margin-bottom: 5px; }
+.swt .kick { display: inline-block; background: #fff; color: #111; padding: 3px 8px; border-radius: 3px; font-size: .72rem; opacity: 1; margin-bottom: 8px; }
 .swt b { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.08rem; line-height: 1.22; font-weight: 700; color: #fff; }
 .swc:hover b { text-decoration: underline; }
 @media (max-width: 899px) { .swrow { margin-right: -14px; padding-right: 14px; } }
@@ -1046,8 +1046,7 @@ html[data-theme="dark"] {
         if (more.length) top += '<section class="sec">' + head("More top stories") + big(more[0], true) + more.slice(1).map(rw).join("") + '</section>';
         top += '<div class="cols"><div>' + head("Latest news") +
           (latest.length ? latest.map(rw).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
-          '</div><aside class="side"><div class="box">' + head("Most liked") +
-          '<ol class="mr">' + liked.map(function (a) { return '<li><a ' + href(a) + '>' + escapeHtml(a.title) + '</a></li>'; }).join("") + '</ol></div></aside></div>';
+          '</div></div>';
         top += adBlock();
 
         /* each category the way CNN does it: a big headline + picture, a grey band, then the section title with picture rows.
