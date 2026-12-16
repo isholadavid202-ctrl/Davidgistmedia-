@@ -26,10 +26,10 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Davidgistmedia | Home</title>
-  <meta name="description" content="Davidgistmedia — your source for entertainment, Nigeria, sports and business news.">
+  <title>David Gist Media | Home</title>
+  <meta name="description" content="David Gist Media — your source for entertainment, Nigeria, sports and business news.">
   <meta name="theme-color" content="#111111">
-  <meta property="og:title" content="Davidgistmedia">
+  <meta property="og:title" content="David Gist Media">
   <meta property="og:description" content="Your Source for Entertainment & Breaking News across Nigeria.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davidgistmedia.onrender.com/">
@@ -43,7 +43,7 @@
   {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
-    "name": "Davidgistmedia",
+    "name": "David Gist Media",
     "url": "https://davidgistmedia.onrender.com/",
     "sameAs": [
       "https://www.wikidata.org/wiki/Q141446255",
@@ -305,6 +305,10 @@
       #theme-toggle-btn{order:3}
     }
   </style>
+
+  <!-- NEW: CNN-style layout and colours. Keep these AFTER the style block above so they win. -->
+  <link rel="stylesheet" href="cnn-style.css?v=4">
+  <link rel="stylesheet" href="cnn-colors.css?v=4">
 </head>
 <body>
 
@@ -319,12 +323,13 @@
     </div>
   </div>
 
-  <!-- Black bar: menu, search, logo, night mode -->
+  <!-- Top bar: menu, search, logo, night mode -->
   <div class="sp-top">
     <div class="in">
       <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <button type="button" class="sp-btn" id="search-btn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-      <a class="sp-brand" href="/">David<span>gistmedia</span></a>
+      <!-- NEW logo name -->
+      <a class="sp-brand" href="/">David<span> Gist Media</span></a>
       <span class="sp-spacer"></span><a class="sp-desk-link" href="live.html"><i class="dot"></i>Watch</a><a class="sp-desk-link" href="podcasts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
       <button type="button" class="sp-btn" id="theme-toggle-btn" aria-label="Switch between light and dark"><span id="theme-icon" style="display:grid;place-items:center"></span></button>
     </div>
@@ -460,9 +465,11 @@
       var $ = function (id) { return document.getElementById(id); };
 
       /* The sections in the menu: [key in the database, name shown] */
+      /* NEW: Health and Opinion added, in a CNN-like order */
       var CATS = [
         ["nigeria", "Nigeria"], ["africa", "Africa"], ["politics", "Politics"],
-        ["entertainment", "Entertainment"], ["sports", "Sport"], ["yoruba", "Yorùbá"], ["business", "Business"],
+        ["business", "Business"], ["health", "Health"], ["opinion", "Opinion"],
+        ["entertainment", "Entertainment"], ["sports", "Sport"], ["yoruba", "Yorùbá"],
         ["technology", "Technology"], ["science", "Science"], ["education", "Education"],
         ["fashion", "Fashion"], ["europe", "Europe"], ["world", "World"], ["local", "Local News"]
       ];
@@ -526,7 +533,7 @@
           var yt = youtubeId(v), isFile = /^https:\/\/\S+\.(mp4|webm|mov|m4v)(\?\S*)?$/i.test(v);
           if (yt || isFile) {
             var s = await Promise.all([setting("live_headline"), setting("live_category"), setting("live_summary"), setting("live_audio_url")]);
-            next = { yt: yt, file: isFile ? v : "", headline: s[0] || "Davidgistmedia Live", category: s[1] || "Live",
+            next = { yt: yt, file: isFile ? v : "", headline: s[0] || "David Gist Media Live", category: s[1] || "Live",
               summary: s[2] || "We are live right now. Watch the broadcast as it happens.", audio: !!s[3] };
           }
         }
@@ -559,7 +566,7 @@
           b.addEventListener("click", function () {
             var f = document.createElement("iframe");
             f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&playsinline=1&rel=0";
-            f.title = "Davidgistmedia live broadcast";
+            f.title = "David Gist Media live broadcast";
             f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
             f.setAttribute("allowfullscreen", "");
             b.parentNode.replaceChild(f, b);
@@ -855,7 +862,7 @@
         wireLead($("hero-section"));
         wireLive($("hero-section"));
         document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
-        document.title = (key === "home" || q ? "Davidgistmedia | Home" : LABEL[key] + " | Davidgistmedia");
+        document.title = (key === "home" || q ? "David Gist Media | Home" : LABEL[key] + " | David Gist Media");
       }
 
       window.addEventListener("hashchange", function () { query = ""; $("search-input").value = ""; show(); window.scrollTo(0, 0); });
@@ -983,7 +990,10 @@
 
   <script src="js/live-audio-home.js?v=2"></script>
   <script src="js/podcast-home.js"></script>
-  <script src="js/video-home.js?v=2"></script>
+  <!-- NEW version number so phones load the new video section -->
+  <script src="js/video-home.js?v=4"></script>
+  <!-- NEW: Weather, Features, Newsletter, dropdown menus and Weather / Features / Games links -->
+  <script src="js/dgm-extras.js?v=3"></script>
   <script src="js/install-banner.js?v=1"></script>
 
   <script>
