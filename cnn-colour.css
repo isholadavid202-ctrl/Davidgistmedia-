@@ -10,10 +10,9 @@
   --ink: #111111;           /* headlines and text */
   --muted: #5f5f5f;         /* dates, small text */
   --line: #dcdcd8;          /* thin lines */
-  --card: #f5f3ef;          /* soft warm grey boxes */
+  --card: #f1f1f1;          /* light grey bands and boxes */
   --red: #b80d28;           /* small labels (kickers) */
   --dg-accent: #c8102e;     /* main brand red */
-  --dg-green: #0b7a4b;      /* second colour (Nigeria green) */
 }
 
 html[data-theme="dark"] {
@@ -24,12 +23,8 @@ html[data-theme="dark"] {
   --card: #1a1a1c;
   --red: #ff5468;           /* brighter red so it can be read on black */
   --dg-accent: #e11d3a;
-  --dg-green: #35c98a;
 }
 
-/* logo: "DGM" in red, "News" in the text colour */
-.sp-brand { color: var(--dg-accent); }
-.sp-brand span { color: var(--ink); }
 
 /* red stays the main colour: tags, active menu line, buttons, numbers */
 .sp-nav a.on { border-bottom-color: var(--dg-accent); }
@@ -37,8 +32,8 @@ html[data-theme="dark"] {
 .mr li::before { color: var(--dg-accent); }
 .lvh-live, .lv-play { background: var(--dg-accent); }
 
-/* green second colour: "More ..." links and the Nigeria label */
-.head a { color: var(--dg-green); }
+/* "More ..." links stay quiet grey, like CNN */
+.head a { color: var(--muted); }
 .head a:hover { color: var(--ink); }
 .sp-desk-link:hover { color: var(--dg-accent); }
 .sp-desk-link .dot { background: var(--dg-accent); }
