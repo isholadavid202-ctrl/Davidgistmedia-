@@ -3,6 +3,7 @@
    Adds: dropdown sub-menus, Weather strip, Features block,
          Newsletter box, and "Weather / Features / Games" menu links.
    Put this file in the js/ folder.
+   FIXED: the Weather strip now sits UNDER the top story, not above it.
    ===================================================== */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -75,6 +76,9 @@
 #dgm-sub a{display:block;padding:9px 18px;font-size:.92rem;font-weight:500;white-space:nowrap}
 #dgm-sub a:hover{background:var(--card);text-decoration:underline}
 #dgm-sub .all{font-weight:800;border-bottom:1px solid var(--line);margin-bottom:4px}
+@media(max-width:899px){
+  .dgm-box{margin:26px -14px 0;padding:18px 14px 0;border-top:8px solid var(--card)}
+}
 @media(min-width:900px){
   .dgm-feat{grid-template-columns:repeat(6,minmax(0,1fr))}
   .dgm-wx .c{flex:1 1 0}
@@ -90,7 +94,10 @@
   wx.id = "dgm-weather";
   wx.className = "dgm-box";
   wx.innerHTML = '<div class="head"><h2>Weather</h2></div><div class="dgm-wx" id="dgm-wx-row"><div class="sp-empty" style="padding:14px 0;text-align:left">Loading weather...</div></div>';
-  main.insertBefore(wx, $("hero-section"));
+  /* FIXED: put Weather just under the top story, not above it */
+  var hs = $("hero-section");
+  if (hs && hs.parentNode) hs.parentNode.insertBefore(wx, hs.nextSibling);
+  else main.appendChild(wx);
 
   function wxInfo(code) {
     if (code === 0) return ["Clear sky", "fa-sun"];
