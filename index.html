@@ -36,7 +36,7 @@
   <link rel="canonical" href="https://davidgistmedia.onrender.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
@@ -66,7 +66,7 @@
       --bg: #ffffff; --ink: #141414; --muted: #666666; --line: #e3e3e3; --card: #f4f4f4;
       --red: #c8102e; --dg-accent: #c8102e;
       --font: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      --serif: Merriweather, Georgia, "Times New Roman", serif;
+      --serif: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     }
     html[data-theme="dark"] {
       --bg: #101010; --ink: #f0f0f0; --muted: #a6a6a2; --line: #2b2b2b; --card: #1b1b1b;
@@ -529,28 +529,24 @@ html[data-theme="dark"] {
 .sp-util { background: var(--card); }
 
 </style>
-  <!-- Typography: sturdy serif for headlines and summaries (like the BBC phone site), Roboto for menus and small labels -->
+  <!-- Typography: the same lettering as the story page (bold, plain sans headlines) -->
   <style id="dgm-type">
     body{font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:17px;line-height:1.4}
     .t,.rwt,.tlt,.dev-t,.swt b,.big .bt,.cn-text .t,.cn-img .t,.cn-thumb .t,.item .t,.pic .t,.mr a,
-    .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-family:var(--serif);letter-spacing:0}
-    .t,.rwt,.tlt,.dev-t,.swt b,.big .bt,.cn-text .t,.cn-img .t,.cn-thumb .t,.item .t,.pic .t{font-weight:600;line-height:1.28}
-    .rw .rwt,.tl .tlt{font-size:1.12rem;font-weight:600;line-height:1.3}
-    .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-weight:700;line-height:1.2}
-    .topstory .bt{font-size:1.85rem}
-    .topstory .bx,.big .bx,.cn-sum{font-family:var(--serif);font-size:1.05rem;line-height:1.55;font-weight:400;color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
-    .lead p{font-family:var(--serif);font-size:1rem;line-height:1.5}
-    .kick{font-weight:700;letter-spacing:0;font-size:.85rem}
-    .kick.k-brk{display:inline-block;background:var(--dg-accent);color:#fff;padding:3px 8px;border-radius:2px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-    .kick.k-live{display:inline-flex;align-items:center;gap:6px;color:var(--dg-accent);font-size:1.05rem;font-weight:800;text-transform:uppercase}
+    .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-family:var(--font);font-weight:700;letter-spacing:0;line-height:1.28}
+    .rw .rwt,.tl .tlt{font-size:1.12rem;font-weight:700;line-height:1.3}
+    .topstory .bt{font-size:clamp(1.5rem,6vw,2rem);line-height:1.25}
+    .topstory .bx,.big .bx,.cn-sum{font-family:var(--font);font-size:1.05rem;line-height:1.5;font-weight:400;color:var(--muted)}
+    .lead p{font-family:var(--font);font-size:1rem;line-height:1.45}
+    .kick{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .kick.k-brk{display:inline-block;background:var(--dg-accent);color:#fff;padding:3px 8px;border-radius:2px;font-size:.75rem;font-weight:800}
+    .kick.k-live{display:inline-flex;align-items:center;gap:6px;color:var(--dg-accent);font-size:.95rem;font-weight:800}
     .kick.k-live::before{content:"";width:.95em;height:.95em;border-radius:50%;border:2px solid currentColor;background:radial-gradient(circle,currentColor 42%,transparent 46%)}
     .rw:has(.k-live) .rwt{text-decoration:underline}
-    .bm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.92rem;font-weight:400;color:var(--muted)}
+    .bm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.88rem;font-weight:400;color:var(--muted)}
     .bm i{width:1px;height:1.1em;background:var(--muted);opacity:.6}
-    .meta,.dev-time,.dgv-meta{font-weight:400;font-size:.92rem}
-    .head h2,.cat-head h2{font-weight:900}
-    @media (max-width:899px){.big .bt{font-size:1.5rem;line-height:1.2;font-weight:700}}
-    @media (min-width:900px){.cn-headline h1{font-size:clamp(2.1rem,2.8vw,2.7rem);line-height:1.15}.lead h2{font-size:2.1rem}}
+    .meta,.dev-time,.dgv-meta{font-weight:400;font-size:.88rem}
+    .head h2,.cat-head h2{font-weight:800}
 
     /* Games (opens inside this page at #games) */
     .gm{max-width:760px}
