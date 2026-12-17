@@ -212,7 +212,7 @@
       nav.insertAdjacentHTML("beforeend",
         '<a href="index.html?go=dgm-weather" data-dgm="1" data-go="dgm-weather">Weather</a>' +
         '<a href="index.html?go=dgm-features" data-dgm="1" data-go="dgm-features">Features</a>' +
-        '<a href="games.html" data-dgm="1">Games</a>');
+        '<a href="#games" data-dgm="1">Games</a>');
     }
     var home = onHome();
     wx.hidden = !home || wx.getAttribute("data-off") === "1";
