@@ -19,10 +19,10 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
   <style>
     :root{--bg:#fff;--ink:#111;--muted:#5f5f5f;--line:#dcdcd8;--card:#f1f1f1;--red:#b80d28;--accent:#c8102e;--ok:#1a7f37;--bad:#b00020;
-      --font:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+      --font:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     html[data-theme="dark"]{--bg:#0f0f10;--ink:#f2f2ef;--muted:#a9a9a4;--line:#2a2a2c;--card:#1a1a1c;--red:#ff5468;--accent:#e11d3a;--ok:#5fd37f;--bad:#ff7a8a;color-scheme:dark}
     *{box-sizing:border-box}
     html,body{margin:0}
@@ -32,7 +32,7 @@
     [hidden]{display:none !important}
     .top{background:#111;color:#fff}
     .top .in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
-    .brand{font:700 1.5rem/1 var(--serif);letter-spacing:-.01em;color:#fff}
+    .brand{font:700 1.5rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em;color:#fff}
     .brand span{color:#e8344c}
     .sp{flex:1}
     .top a.back{font-weight:600;font-size:.9rem;color:#fff;padding:8px 0}
