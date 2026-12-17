@@ -50,6 +50,24 @@
     #dgm-preview p.bd{line-height:1.6;margin:0 0 14px}
     #dgm-idle{position:fixed;left:12px;right:12px;bottom:12px;z-index:110;display:none;background:#111;color:#fff;border-radius:8px;padding:12px 14px;font-size:.88rem;text-align:center}
     #dgm-idle.on{display:block}
+
+    /* NEW: Site design panel */
+    .dsg-h{margin:22px 0 4px;font-size:.95rem;font-weight:800;border-top:1px solid var(--line,#ddd);padding-top:16px}
+    .dsg-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:700px){.dsg-grid{grid-template-columns:1fr 1fr}}
+    .dsg-color{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .dsg-color input[type=color]{width:54px;height:40px;padding:2px;border:1px solid var(--line,#ccc);border-radius:6px;background:none}
+    .dsg-color label{margin:0;font-weight:400;font-size:.85rem;display:flex;align-items:center;gap:6px}
+    .dsg-color label input{width:auto;margin:0}
+    .dsg-checks{display:grid;grid-template-columns:1fr;gap:6px}
+    @media(min-width:700px){.dsg-checks{grid-template-columns:1fr 1fr}}
+    .dsg-checks label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:.9rem}
+    .dsg-checks input{width:auto;margin:0}
+    .dsg-sample{margin-top:12px;border:1px solid var(--line,#ddd);border-radius:8px;padding:16px;background:#fff;color:#111}
+    .dsg-sample .k{display:inline-block;font-size:.75rem;font-weight:800;padding:3px 8px;color:#fff;background:#c8102e}
+    .dsg-sample h3{margin:8px 0 6px;font-size:1.3rem;line-height:1.25}
+    .dsg-sample p{margin:0;color:#555;font-size:.95rem;line-height:1.5}
+    .dsg-sample .bar{height:34px;border-radius:6px;background:#111;color:#fff;display:flex;align-items:center;padding:0 12px;margin-bottom:12px;font-weight:700}
   </style>
 </head>
 <body>
@@ -94,6 +112,7 @@
         <a href="#live-card">Live</a>
         <a href="#videos-card">Videos</a>
         <a href="#subs-card">Newsletter</a>
+        <a href="#design-card">Design</a>
         <a href="#comments-card">Comments</a>
         <a href="index.html" target="_blank" rel="noopener">View site &#8599;</a>
         <a href="#" id="dgm-pw">Change password</a>
@@ -315,6 +334,93 @@
           <button type="button" id="subs-copy">Copy all emails</button>
         </div>
         <p class="admin-status" id="subs-status"></p>
+      </div>
+
+      <!-- NEW: Site design (no code) -->
+      <div class="admin-card" id="design-card">
+        <h2>Site design</h2>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px">Change how your site looks without any code. Pick your choices, tap Save, then open your site and refresh. Anything you leave on "Keep current" stays as it is now.</p>
+        <form id="design-form">
+
+          <div class="dsg-h" style="border-top:0;padding-top:0">Colours</div>
+          <div class="dsg-grid">
+            <div>
+              <label>Main colour (labels, buttons, active menu line)</label>
+              <div class="dsg-color">
+                <input type="color" id="dsg-accent" value="#c8102e">
+                <label><input type="checkbox" id="dsg-accent-on"> Use this colour</label>
+              </div>
+            </div>
+            <div>
+              <label>Top bar colour (phones)</label>
+              <div class="dsg-color">
+                <input type="color" id="dsg-bar" value="#111111">
+                <label><input type="checkbox" id="dsg-bar-on"> Use this colour</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="dsg-h">Lettering</div>
+          <div class="dsg-grid">
+            <div>
+              <label for="dsg-hfont">Headline font</label>
+              <select id="dsg-hfont"></select>
+            </div>
+            <div>
+              <label for="dsg-bfont">Body text font</label>
+              <select id="dsg-bfont"></select>
+            </div>
+            <div>
+              <label for="dsg-hweight">Headline boldness</label>
+              <select id="dsg-hweight">
+                <option value="">Keep current</option>
+                <option value="400">Light</option>
+                <option value="500">Medium</option>
+                <option value="700">Bold</option>
+                <option value="900">Extra bold</option>
+              </select>
+            </div>
+            <div>
+              <label for="dsg-scale">Text size across the site</label>
+              <select id="dsg-scale">
+                <option value="90">Smaller</option>
+                <option value="100" selected>Normal</option>
+                <option value="110">Larger</option>
+                <option value="120">Largest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dsg-sample" id="dsg-sample" aria-label="Sample of your choices">
+            <div class="bar" id="dsg-s-bar">David Gist Media</div>
+            <span class="k" id="dsg-s-k">Politics</span>
+            <h3 id="dsg-s-h">This is how a headline will look</h3>
+            <p id="dsg-s-p">And this is how the short summary under it will read on your site.</p>
+          </div>
+
+          <div class="dsg-h">Logo name (top of the site)</div>
+          <div class="dsg-grid">
+            <div>
+              <label for="dsg-b1">First word (white or black)</label>
+              <input id="dsg-b1" maxlength="30" placeholder="David">
+            </div>
+            <div>
+              <label for="dsg-b2">Second part (red)</label>
+              <input id="dsg-b2" maxlength="30" placeholder="Gist Media">
+            </div>
+          </div>
+          <small class="dgm-hint">Leave both empty to keep the current name.</small>
+
+          <div class="dsg-h">Hide parts of the homepage</div>
+          <div class="dsg-checks" id="dsg-hide"></div>
+
+          <div class="dsg-h">Hide sections from the menu</div>
+          <div class="dsg-checks" id="dsg-cats"></div>
+
+          <button class="primary" type="submit" id="dsg-save" style="margin-top:18px">Save design</button>
+          <button type="button" class="primary" id="dsg-reset" style="background:#eee;color:#111;margin-top:8px">Reset to the original design</button>
+          <p class="admin-status" id="dsg-status"></p>
+        </form>
       </div>
 
       <div class="admin-card" id="comments-card">
@@ -1229,6 +1335,147 @@
         setTimeout(function () {
           if (event === "SIGNED_OUT") started = false;
           else begin(session);
+        }, 0);
+      });
+    })();
+  </script>
+
+  <!-- NEW: Site design panel. js/site-design.js is loaded here only for its lists and saving rules; it does not restyle this admin page. -->
+  <script>window.DGD_ADMIN = true;</script>
+  <script src="js/site-design.js?v=2"></script>
+  <script>
+    (function () {
+      var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
+      var D = window.DGD;
+      var $ = function (id) { return document.getElementById(id); };
+      if (!sb || !D || !$("design-form")) return;
+
+      var HIDE_LABELS = {
+        weather: "Weather box", features: "Features box", news: "News box", videos: "Video sections",
+        podcasts: "Old podcasts block", audio: "Recommended audio (podcast cards)", install: "\"Get the app\" card",
+        dev: "Developing box", games: "Games link"
+      };
+      var SKIP_CATS = { sports: 1, yoruba: 1 };   /* Sport and Yoruba live on their own pages */
+
+      function say(text, ok) { var s = $("dsg-status"); s.textContent = text || ""; s.style.color = ok ? "#1a7f37" : "#b00020"; }
+      function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+      /* font lists */
+      var names = Object.keys(D.FONTS);
+      function fillFonts(sel) {
+        sel.innerHTML = '<option value="">Keep current</option>' + names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
+      }
+      fillFonts($("dsg-hfont")); fillFonts($("dsg-bfont"));
+
+      /* things that can be hidden */
+      $("dsg-hide").innerHTML = Object.keys(D.HIDE).map(function (k) {
+        return '<label><input type="checkbox" data-hide="' + esc(k) + '"> ' + esc(HIDE_LABELS[k] || k) + '</label>';
+      }).join("");
+
+      /* menu sections that can be hidden (read from the Category box above) */
+      var catOpts = [].slice.call($("category").options).filter(function (o) { return !SKIP_CATS[o.value]; });
+      $("dsg-cats").innerHTML = catOpts.map(function (o) {
+        return '<label><input type="checkbox" data-cat="' + esc(o.value) + '"> ' + esc(o.text) + '</label>';
+      }).join("");
+
+      /* small sample so you can see the lettering before saving */
+      var fontLink = null;
+      function sample() {
+        var h = $("dsg-hfont").value, b = $("dsg-bfont").value, w = $("dsg-hweight").value;
+        var accent = $("dsg-accent-on").checked ? $("dsg-accent").value : "#c8102e";
+        var bar = $("dsg-bar-on").checked ? $("dsg-bar").value : "#111111";
+        var b1 = $("dsg-b1").value.trim(), b2 = $("dsg-b2").value.trim();
+        $("dsg-s-h").style.fontFamily = h ? D.FONTS[h][0] : "";
+        $("dsg-s-h").style.fontWeight = w || "";
+        $("dsg-s-p").style.fontFamily = b ? D.FONTS[b][0] : "";
+        $("dsg-s-k").style.background = accent;
+        $("dsg-s-bar").style.background = bar;
+        $("dsg-s-bar").innerHTML = (b1 || b2) ? esc(b1) + (b2 ? ' <span style="color:' + esc(accent) + ';margin-left:5px">' + esc(b2) + '</span>' : "") : 'David <span style="color:' + esc(accent) + ';margin-left:5px">Gist Media</span>';
+        var fams = [];
+        [h, b].forEach(function (n) { if (n && D.FONTS[n][1] && fams.indexOf(D.FONTS[n][1]) === -1) fams.push(D.FONTS[n][1]); });
+        if (!fontLink) { fontLink = document.createElement("link"); fontLink.rel = "stylesheet"; document.head.appendChild(fontLink); }
+        fontLink.href = fams.length ? "https://fonts.googleapis.com/css2?family=" + fams.join("&family=") + "&display=swap" : "";
+      }
+      $("design-form").addEventListener("input", sample);
+      $("design-form").addEventListener("change", sample);
+
+      /* read the boxes into a design */
+      function collect() {
+        var cfg = {
+          accent: $("dsg-accent-on").checked ? $("dsg-accent").value : "",
+          bar: $("dsg-bar-on").checked ? $("dsg-bar").value : "",
+          hfont: $("dsg-hfont").value, bfont: $("dsg-bfont").value,
+          hweight: $("dsg-hweight").value, scale: Number($("dsg-scale").value),
+          brand1: $("dsg-b1").value.trim(), brand2: $("dsg-b2").value.trim(),
+          hide: {}, hideCats: []
+        };
+        [].slice.call($("dsg-hide").querySelectorAll("input")).forEach(function (i) { cfg.hide[i.getAttribute("data-hide")] = i.checked; });
+        [].slice.call($("dsg-cats").querySelectorAll("input")).forEach(function (i) { if (i.checked) cfg.hideCats.push(i.getAttribute("data-cat")); });
+        return D.sanitize(cfg);
+      }
+
+      /* fill the boxes from a saved design */
+      function fill(raw) {
+        var c = D.sanitize(raw || {});
+        $("dsg-accent-on").checked = !!c.accent; if (c.accent) $("dsg-accent").value = c.accent;
+        $("dsg-bar-on").checked = !!c.bar; if (c.bar) $("dsg-bar").value = c.bar;
+        $("dsg-hfont").value = c.hfont; $("dsg-bfont").value = c.bfont;
+        $("dsg-hweight").value = c.hweight; $("dsg-scale").value = String(c.scale);
+        $("dsg-b1").value = c.brand1; $("dsg-b2").value = c.brand2;
+        [].slice.call($("dsg-hide").querySelectorAll("input")).forEach(function (i) { i.checked = !!c.hide[i.getAttribute("data-hide")]; });
+        [].slice.call($("dsg-cats").querySelectorAll("input")).forEach(function (i) { i.checked = c.hideCats.indexOf(i.getAttribute("data-cat")) > -1; });
+        sample();
+      }
+
+      async function saveValue(text) {
+        var u = await sb.from("settings").update({ value: text }).eq("key", "site_design").select();
+        if (u.error) throw u.error;
+        if (!u.data || !u.data.length) {
+          var ins = await sb.from("settings").insert({ key: "site_design", value: text });
+          if (ins.error) throw ins.error;
+        }
+        /* this device sees the change at once */
+        try { localStorage.setItem(D.KEY, JSON.stringify(D.build(text ? JSON.parse(text) : {}))); } catch (e) {}
+      }
+
+      $("design-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var btn = $("dsg-save");
+        btn.disabled = true; say("Saving...", true);
+        try {
+          await saveValue(JSON.stringify(collect()));
+          say("Saved. Open your site and refresh the page to see it.", true);
+        } catch (err) { say("Couldn't save: " + ((err && err.message) || "please try again."), false); }
+        btn.disabled = false;
+      });
+
+      $("dsg-reset").addEventListener("click", async function () {
+        if (!confirm("Go back to the original design? Your choices here will be cleared.")) return;
+        try {
+          await saveValue("");
+          fill({});
+          say("Back to the original design. Refresh your site to see it.", true);
+        } catch (err) { say("Couldn't reset: " + ((err && err.message) || "please try again."), false); }
+      });
+
+      /* load the saved design once the owner is logged in */
+      var loaded = false;
+      async function loadDesign() {
+        if (loaded) return;
+        loaded = true;
+        try {
+          var r = await sb.from("settings").select("value").eq("key", "site_design").maybeSingle();
+          var cfg = null;
+          try { cfg = JSON.parse((r && r.data && r.data.value) || "null"); } catch (e) {}
+          fill(cfg || {});
+        } catch (e) { fill({}); }
+      }
+      fill({});
+      sb.auth.getSession().then(function (r) { if (r && r.data && r.data.session) loadDesign(); });
+      sb.auth.onAuthStateChange(function (event, session) {
+        setTimeout(function () {
+          if (event === "SIGNED_OUT") loaded = false;
+          else if (session) loadDesign();
         }, 0);
       });
     })();
