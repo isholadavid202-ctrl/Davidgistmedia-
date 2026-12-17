@@ -1,7 +1,11 @@
+/* Bold, easy-to-read lettering (Roboto), like the Daily Mail phone site */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap");
+
 :root{
   --ink:#181818; --red:#c8102e; --red-dark:#9e0c24; --gold:#b8860b;
   --paper:#ffffff; --page:#f7f7f6; --line:#e6e4e0; --muted:#6b6b68; --near-black:#1c1c1c;
-  --serif:Georgia,"Times New Roman",serif;
+  --serif:Roboto,Arial,Helvetica,system-ui,sans-serif;
+  --logo:Georgia,"Times New Roman",serif;
   --shadow-sm:0 1px 3px rgba(20,20,20,.06), 0 1px 2px rgba(20,20,20,.04);
   --shadow-md:0 6px 20px rgba(20,20,20,.09), 0 2px 6px rgba(20,20,20,.05);
   --shadow-lift:0 12px 28px rgba(20,20,20,.14), 0 4px 10px rgba(20,20,20,.08);
@@ -9,7 +13,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:Roboto,Arial,Helvetica,system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 .wrap{width:min(94%,1180px);margin:auto}
@@ -25,7 +29,7 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 /* Masthead — white, centered, drop-cap wordmark */
 .masthead{background:var(--paper);padding:26px 0 0;box-shadow:0 1px 0 var(--line);position:relative;z-index:5}
 .masthead .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.brand-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,6vw,3rem);color:var(--ink);letter-spacing:0.2px;line-height:1;padding-bottom:10px;border-bottom:4px double var(--ink);display:inline-block}
+.brand-title{font-family:var(--logo);font-weight:700;font-size:clamp(1.9rem,6vw,3rem);color:var(--ink);letter-spacing:0.2px;line-height:1;padding-bottom:10px;border-bottom:4px double var(--ink);display:inline-block}
 .brand-title::first-letter{color:var(--red);font-size:1.35em}
 .brand-title .gold{color:var(--red)}
 .tagline{color:var(--muted);font-size:0.8rem;letter-spacing:0.5px;text-transform:uppercase}
@@ -229,3 +233,14 @@ footer p{margin-top:14px;max-width:520px;font-size:0.85rem}
   .secondary-item:nth-child(4){grid-column:3;grid-row:2;padding-left:24px}
   .secondary-item:nth-child(n+3) img{display:none}
 }
+
+/* ===== Bold lettering: big, heavy, easy to read ===== */
+.lead-story h1,.article-page h1{font-weight:900;letter-spacing:-.01em;line-height:1.12}
+.secondary-item h3,.story-card h3{font-weight:700;line-height:1.25;letter-spacing:0}
+.secondary-item h3{font-size:1.15rem}
+.story-card h3{font-size:1.12rem}
+.cat-head h2{font-weight:900}
+.comments-section h3,.admin-card h2,.about-block h2{font-weight:900}
+.article-page .cat,.secondary-item .cat,.story-card .cat{font-size:.8rem;letter-spacing:0}
+.article-body{font-size:1.12rem;line-height:1.75}
+.lead-story p{font-size:1.05rem;line-height:1.45}
