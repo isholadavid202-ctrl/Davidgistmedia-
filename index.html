@@ -34,6 +34,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davidgistmedia.onrender.com/">
   <link rel="canonical" href="https://davidgistmedia.onrender.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&family=Public+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
@@ -62,7 +65,8 @@
     :root {
       --bg: #ffffff; --ink: #141414; --muted: #666666; --line: #e3e3e3; --card: #f4f4f4;
       --red: #c8102e; --dg-accent: #c8102e;
-      --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
     }
     html[data-theme="dark"] {
       --bg: #101010; --ink: #f0f0f0; --muted: #a6a6a2; --line: #2b2b2b; --card: #1b1b1b;
@@ -87,7 +91,7 @@
     /* ---------- black bar: menu, search, logo, night mode ---------- */
     .sp-top{background:#111;color:#fff}
     .sp-top .in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:6px}
-    .sp-brand{margin-left:6px;font:700 1.5rem Georgia,"Times New Roman",serif;color:#fff;white-space:nowrap}
+    .sp-brand{margin-left:6px;font:700 1.6rem/1 var(--serif);letter-spacing:-.01em;color:#fff;white-space:nowrap}
     .sp-brand span{color:#e8344c}
     .sp-spacer{flex:1}
     .sp-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -98,7 +102,7 @@
     .sp-drawer .in{max-width:640px;margin:0 auto;padding:0 20px 48px}
     .dr-top{display:flex;align-items:center;gap:14px;padding:16px 0 12px;border-bottom:2px solid var(--ink)}
     .dr-x{border:0;background:transparent;color:var(--ink);cursor:pointer;padding:4px;display:grid;place-items:center}
-    .dr-logo{font:700 1.35rem Georgia,"Times New Roman",serif;color:var(--ink)}
+    .dr-logo{font:700 1.45rem/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
     .dr-logo span{color:var(--dg-accent)}
     .dr-search{display:flex;margin:22px 0 6px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
     .dr-search input{flex:1;min-width:0;border:0;padding:14px;font-size:1rem;background:transparent;color:var(--ink);font-family:inherit;outline:none}
@@ -389,7 +393,7 @@
 .topstory { display: block; padding: 2px 0 22px; }
 .topstory .kick { margin: 0 0 8px; font-size: .95rem; }
 .topstory .bt { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.13; letter-spacing: -.01em; }
-.topstory .bx { margin: 12px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.4; color: var(--muted); }
+.topstory .bx { margin: 12px 0 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.4; color: var(--muted); }
 .topstory .bph { display: block; margin: 16px 0 0; }
 .topstory .bph img, .topstory .bph .noimg { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; background: var(--card); }
 .topstory .meta { margin-top: 10px; }
@@ -456,7 +460,7 @@
   .big { padding: 22px 0 26px; border-top: 1px solid var(--line); }
   .big .kick { margin: 0 0 6px; }
   .big .bt { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.01em; }
-  .big .bx { margin: 10px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.4; color: var(--muted); }
+  .big .bx { margin: 10px 0 0; font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; color: var(--muted); }
   .big .bph { margin: 16px 0 0; }
 
   /* sections are separated by a wide light-grey band, edge to edge */
@@ -525,6 +529,21 @@ html[data-theme="dark"] {
 .sp-util { background: var(--card); }
 
 </style>
+  <!-- Typography: Newsreader (headlines, summaries, logo) + Public Sans (menus, labels, lists) -->
+  <style id="dgm-type">
+    body{font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:16px}
+    .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
+    .topstory .bt{font-size:1.95rem;line-height:1.1}
+    .topstory .bx,.big .bx,.cn-sum,.lead p{font-family:var(--serif);font-size:1.15rem;line-height:1.45;font-weight:400}
+    .big .bt{font-weight:700}
+    .t,.rwt,.tlt,.dev-t,.swt b{font-weight:600;letter-spacing:-.005em}
+    .rw .rwt,.tl .tlt{font-weight:500}
+    .kick{font-weight:700;letter-spacing:.005em}
+    .meta,.dev-time,.dgv-meta{font-weight:500}
+    .head h2,.cat-head h2{font-weight:800}
+    @media (max-width:899px){.big .bt{font-size:1.5rem;line-height:1.14}}
+    @media (min-width:900px){.cn-headline h1{font-size:clamp(2.2rem,3vw,3rem);line-height:1.08}.lead h2{font-size:2.3rem}}
+  </style>
 </head>
 <body>
 
