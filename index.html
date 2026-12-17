@@ -11,6 +11,29 @@
     })();
   </script>
 
+  <!-- Applies your saved site design (colours, fonts, hidden parts) before the page is drawn -->
+  <script>
+    (function () {
+      try {
+        var d = JSON.parse(localStorage.getItem("dgm_design_v1") || "null");
+        if (!d) return;
+        if (d.css) {
+          var s = document.createElement("style");
+          s.id = "dgm-design-early";
+          s.textContent = d.css;
+          document.head.appendChild(s);
+        }
+        if (d.gf) {
+          var l = document.createElement("link");
+          l.id = "dgm-design-font";
+          l.rel = "stylesheet";
+          l.href = "https://fonts.googleapis.com/css2?family=" + d.gf + "&display=swap";
+          document.head.appendChild(l);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Old links such as index.html#sports now go to the Sport page -->
   <script>
     if (location.hash === "#sports") location.replace("sport.html");
@@ -631,6 +654,8 @@ html[data-theme="dark"] {
     <div id="hero-section"><div class="sp-empty">Loading the latest stories&hellip;</div></div>
     <div id="live-banner"></div>
     <div id="dg-media"></div>
+    <!-- NEW: Recommended audio (swipe cards for podcasts and live audio) -->
+    <div id="recommended-audio"></div>
     <div id="podcast-home"></div>
     <!-- Short Videos and Long Videos (filled in by js/video-home.js) -->
     <div id="video-home"></div>
@@ -683,6 +708,9 @@ html[data-theme="dark"] {
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase-client.js"></script>
+
+  <!-- NEW: reads the design you saved in the admin page (colours, fonts, hidden parts) -->
+  <script src="js/site-design.js?v=1"></script>
 
   <!-- Small helpers shared with the other scripts on this page -->
   <script>
@@ -1359,12 +1387,14 @@ html[data-theme="dark"] {
         if (!isGames && (!LABEL[key] || key === "sports" || key === "yoruba")) key = "home";
         var q = query.trim().toLowerCase();
         var vh = $("video-home");
+        var ra = $("recommended-audio");
         renderNav(q ? "" : key);
 
         if (q) {
           $("hero-section").innerHTML = searchPage(q);
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
+          if (ra) ra.hidden = true;
         } else if (isGames) {
           if (!$("hero-section").querySelector(".gm")) {
             $("hero-section").innerHTML = gamesPage();
@@ -1372,15 +1402,18 @@ html[data-theme="dark"] {
           }
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
+          if (ra) ra.hidden = true;
         } else if (key === "home") {
           var p = homePage();
           $("hero-section").innerHTML = p.top;
           $("dg-rest").innerHTML = p.rest;
           if (vh) vh.hidden = false;
+          if (ra) ra.hidden = false;
         } else {
           $("hero-section").innerHTML = categoryPage(key);
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
+          if (ra) ra.hidden = true;
         }
         wireLead($("hero-section"));
         wireLive($("hero-section"));
@@ -1587,7 +1620,8 @@ html[data-theme="dark"] {
   </script>
 
   <script src="js/live-audio-home.js?v=2"></script>
-  <script src="js/podcast-home.js"></script>
+  <!-- NEW: Recommended audio carousel. The old js/podcast-home.js line was removed so episodes do not show twice. -->
+  <script src="js/recommended-audio.js?v=2"></script>
   <!-- NEW version number so phones load the new video section -->
   <script src="js/video-home.js?v=4"></script>
   <!-- Weather, Features, Newsletter, dropdown menus and Weather / Features / Games links (version raised so phones load the fixed file) -->
