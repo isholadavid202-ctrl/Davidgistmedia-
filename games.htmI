@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Games | David Gist Media</title>
-  <meta name="description" content="Play the David Gist Media daily Nigeria quiz.">
-  <meta name="theme-color" content="#111111">
   <script>
     (function () {
       try {
@@ -14,120 +9,226 @@
       } catch (e) {}
     })();
   </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games | David Gist Media</title>
+  <meta name="description" content="Play the David Gist Media news quiz, word scramble and memory match.">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://davidgistmedia.onrender.com/games.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700;800&display=swap">
   <style>
-    :root{--bg:#fff;--ink:#111;--muted:#5f5f5f;--line:#dcdcd8;--card:#f5f3ef;--dg-accent:#c8102e;--ok:#0b7a4b;--bad:#b80d28;
-      --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-    html[data-theme="dark"]{--bg:#0f0f10;--ink:#f2f2ef;--muted:#a9a9a4;--line:#2a2a2c;--card:#1a1a1c;--dg-accent:#e11d3a;--ok:#35c98a;--bad:#ff5468;color-scheme:dark}
+    :root{--bg:#fff;--ink:#111;--muted:#5f5f5f;--line:#dcdcd8;--card:#f1f1f1;--red:#b80d28;--accent:#c8102e;--ok:#1a7f37;--bad:#b00020;
+      --font:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+    html[data-theme="dark"]{--bg:#0f0f10;--ink:#f2f2ef;--muted:#a9a9a4;--line:#2a2a2c;--card:#1a1a1c;--red:#ff5468;--accent:#e11d3a;--ok:#5fd37f;--bad:#ff7a8a;color-scheme:dark}
     *{box-sizing:border-box}
     html,body{margin:0}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.4}
+    body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
-    header{border-bottom:2px solid var(--ink);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto}
-    .brand{font-weight:900;font-size:1.3rem;letter-spacing:-.03em;color:var(--dg-accent)}
-    .brand span{color:var(--ink)}
-    header a.back{font-weight:700;font-size:.9rem;color:var(--muted)}
-    main{max-width:640px;margin:0 auto;padding:26px 20px 60px}
-    h1{margin:0 0 6px;font-size:1.9rem;font-weight:800}
-    .sub{color:var(--muted);margin:0 0 22px}
-    .bar{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:10px}
-    .q{font-size:1.3rem;font-weight:800;line-height:1.25;margin:0 0 16px}
-    .opt{display:block;width:100%;text-align:left;padding:14px 16px;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 1rem var(--font);cursor:pointer}
-    .opt:hover:not([disabled]){border-color:var(--ink)}
-    .opt.ok{border-color:var(--ok);background:transparent;box-shadow:inset 0 0 0 1px var(--ok)}
-    .opt.bad{border-color:var(--bad);background:transparent;box-shadow:inset 0 0 0 1px var(--bad)}
-    .fact{margin:4px 0 16px;color:var(--muted);font-size:.92rem;min-height:1.3em}
-    .go{padding:12px 22px;border:0;border-radius:4px;background:var(--dg-accent);color:#fff;font:800 .95rem var(--font);cursor:pointer}
-    .score{font-size:3rem;font-weight:900;color:var(--dg-accent);margin:6px 0}
-    .box{background:var(--card);border-top:3px solid var(--dg-accent);border-radius:4px;padding:22px}
-    .note{margin-top:18px;font-size:.85rem;color:var(--muted)}
+    button{font-family:inherit}
+    [hidden]{display:none !important}
+    .top{background:#111;color:#fff}
+    .top .in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+    .brand{font:700 1.5rem/1 var(--serif);letter-spacing:-.01em;color:#fff}
+    .brand span{color:#e8344c}
+    .sp{flex:1}
+    .top a.back{font-weight:600;font-size:.9rem;color:#fff;padding:8px 0}
+    .tbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+    main{max-width:900px;margin:0 auto;padding:28px 20px 40px}
+    h1{font:700 2.2rem/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 8px}
+    .lede{font:400 1.15rem/1.45 var(--serif);color:var(--muted);margin:0 0 24px;max-width:60ch}
+    .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs button{flex:0 0 auto;padding:12px 18px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--muted);font-weight:700;font-size:.98rem;cursor:pointer}
+    .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+    .tabs button:focus-visible,.opt:focus-visible,.btn:focus-visible,.mc:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .panel h2{font:700 1.5rem/1.15 var(--serif);margin:0 0 4px}
+    .sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+    .bar{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;font-weight:600;color:var(--muted);margin-bottom:14px}
+    .q{font:600 1.4rem/1.25 var(--serif);margin:0 0 16px}
+    .opts{display:grid;gap:10px}
+    .opt{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:1rem;font-weight:500;cursor:pointer}
+    .opt:hover:not(:disabled){background:var(--card)}
+    .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+    .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+    .fb{min-height:1.5em;margin:14px 0 0;font-weight:600}
+    .btn{display:inline-block;margin-top:14px;padding:12px 22px;border:0;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:.98rem;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:8px}
+    .score{font:700 2.6rem/1 var(--serif);margin:6px 0 8px}
+    .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px}
+    .mc{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--ink);color:var(--ink);font-size:2rem;cursor:pointer;display:grid;place-items:center;padding:0}
+    .mc span{visibility:hidden}
+    .mc.up{background:var(--card)}
+    .mc.up span,.mc.done span{visibility:visible}
+    .mc.done{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok);cursor:default}
+    .word{font:700 2.4rem/1.1 var(--serif);letter-spacing:.18em;margin:6px 0 16px;word-break:break-all}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .row input{flex:1 1 200px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:1rem;background:var(--bg);color:var(--ink);font-family:inherit;text-transform:uppercase}
+    .row .btn{margin:0}
+    .note{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+    @media (prefers-reduced-motion:no-preference){.opt,.mc{transition:background .15s,border-color .15s}}
   </style>
 </head>
 <body>
-  <header>
+  <header class="top"><div class="in">
     <a class="brand" href="index.html">David<span> Gist Media</span></a>
-    <a class="back" href="index.html">&lsaquo; Back to news</a>
-  </header>
+    <span class="sp"></span>
+    <a class="back" href="index.html">Back to news</a>
+    <button type="button" class="tbtn" id="theme" aria-label="Switch between light and dark">&#9680;</button>
+  </div></header>
+
   <main>
-    <h1>Daily Nigeria Quiz</h1>
-    <p class="sub" id="date"></p>
-    <div id="game"></div>
-    <p class="note">A new set of five questions every day.</p>
+    <h1>Games</h1>
+    <p class="lede">A short break between headlines. Test what you know, unscramble newsroom words, or match the pairs.</p>
+
+    <div class="tabs" role="tablist" aria-label="Choose a game">
+      <button type="button" role="tab" id="t-quiz" aria-selected="true" data-p="quiz">News quiz</button>
+      <button type="button" role="tab" id="t-word" aria-selected="false" data-p="word">Word scramble</button>
+      <button type="button" role="tab" id="t-mem" aria-selected="false" data-p="mem">Memory match</button>
+    </div>
+
+    <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz"></section>
+    <section class="panel" id="word" role="tabpanel" aria-labelledby="t-word" hidden></section>
+    <section class="panel" id="mem" role="tabpanel" aria-labelledby="t-mem" hidden></section>
+
+    <p class="note">Games are for fun and are not news. Scores are kept on this device only.</p>
   </main>
 
+  <div id="site-footer"></div>
+  <script src="js/footer.js?v=4"></script>
+
   <script>
-    /* Question bank: [question, [options], index of the right answer, short fact] */
-    var BANK = [
-      ["What is the capital of Nigeria?", ["Lagos", "Abuja", "Kano", "Ibadan"], 1, "The capital moved from Lagos to Abuja in 1991."],
-      ["In which year did Nigeria become independent?", ["1957", "1960", "1963", "1966"], 1, "Independence from Britain came on 1 October 1960."],
-      ["Which river gives Nigeria its name?", ["Benue", "Niger", "Kaduna", "Cross"], 1, "The country is named after the River Niger."],
-      ["What is Nigeria's currency?", ["Cedi", "Rand", "Naira", "Shilling"], 2, "The naira replaced the Nigerian pound in 1973."],
-      ["What is Nigeria's highest mountain?", ["Mount Cameroon", "Chappal Waddi", "Olumo Rock", "Mount Kenya"], 1, "Chappal Waddi stands in Taraba State."],
-      ["Who wrote the novel Things Fall Apart?", ["Wole Soyinka", "Chinua Achebe", "Chimamanda Adichie", "Ben Okri"], 1, "It was first published in 1958."],
-      ["Who was the first African to win the Nobel Prize in Literature?", ["Chinua Achebe", "Nadine Gordimer", "Wole Soyinka", "Naguib Mahfouz"], 2, "Wole Soyinka won it in 1986."],
-      ["How many states does Nigeria have?", ["30", "34", "36", "38"], 2, "There are 36 states plus the Federal Capital Territory."],
-      ["What is the nickname of Nigeria's national football team?", ["Black Stars", "Super Eagles", "Indomitable Lions", "Elephants"], 1, "The Super Eagles won the Africa Cup of Nations in 1980, 1994 and 2013."],
-      ["What does the Yorùbá greeting \"Ẹ káàbọ̀\" mean?", ["Good night", "Thank you", "Welcome", "Goodbye"], 2, "It is the standard Yorùbá word of welcome."],
-      ["Which colours are on Nigeria's flag?", ["Green and white", "Red and white", "Green and gold", "Blue and white"], 0, "Two green bands with a white band between them."],
-      ["Kainji Dam is built on which river?", ["Benue", "Niger", "Ogun", "Kaduna"], 1, "It is in Niger State."]
-    ];
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+      function best(k, v) { try { if (v != null) { var o = Number(localStorage.getItem(k)); if (!o || v > o) localStorage.setItem(k, String(v)); } return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } }
+      function bestLow(k, v) { try { if (v != null) { var o = Number(localStorage.getItem(k)); if (!o || v < o) localStorage.setItem(k, String(v)); } return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } }
 
-    /* same five questions for everyone on the same day */
-    var d = new Date();
-    var seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    function shuffle(a) {
-      a = a.slice();
-      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
-      return a;
-    }
-    var picks = shuffle(BANK).slice(0, 5).map(function (q) {
-      var right = q[1][q[2]];
-      return { q: q[0], opts: shuffle(q[1]), right: right, fact: q[3] };
-    });
-
-    document.getElementById("date").textContent = d.toLocaleDateString("en-NG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-
-    var game = document.getElementById("game"), i = 0, score = 0;
-    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-
-    function ask() {
-      var p = picks[i];
-      game.innerHTML = '<div class="bar"><span>Question ' + (i + 1) + ' of ' + picks.length + '</span><span>Score: ' + score + '</span></div>' +
-        '<h2 class="q">' + esc(p.q) + '</h2>' +
-        p.opts.map(function (o, n) { return '<button type="button" class="opt" data-n="' + n + '">' + esc(o) + '</button>'; }).join("") +
-        '<div class="fact" id="fact"></div><button type="button" class="go" id="next" hidden>' + (i === picks.length - 1 ? "See my score" : "Next question") + '</button>';
-      game.querySelectorAll(".opt").forEach(function (b) {
+      /* tabs */
+      var tabs = [].slice.call(document.querySelectorAll(".tabs button"));
+      tabs.forEach(function (b) {
         b.addEventListener("click", function () {
-          var chosen = p.opts[+b.getAttribute("data-n")];
-          game.querySelectorAll(".opt").forEach(function (x) {
-            x.disabled = true;
-            if (p.opts[+x.getAttribute("data-n")] === p.right) x.classList.add("ok");
-          });
-          if (chosen === p.right) score++; else b.classList.add("bad");
-          document.getElementById("fact").textContent = p.fact;
-          document.getElementById("next").hidden = false;
+          tabs.forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+          ["quiz", "word", "mem"].forEach(function (id) { $(id).hidden = id !== b.getAttribute("data-p"); });
         });
       });
-      document.getElementById("next").addEventListener("click", function () {
-        i++;
-        if (i < picks.length) ask(); else finish();
-      });
-    }
 
-    function finish() {
-      var msg = score === 5 ? "Perfect. You know your Nigeria!" : score >= 3 ? "Well done. Nice work." : "Good try. Come back tomorrow for a new set.";
-      var text = "I scored " + score + "/5 on the David Gist Media daily Nigeria quiz.";
-      game.innerHTML = '<div class="box"><div>Your score</div><div class="score">' + score + ' / ' + picks.length + '</div><p>' + msg +
-        '</p><button type="button" class="go" id="share">Share my score</button> <button type="button" class="go" id="again" style="background:var(--ink);color:var(--bg)">Play again</button><p class="note" id="shared"></p></div>';
-      document.getElementById("again").addEventListener("click", function () { i = 0; score = 0; ask(); });
-      document.getElementById("share").addEventListener("click", function () {
-        if (navigator.share) { navigator.share({ text: text, url: location.href }).catch(function () {}); return; }
-        if (navigator.clipboard) navigator.clipboard.writeText(text + " " + location.href).then(function () {
-          document.getElementById("shared").textContent = "Copied. Paste it anywhere to share.";
-        });
+      /* theme */
+      $("theme").addEventListener("click", function () {
+        var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        try { localStorage.setItem("dg_theme", dark ? "dark" : "light"); localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
       });
-    }
-    ask();
+
+      /* ---------- News quiz ---------- */
+      var QS = [
+        ["What is the capital of Nigeria?", ["Abuja", "Lagos", "Kano", "Ibadan"], 0],
+        ["In which year did Nigeria become independent?", ["1957", "1960", "1963", "1966"], 1],
+        ["What is the currency of Nigeria?", ["Cedi", "Rand", "Naira", "Shilling"], 2],
+        ["The Niger and Benue rivers meet near which city?", ["Onitsha", "Lokoja", "Makurdi", "Jebba"], 1],
+        ["How many states does Nigeria have?", ["30", "32", "36", "37"], 2],
+        ["Who was the first African to win the Nobel Prize in Literature?", ["Chinua Achebe", "Wole Soyinka", "Ben Okri", "Ngugi wa Thiong'o"], 1],
+        ["What is the highest mountain in Nigeria?", ["Zuma Rock", "Olumo Rock", "Chappal Waddi", "Mount Kenya"], 2],
+        ["What is the nickname of Nigeria's national football team?", ["Black Stars", "Super Eagles", "Indomitable Lions", "Elephants"], 1],
+        ["Which is the longest river in Africa?", ["Niger", "Congo", "Zambezi", "Nile"], 3],
+        ["What does GDP stand for?", ["Gross Domestic Product", "General Daily Profit", "Global Development Plan", "Gross Direct Payment"], 0]
+      ];
+      var qi = 0, qs = 0, qOrder = [];
+      function quizStart() { qOrder = shuffle(QS.map(function (_, i) { return i; })).slice(0, 10); qi = 0; qs = 0; quizShow(); }
+      function quizShow() {
+        var el = $("quiz");
+        if (qi >= qOrder.length) {
+          var b = best("dg_quiz_best", qs);
+          el.innerHTML = '<h2>Quiz complete</h2><div class="score">' + qs + ' / ' + qOrder.length + '</div><p class="sub">Best on this device: ' + b + ' / ' + qOrder.length + '</p><button class="btn" id="q-again" type="button">Play again</button>';
+          $("q-again").addEventListener("click", quizStart);
+          return;
+        }
+        var item = QS[qOrder[qi]], idx = shuffle([0, 1, 2, 3]);
+        el.innerHTML = '<h2>News quiz</h2><p class="sub">Ten questions on Nigeria and the world.</p><div class="bar"><span>Question ' + (qi + 1) + ' of ' + qOrder.length + '</span><span>Score ' + qs + '</span></div>' +
+          '<p class="q"></p><div class="opts"></div><p class="fb" role="status"></p><button class="btn" id="q-next" type="button" hidden>Next question</button>';
+        el.querySelector(".q").textContent = item[0];
+        var box = el.querySelector(".opts");
+        idx.forEach(function (i) {
+          var o = document.createElement("button");
+          o.type = "button"; o.className = "opt"; o.textContent = item[1][i];
+          o.addEventListener("click", function () {
+            var ok = i === item[2];
+            [].slice.call(box.children).forEach(function (c, k) { c.disabled = true; if (idx[k] === item[2]) c.classList.add("right"); });
+            if (!ok) o.classList.add("wrong"); else qs++;
+            el.querySelector(".fb").textContent = ok ? "Correct." : "Not quite. The answer is " + item[1][item[2]] + ".";
+            var nx = $("q-next"); nx.hidden = false; nx.textContent = qi + 1 >= qOrder.length ? "See your score" : "Next question"; nx.focus();
+          });
+          box.appendChild(o);
+        });
+        $("q-next").addEventListener("click", function () { qi++; quizShow(); });
+      }
+
+      /* ---------- Word scramble ---------- */
+      var WORDS = ["NEWSROOM", "HEADLINE", "BROADCAST", "REPORTER", "EDITORIAL", "JOURNALIST", "ELECTION", "ECONOMY", "PODCAST", "INTERVIEW", "BULLETIN", "CORRESPONDENT"];
+      var wl = [], wi = 0, ws = 0, cur = "", hinted = false;
+      function scramble(w) { var s; do { s = shuffle(w.split("")).join(""); } while (s === w); return s; }
+      function wordStart() { wl = shuffle(WORDS).slice(0, 8); wi = 0; ws = 0; wordShow(); }
+      function wordShow() {
+        var el = $("word");
+        if (wi >= wl.length) {
+          var b = best("dg_word_best", ws);
+          el.innerHTML = '<h2>Round complete</h2><div class="score">' + ws + ' / ' + wl.length + '</div><p class="sub">Best on this device: ' + b + ' / ' + wl.length + '</p><button class="btn" id="w-again" type="button">Play again</button>';
+          $("w-again").addEventListener("click", wordStart);
+          return;
+        }
+        cur = wl[wi]; hinted = false;
+        el.innerHTML = '<h2>Word scramble</h2><p class="sub">Unscramble the newsroom word.</p><div class="bar"><span>Word ' + (wi + 1) + ' of ' + wl.length + '</span><span>Score ' + ws + '</span></div>' +
+          '<div class="word" aria-label="Scrambled letters">' + scramble(cur) + '</div>' +
+          '<form class="row" id="w-form"><input id="w-in" maxlength="20" autocomplete="off" aria-label="Your answer"><button class="btn" type="submit">Check</button></form>' +
+          '<p class="fb" role="status" id="w-fb"></p><button class="btn ghost" id="w-hint" type="button" style="margin-left:0">Show first letter</button><button class="btn ghost" id="w-skip" type="button">Skip</button>';
+        $("w-in").focus();
+        $("w-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = $("w-in").value.trim().toUpperCase();
+          if (v === cur) { ws += hinted ? 0.5 : 1; $("w-fb").textContent = "Correct."; setTimeout(function () { wi++; wordShow(); }, 700); }
+          else $("w-fb").textContent = "Not yet. Try again.";
+        });
+        $("w-hint").addEventListener("click", function () { hinted = true; $("w-fb").textContent = "It starts with " + cur.charAt(0) + ". (Half a point.)"; });
+        $("w-skip").addEventListener("click", function () { $("w-fb").textContent = "It was " + cur + "."; setTimeout(function () { wi++; wordShow(); }, 900); });
+      }
+
+      /* ---------- Memory match ---------- */
+      var ICONS = ["\uD83D\uDCF0", "\uD83C\uDF99\uFE0F", "\uD83D\uDCFA", "\uD83C\uDFA7", "\uD83D\uDCF7", "\u270D\uFE0F"];
+      var open = [], moves = 0, matched = 0, lock = false;
+      function memStart() {
+        var deck = shuffle(ICONS.concat(ICONS)); open = []; moves = 0; matched = 0; lock = false;
+        var el = $("mem"), b = bestLow("dg_mem_best");
+        el.innerHTML = '<h2>Memory match</h2><p class="sub">Flip two cards. Match all six pairs in as few moves as you can.</p><div class="bar"><span id="m-moves">Moves 0</span><span>' + (b ? "Best " + b + " moves" : "No best yet") + '</span></div><div class="mem" id="m-grid"></div><p class="fb" role="status" id="m-fb"></p><button class="btn" id="m-again" type="button">New game</button>';
+        var g = $("m-grid");
+        deck.forEach(function (ic) {
+          var c = document.createElement("button");
+          c.type = "button"; c.className = "mc"; c.setAttribute("aria-label", "Hidden card"); c.dataset.i = ic;
+          c.innerHTML = "<span>" + ic + "</span>";
+          c.addEventListener("click", function () {
+            if (lock || c.classList.contains("up") || c.classList.contains("done")) return;
+            c.classList.add("up"); c.setAttribute("aria-label", "Card");
+            open.push(c);
+            if (open.length === 2) {
+              moves++; $("m-moves").textContent = "Moves " + moves; lock = true;
+              if (open[0].dataset.i === open[1].dataset.i) {
+                open.forEach(function (x) { x.classList.remove("up"); x.classList.add("done"); });
+                open = []; lock = false; matched++;
+                if (matched === ICONS.length) { bestLow("dg_mem_best", moves); $("m-fb").textContent = "All pairs found in " + moves + " moves."; }
+              } else {
+                setTimeout(function () { open.forEach(function (x) { x.classList.remove("up"); x.setAttribute("aria-label", "Hidden card"); }); open = []; lock = false; }, 800);
+              }
+            }
+          });
+          g.appendChild(c);
+        });
+        $("m-again").addEventListener("click", memStart);
+      }
+
+      quizStart(); wordStart(); memStart();
+    })();
   </script>
 </body>
 </html>
