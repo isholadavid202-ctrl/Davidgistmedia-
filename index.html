@@ -11,29 +11,6 @@
     })();
   </script>
 
-  <!-- Applies your saved site design (colours, fonts, hidden parts) before the page is drawn -->
-  <script>
-    (function () {
-      try {
-        var d = JSON.parse(localStorage.getItem("dgm_design_v1") || "null");
-        if (!d) return;
-        if (d.css) {
-          var s = document.createElement("style");
-          s.id = "dgm-design-early";
-          s.textContent = d.css;
-          document.head.appendChild(s);
-        }
-        if (d.gf) {
-          var l = document.createElement("link");
-          l.id = "dgm-design-font";
-          l.rel = "stylesheet";
-          l.href = "https://fonts.googleapis.com/css2?family=" + d.gf + "&display=swap";
-          document.head.appendChild(l);
-        }
-      } catch (e) {}
-    })();
-  </script>
-
   <!-- Old links such as index.html#sports now go to the Sport page -->
   <script>
     if (location.hash === "#sports") location.replace("sport.html");
@@ -557,14 +534,7 @@ html[data-theme="dark"] {
     body{font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:17px;line-height:1.4}
     .t,.rwt,.tlt,.dev-t,.swt b,.big .bt,.cn-text .t,.cn-img .t,.cn-thumb .t,.item .t,.pic .t,.mr a,
     .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-family:var(--font);font-weight:700;letter-spacing:0;line-height:1.28}
-    .rw .rwt,.tl .tlt{font-size:1.25rem;font-weight:500;line-height:1.25}
-    /* label above each list headline: bold, dark, plain words (like CNN's "Travel", "Style", "World") */
-    .rw .kick,.tl .kick{font-size:1.05rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 5px}
-    .rw .kick.k-brk,.tl .kick.k-brk{color:#fff;font-size:.75rem;text-transform:uppercase;letter-spacing:.02em}
-    .rw .kick.k-live,.tl .kick.k-live{color:var(--dg-accent);text-transform:uppercase;font-size:.95rem}
-    .rw{gap:16px}
-    .rw .rwi img,.rw .rwi .noimg{border-radius:4px}
-    .head::before,.cat-head .bar{background:var(--ink)}
+    .rw .rwt,.tl .tlt{font-size:1.12rem;font-weight:700;line-height:1.3}
     .topstory .bt{font-size:clamp(1.5rem,6vw,2rem);line-height:1.25}
     .topstory .bx,.big .bx,.cn-sum{font-family:var(--font);font-size:1.05rem;line-height:1.5;font-weight:400;color:var(--muted)}
     .lead p{font-family:var(--font);font-size:1rem;line-height:1.45}
@@ -654,8 +624,6 @@ html[data-theme="dark"] {
     <div id="hero-section"><div class="sp-empty">Loading the latest stories&hellip;</div></div>
     <div id="live-banner"></div>
     <div id="dg-media"></div>
-    <!-- NEW: Recommended audio (swipe cards for podcasts and live audio) -->
-    <div id="recommended-audio"></div>
     <div id="podcast-home"></div>
     <!-- Short Videos and Long Videos (filled in by js/video-home.js) -->
     <div id="video-home"></div>
@@ -708,9 +676,6 @@ html[data-theme="dark"] {
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase-client.js"></script>
-
-  <!-- NEW: reads the design you saved in the admin page (colours, fonts, hidden parts) -->
-  <script src="js/site-design.js?v=1"></script>
 
   <!-- Small helpers shared with the other scripts on this page -->
   <script>
@@ -917,9 +882,12 @@ html[data-theme="dark"] {
         return '<a class="tl" ' + href(a) + '><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><span class="tlt">' + escapeHtml(a.title) + '</span>' + dur(a) + '</a>';
       }
       /* list row: square picture on the left, label + headline on the right */
-      /* list row (like CNN): square picture on the left, bold label, then the headline */
+      function hasLabel(a) { return String(a.label == null ? "" : a.label).trim() !== ""; }
       function rw(a) {
-        return '<a class="rw" ' + href(a) + '><span class="rwi">' + picture(a, 400) + '</span><span class="rwb"><span class="kick">' + escapeHtml(kickerOf(a)) + '</span><span class="rwt">' + escapeHtml(a.title) + '</span>' + dur(a) + '</span></a>';
+        return '<a class="rw" ' + href(a) + '><span class="rwi">' + picture(a, 400) + '</span><span class="rwb">' +
+          (hasLabel(a) ? '<span class="kick">' + escapeHtml(kickerOf(a)) + '</span>' : '') +
+          '<span class="rwt">' + escapeHtml(a.title) + '</span>' + dur(a) +
+          '<span class="bm"><span>' + timeAgo(a.published_at) + '</span><i></i><span>' + escapeHtml(LABEL[a.category] || a.category || "News") + '</span></span></span></a>';
       }
       /* Advertisement box. Put your AdSense "ad unit" number between the quotes to turn it on. */
       var AD_SLOT = "";
@@ -1387,14 +1355,12 @@ html[data-theme="dark"] {
         if (!isGames && (!LABEL[key] || key === "sports" || key === "yoruba")) key = "home";
         var q = query.trim().toLowerCase();
         var vh = $("video-home");
-        var ra = $("recommended-audio");
         renderNav(q ? "" : key);
 
         if (q) {
           $("hero-section").innerHTML = searchPage(q);
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
-          if (ra) ra.hidden = true;
         } else if (isGames) {
           if (!$("hero-section").querySelector(".gm")) {
             $("hero-section").innerHTML = gamesPage();
@@ -1402,18 +1368,15 @@ html[data-theme="dark"] {
           }
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
-          if (ra) ra.hidden = true;
         } else if (key === "home") {
           var p = homePage();
           $("hero-section").innerHTML = p.top;
           $("dg-rest").innerHTML = p.rest;
           if (vh) vh.hidden = false;
-          if (ra) ra.hidden = false;
         } else {
           $("hero-section").innerHTML = categoryPage(key);
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
-          if (ra) ra.hidden = true;
         }
         wireLead($("hero-section"));
         wireLive($("hero-section"));
@@ -1620,8 +1583,7 @@ html[data-theme="dark"] {
   </script>
 
   <script src="js/live-audio-home.js?v=2"></script>
-  <!-- NEW: Recommended audio carousel. The old js/podcast-home.js line was removed so episodes do not show twice. -->
-  <script src="js/recommended-audio.js?v=2"></script>
+  <script src="js/podcast-home.js"></script>
   <!-- NEW version number so phones load the new video section -->
   <script src="js/video-home.js?v=4"></script>
   <!-- Weather, Features, Newsletter, dropdown menus and Weather / Features / Games links (version raised so phones load the fixed file) -->
