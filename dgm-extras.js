@@ -1,240 +1,245 @@
-/* =====================================================
-   David Gist Media - extras (CNN-style)
-   Adds: dropdown sub-menus, Weather strip, Features block,
-         Newsletter box, and "Weather / Features / Games" menu links.
-   Put this file in the js/ folder.
-   FIXED: the Weather strip now sits UNDER the top story, not above it.
-   ===================================================== */
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var main = document.querySelector("main");
-  var nav = $("sp-nav");
-  if (!main || !nav) return;
+/* Lettering: bold, plain Roboto headlines, the same as the homepage and story page */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap");
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function isDesk() { return !!(window.matchMedia && window.matchMedia("(min-width:900px)").matches); }
-
-  /* ---------- Edit these lists to change the content ---------- */
-
-  /* Sub-menus: menu key -> list of topics (each opens a search for that word) */
-  var SUB = {
-    nigeria: ["Lagos", "Abuja", "Ibadan", "Port Harcourt", "Kano"],
-    africa: ["West Africa", "East Africa", "Southern Africa", "North Africa"],
-    politics: ["Elections", "National Assembly", "Governors", "Presidency"],
-    entertainment: ["Music", "Nollywood", "Movies", "Celebrity"],
-    business: ["Markets", "Economy", "Banking", "Startups"],
-    technology: ["AI", "Mobile", "Startups", "Gadgets"],
-    health: ["Fitness", "Food", "Mental health", "Sleep"],
-    science: ["Space", "Climate", "Environment"],
-    world: ["Americas", "Asia", "Europe", "Middle East"]
-  };
-
-  /* Features: [title, short line, link] */
-  var FEATURES = [
-    ["Inside Nigeria", "Stories from every corner of the country", "index.html?q=Nigeria"],
-    ["Naija Heroes", "People making a difference", "index.html?q=hero"],
-    ["Business Watch", "Markets, money and jobs", "#business"],
-    ["Entertainment Spotlight", "Music, Nollywood and celebrities", "#entertainment"],
-    ["Yorùbá Corner", "News in Yorùbá", "yoruba.html"],
-    ["Sport Desk", "Scores, transfers and reports", "sport.html"]
-  ];
-
-  /* Weather cities: [name, latitude, longitude] */
-  var CITIES = [
-    ["Lagos", 6.5244, 3.3792], ["Abuja", 9.0765, 7.3986], ["Ibadan", 7.3775, 3.9470],
-    ["Port Harcourt", 4.8156, 7.0498], ["Kano", 12.0022, 8.5919]
-  ];
-
-  /* ---------- Styles ---------- */
-  var st = document.createElement("style");
-  st.textContent = `
-.dgm-box{margin:0 0 30px;scroll-margin-top:70px}
-.dgm-wx{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.dgm-wx::-webkit-scrollbar{display:none}
-.dgm-wx .c{flex:1 0 132px;background:var(--card);border-top:2px solid var(--dg-accent);border-radius:4px;padding:10px 12px}
-.dgm-wx .n{font-size:.82rem;font-weight:700}
-.dgm-wx .tm{font-size:1.6rem;font-weight:800;line-height:1.1;margin-top:4px}
-.dgm-wx .d{font-size:.78rem;color:var(--muted);margin-top:3px}
-.dgm-wx .d i{margin-right:6px}
-.dgm-feat{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.dgm-feat a{display:block;background:var(--card);border-top:3px solid var(--dg-accent);border-radius:4px;padding:14px 14px 16px}
-.dgm-feat b{display:block;font-size:1rem;line-height:1.2}
-.dgm-feat span{display:block;margin-top:5px;font-size:.82rem;color:var(--muted);line-height:1.35}
-.dgm-feat a:hover b{text-decoration:underline}
-.dgm-nl{background:#111;color:#fff;border-radius:6px;padding:26px 20px;margin-top:40px}
-.dgm-nl h2{font-size:1.4rem;font-weight:800}
-.dgm-nl p{margin:8px 0 16px;color:#cfcfcf;font-size:.95rem;line-height:1.4}
-.dgm-nl form{display:flex;gap:8px;flex-wrap:wrap}
-.dgm-nl input{flex:1 1 220px;min-width:0;padding:12px 14px;border:0;border-radius:4px;font-size:1rem;font-family:inherit}
-.dgm-nl button{padding:12px 20px;border:0;border-radius:4px;background:#c8102e;color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit}
-.dgm-nl .msg{flex-basis:100%;font-size:.88rem;margin-top:2px;min-height:1.2em}
-#dgm-sub{position:fixed;z-index:60;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:2px solid var(--dg-accent);box-shadow:0 10px 26px rgba(0,0,0,.18);min-width:210px;padding:8px 0}
-#dgm-sub[hidden]{display:none}
-#dgm-sub a{display:block;padding:9px 18px;font-size:.92rem;font-weight:500;white-space:nowrap}
-#dgm-sub a:hover{background:var(--card);text-decoration:underline}
-#dgm-sub .all{font-weight:800;border-bottom:1px solid var(--line);margin-bottom:4px}
-@media(max-width:899px){
-  .dgm-box{margin:26px -14px 0;padding:18px 14px 0;border-top:8px solid var(--card)}
+:root{
+  --ink:#181818; --red:#c8102e; --red-dark:#9e0c24; --gold:#b8860b;
+  --paper:#ffffff; --page:#f7f7f6; --line:#e6e4e0; --muted:#6b6b68; --near-black:#1c1c1c;
+  --serif:Roboto,Arial,Helvetica,system-ui,sans-serif;
+  --logo:Georgia,"Times New Roman",serif;
+  --shadow-sm:0 1px 3px rgba(20,20,20,.06), 0 1px 2px rgba(20,20,20,.04);
+  --shadow-md:0 6px 20px rgba(20,20,20,.09), 0 2px 6px rgba(20,20,20,.05);
+  --shadow-lift:0 12px 28px rgba(20,20,20,.14), 0 4px 10px rgba(20,20,20,.08);
+  --ease:cubic-bezier(.2,.7,.3,1);
 }
-@media(min-width:900px){
-  .dgm-feat{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .dgm-wx .c{flex:1 1 0}
-  .dgm-nl{padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-  .dgm-nl .tx{flex:1}
-  .dgm-nl form{flex:1;flex-wrap:nowrap}
-  .dgm-nl .msg{position:absolute}
-}`;
-  document.head.appendChild(st);
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Roboto,Arial,Helvetica,system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(94%,1180px);margin:auto}
+button{font:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
-  /* ---------- Weather strip ---------- */
-  var wx = document.createElement("section");
-  wx.id = "dgm-weather";
-  wx.className = "dgm-box";
-  wx.innerHTML = '<div class="head"><h2>Weather</h2></div><div class="dgm-wx" id="dgm-wx-row"><div class="sp-empty" style="padding:14px 0;text-align:left">Loading weather&hellip;</div></div>';
-  /* FIXED: put Weather just under the top story, not above it */
-  var hs = $("hero-section");
-  if (hs && hs.parentNode) hs.parentNode.insertBefore(wx, hs.nextSibling);
-  else main.appendChild(wx);
+/* Utility bar */
+.util-bar{background:var(--near-black);color:#b8b8b6;font-size:0.76rem;padding:7px 0}
+.util-bar .wrap{display:flex;justify-content:space-between;align-items:center}
+.util-bar a{color:#b8b8b6;transition:color .15s var(--ease)}
+.util-bar a:hover{color:#fff}
 
-  function wxInfo(code) {
-    if (code === 0) return ["Clear sky", "fa-sun"];
-    if (code <= 2) return ["Partly cloudy", "fa-cloud-sun"];
-    if (code === 3) return ["Cloudy", "fa-cloud"];
-    if (code === 45 || code === 48) return ["Fog", "fa-smog"];
-    if (code >= 51 && code <= 57) return ["Drizzle", "fa-cloud-rain"];
-    if (code >= 61 && code <= 67) return ["Rain", "fa-cloud-showers-heavy"];
-    if (code >= 80 && code <= 82) return ["Showers", "fa-cloud-showers-heavy"];
-    if (code >= 95) return ["Thunderstorm", "fa-bolt"];
-    return ["Fair", "fa-cloud-sun"];
-  }
-  function loadWeather() {
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + CITIES.map(function (c) { return c[1]; }).join(",") +
-      "&longitude=" + CITIES.map(function (c) { return c[2]; }).join(",") +
-      "&current=temperature_2m,weather_code&timezone=Africa%2FLagos";
-    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-      var list = Array.isArray(d) ? d : [d];
-      $("dgm-wx-row").innerHTML = list.map(function (x, i) {
-        var cur = x.current || {}, info = wxInfo(cur.weather_code);
-        return '<div class="c"><div class="n">' + esc(CITIES[i][0]) + '</div><div class="tm">' +
-          Math.round(cur.temperature_2m) + '&deg;C</div><div class="d"><i class="fa-solid ' + info[1] + '"></i>' + info[0] + '</div></div>';
-      }).join("");
-    }).catch(function () { wx.setAttribute("data-off", "1"); wx.hidden = true; });
-  }
-  loadWeather();
-  setInterval(loadWeather, 30 * 60 * 1000);
+/* Masthead — white, centered, drop-cap wordmark */
+.masthead{background:var(--paper);padding:26px 0 0;box-shadow:0 1px 0 var(--line);position:relative;z-index:5}
+.masthead .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.brand-title{font-family:var(--logo);font-weight:700;font-size:clamp(1.9rem,6vw,3rem);color:var(--ink);letter-spacing:0.2px;line-height:1;padding-bottom:10px;border-bottom:4px double var(--ink);display:inline-block}
+.brand-title::first-letter{color:var(--red);font-size:1.35em}
+.brand-title .gold{color:var(--red)}
+.tagline{color:var(--muted);font-size:0.8rem;letter-spacing:0.5px;text-transform:uppercase}
+.search-row{display:flex;border-radius:999px;overflow:hidden;max-width:520px;width:100%;margin:0 auto;box-shadow:var(--shadow-sm);border:1.5px solid var(--red)}
+.search-row input{flex:1;border:0;padding:12px 18px;font-size:0.9rem;background:#fff}
+.search-row input:focus{outline:none}
+.search-row button{background:var(--red);color:#fff;font-weight:800;padding:0 22px;font-size:0.82rem;letter-spacing:0.4px;transition:background .15s var(--ease)}
+.search-row button:hover{background:var(--red-dark)}
 
-  /* ---------- Features block ---------- */
-  var ft = document.createElement("section");
-  ft.id = "dgm-features";
-  ft.className = "dgm-box";
-  ft.style.marginTop = "40px";
-  ft.innerHTML = '<div class="head"><h2>Features</h2></div><div class="dgm-feat">' + FEATURES.map(function (f) {
-    return '<a href="' + esc(f[2]) + '"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></a>';
-  }).join("") + '</div>';
-  var vh = $("video-home");
-  if (vh) main.insertBefore(ft, vh); else main.appendChild(ft);
+/* Nav tabs */
+.tabs{display:flex;overflow-x:auto;background:var(--near-black);margin-top:20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs > :first-child{margin-left:auto}
+.tabs > :last-child{margin-right:auto}
+.tabs a,.tabs button{flex:0 0 auto;color:#e4e4e2;font-weight:700;font-size:0.82rem;letter-spacing:0.3px;padding:14px 19px;text-transform:capitalize;white-space:nowrap;transition:background .15s var(--ease),color .15s var(--ease);border-bottom:2px solid transparent}
+.tabs a.active,.tabs button.active{background:rgba(200,16,46,.18);color:#fff;border-bottom-color:var(--red)}
+.tabs a:not(.active):hover,.tabs button:not(.active):hover{background:rgba(255,255,255,.06)}
 
-  /* ---------- Newsletter box ---------- */
-  var nl = document.createElement("section");
-  nl.id = "dgm-news";
-  nl.className = "dgm-nl";
-  nl.innerHTML = '<div class="tx"><h2>The day\'s top stories, in your inbox</h2><p>One short email with the biggest Nigerian and world headlines. It is free to join.</p></div>' +
-    '<form id="dgm-nl-form" novalidate><input type="email" id="dgm-nl-email" placeholder="Your email address" aria-label="Email address" autocomplete="email">' +
-    '<button type="submit">Subscribe</button><div class="msg" id="dgm-nl-msg" role="status"></div></form>';
-  main.appendChild(nl);
+/* Hero / top stories grid */
+.hero-section{padding:28px 0}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.lead-story{position:relative;border-radius:4px;overflow:hidden;background:#000;min-height:340px;display:flex;align-items:flex-end;box-shadow:var(--shadow-md);transition:box-shadow .2s var(--ease)}
+.lead-story:hover{box-shadow:var(--shadow-lift)}
+.lead-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.lead-story .overlay{position:relative;z-index:2;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.92) 55%);width:100%}
+.lead-tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:0.7rem;letter-spacing:0.3px;text-transform:uppercase;padding:4px 11px;border-radius:2px;margin-bottom:11px}
+.lead-story h1{color:#fff;font-family:var(--serif);font-size:clamp(1.45rem,4.2vw,2.3rem);line-height:1.2;margin-bottom:9px}
+.lead-story p{color:#dcdcd9;font-size:0.93rem;max-width:640px}
+.lead-meta{color:#c9c9c6;font-size:0.78rem;margin-top:9px}
 
-  $("dgm-nl-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var msg = $("dgm-nl-msg"), email = $("dgm-nl-email").value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = "#ff8a8a"; msg.textContent = "Enter a valid email address."; return; }
-    var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
-    if (!sb) { msg.style.color = "#ff8a8a"; msg.textContent = "Subscriptions are unavailable right now. Please try again later."; return; }
-    msg.style.color = "#cfcfcf"; msg.textContent = "Subscribing...";
-    sb.from("newsletter_subscribers").insert({ email: email }).then(function (r) {
-      if (r.error && r.error.code === "23505") { msg.style.color = "#9be7b3"; msg.textContent = "You're already subscribed."; return; }
-      if (r.error) { msg.style.color = "#ff8a8a"; msg.textContent = "We couldn't subscribe you. Please try again."; return; }
-      msg.style.color = "#9be7b3"; msg.textContent = "You're subscribed. Thank you.";
-      $("dgm-nl-email").value = "";
-    });
-  });
+.secondary-list{display:grid;grid-template-columns:1fr;gap:12px}
+.secondary-item{display:grid;grid-template-columns:96px 1fr;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:11px;box-shadow:var(--shadow-sm);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.secondary-item:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.secondary-item img{width:96px;height:68px;object-fit:cover;border-radius:3px}
+.secondary-item .cat{color:var(--red);font-weight:800;font-size:0.68rem;text-transform:uppercase}
+.secondary-item h3{font-family:var(--serif);font-size:0.96rem;line-height:1.3;margin:3px 0}
+.secondary-item .meta{color:var(--muted);font-size:0.72rem}
 
-  /* ---------- Menu: extra links + dropdown sub-menus ---------- */
-  var panel = document.createElement("div");
-  panel.id = "dgm-sub";
-  panel.hidden = true;
-  document.body.appendChild(panel);
-  var hideT = null;
-  function hidePanel() { panel.hidden = true; }
+/* Category sections */
+.cat-section{padding:26px 0;border-top:1px solid var(--line)}
+.cat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.cat-head .left{display:flex;align-items:center;gap:11px}
+.cat-head .bar{width:5px;height:24px;background:var(--red);border-radius:2px}
+.cat-head h2{font-family:var(--serif);font-size:1.32rem;text-transform:capitalize}
+.cat-head a{color:var(--red);font-weight:700;font-size:0.82rem}
+.card-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.story-card{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.story-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.story-card img{width:100%;height:156px;object-fit:cover}
+.story-card .body{padding:14px}
+.story-card .cat{color:var(--red);font-weight:800;font-size:0.68rem;text-transform:uppercase}
+.story-card h3{font-family:var(--serif);font-size:1.02rem;line-height:1.32;margin:6px 0}
+.story-card .meta{color:var(--muted);font-size:0.75rem}
 
-  function openPanel(a, key) {
-    var label = a.textContent.trim();
-    panel.innerHTML = '<a class="all" href="#' + esc(key) + '">All ' + esc(label) + ' &rsaquo;</a>' + SUB[key].map(function (t) {
-      return '<a href="index.html?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
-    }).join("");
-    var r = a.getBoundingClientRect();
-    panel.style.top = r.bottom + "px";
-    panel.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 230)) + "px";
-    panel.hidden = false;
-  }
-  nav.addEventListener("mouseover", function (e) {
-    if (!isDesk()) return;
-    var a = e.target.closest("a[data-k]");
-    if (!a) return;
-    clearTimeout(hideT);
-    var k = a.getAttribute("data-k");
-    if (SUB[k]) openPanel(a, k); else hidePanel();
-  });
-  nav.addEventListener("mouseleave", function () { hideT = setTimeout(hidePanel, 250); });
-  panel.addEventListener("mouseenter", function () { clearTimeout(hideT); });
-  panel.addEventListener("mouseleave", function () { hideT = setTimeout(hidePanel, 250); });
-  panel.addEventListener("click", hidePanel);
-  window.addEventListener("scroll", hidePanel, { passive: true });
+.empty-state{border:1.5px dashed #d6d4cd;border-radius:6px;padding:32px 20px;text-align:center;color:var(--muted);background:#fbfbfa;font-size:0.9rem}
 
-  nav.addEventListener("click", function (e) {
-    var a = e.target.closest("a[data-go]");
-    if (!a) return;
-    e.preventDefault();
-    var id = a.getAttribute("data-go"), el = $(id);
-    if (el && !el.hidden) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    else location.href = "index.html?go=" + id;
-  });
+/* Article detail page */
+.article-page{padding:32px 0;max-width:760px;margin:auto}
+.article-page .cat{color:var(--red);font-weight:800;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.2px}
+.article-page h1{font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.2;margin:11px 0}
+.article-page .meta{color:var(--muted);font-size:0.85rem;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.article-page img.hero-img{width:100%;border-radius:4px;margin-bottom:22px;max-height:440px;object-fit:cover;box-shadow:var(--shadow-md)}
+.article-body{font-size:1.06rem;line-height:1.8}
+.article-body p{margin-bottom:19px}
+.back-link{display:inline-block;margin-bottom:20px;color:var(--red);font-weight:700;font-size:0.88rem;transition:opacity .15s var(--ease)}
+.back-link:hover{opacity:.7}
 
-  function onHome() {
-    var on = nav.querySelector("a.on");
-    var q = $("search-input");
-    return !!on && on.getAttribute("data-k") === "home" && !(q && q.value.trim());
-  }
-  function enhance() {
-    if (!nav.querySelector("[data-dgm]")) {
-      nav.insertAdjacentHTML("beforeend",
-        '<a href="index.html?go=dgm-weather" data-dgm="1" data-go="dgm-weather">Weather</a>' +
-        '<a href="index.html?go=dgm-features" data-dgm="1" data-go="dgm-features">Features</a>' +
-        '<a href="#games" data-dgm="1">Games</a>');
-    }
-    var home = onHome();
-    wx.hidden = !home || wx.getAttribute("data-off") === "1";
-    ft.hidden = !home;
-    nl.hidden = !home;
-  }
+/* Like / share buttons */
+.engage-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.engage-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:22px;padding:7px 15px;font-size:0.8rem;font-weight:700;color:#3d3d3a;box-shadow:var(--shadow-sm);transition:border-color .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease),transform .1s var(--ease)}
+.engage-btn:hover{border-color:var(--red);color:var(--red);box-shadow:var(--shadow-md)}
+.engage-btn:active{transform:scale(.96)}
+.engage-btn:disabled{cursor:default}
+.engage-btn.liked{color:var(--red);border-color:var(--red);background:#fbebea}
+.engage-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.engage-btn.liked svg{fill:currentColor}
+.article-page .engage-row{margin:26px 0;padding-top:22px;border-top:1px solid var(--line)}
+.article-page .engage-btn{padding:10px 19px;font-size:0.9rem}
 
-  /* the main script rebuilds the menu every time the page changes, so watch it */
-  var busy = false;
-  var obs = new MutationObserver(function () {
-    if (busy) return;
-    busy = true;
-    enhance();
-    setTimeout(function () { busy = false; }, 0);
-  });
-  obs.observe(nav, { childList: true });
-  enhance();
+/* Comments */
+.comments-section{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.comments-section h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:14px}
+.comment-form{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.comment-form input,.comment-form textarea{padding:10px 12px;border:1px solid #d9d7d0;border-radius:4px;font:inherit;font-size:0.92rem;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.comment-form textarea{min-height:80px;resize:vertical}
+.comment-form input:focus,.comment-form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.comment-form button{align-self:flex-start}
+.comment-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.comment-item:last-child{border-bottom:0}
+.comment-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.comment-head strong{font-size:0.9rem}
+.comment-head .meta{color:var(--muted);font-size:0.75rem}
+.comment-item p{font-size:0.92rem;line-height:1.55}
 
-  /* arriving from another page with ?go=dgm-weather */
-  var go = new URLSearchParams(location.search).get("go");
-  if (go) setTimeout(function () {
-    var el = $(go);
-    if (el && !el.hidden) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 1400);
-})();
+/* Newsletter */
+.newsletter-form{display:flex;gap:10px;flex-wrap:wrap;max-width:440px}
+.newsletter-form input{flex:1;min-width:180px;padding:11px 13px;border:0;border-radius:4px;font:inherit;font-size:0.92rem}
+.newsletter-form button{background:var(--red);color:#fff;font-weight:800;padding:0 20px;border-radius:4px;transition:background .15s var(--ease)}
+.newsletter-form button:hover{background:var(--red-dark)}
+.newsletter-form button:disabled{opacity:.6}
+
+/* Admin */
+.admin-shell{max-width:640px;margin:36px auto;padding:0 16px}
+.admin-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px;box-shadow:var(--shadow-md)}
+.admin-card h2{font-family:var(--serif);margin-bottom:17px}
+.admin-card label{display:block;font-weight:700;font-size:0.85rem;margin:13px 0 6px}
+.admin-card input,.admin-card textarea,.admin-card select{width:100%;padding:11px 13px;border:1px solid #d9d7d0;border-radius:4px;font:inherit;font-size:0.92rem;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.admin-card input:focus,.admin-card textarea:focus,.admin-card select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.admin-card textarea{min-height:180px;resize:vertical;font-family:inherit}
+.admin-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-card button.primary{width:100%;background:var(--red);color:#fff;font-weight:800;padding:13px;border-radius:4px;margin-top:19px;transition:background .15s var(--ease)}
+.admin-card button.primary:hover{background:var(--red-dark)}
+.admin-card button.primary:disabled{opacity:.6}
+.admin-status{margin-top:11px;font-size:0.85rem}
+.admin-status.error{color:var(--red)}
+.admin-status.ok{color:#1a7d3a}
+.checkbox-row{display:flex;align-items:center;gap:8px;margin-top:15px}
+.checkbox-row input{width:auto}
+.admin-list{margin-top:28px}
+.admin-list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:13px 15px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+.admin-list-item h4{font-size:0.93rem}
+.admin-list-item .meta{color:var(--muted);font-size:0.75rem}
+.admin-list-item .actions{display:flex;gap:8px;flex-shrink:0}
+.admin-list-item button{border:1px solid var(--line);padding:7px 11px;border-radius:4px;font-size:0.78rem;font-weight:700;transition:border-color .15s var(--ease)}
+.admin-list-item button:hover{border-color:var(--red)}
+.admin-list-item button.danger{color:var(--red);border-color:#f0c9c7}
+.admin-list-item button.danger:hover{border-color:var(--red)}
+.logout-link{color:var(--muted);font-size:0.85rem;float:right;transition:color .15s var(--ease)}
+.logout-link:hover{color:var(--ink)}
+
+/* Contact / about / footer */
+.about-block{background:var(--near-black);color:#fff;border-radius:6px;padding:30px 26px;margin:26px 0;box-shadow:var(--shadow-md)}
+.about-block h2{font-family:var(--serif);margin-bottom:9px}
+.about-block p{color:#cfcfcc;font-size:0.95rem;max-width:640px}
+footer{background:var(--near-black);color:#c7c7c4;padding:30px 0}
+footer .brand-title{font-size:1.4rem;color:#fff;border-bottom:2px double #444}
+footer .brand-title::first-letter{color:var(--red)}
+footer p{margin-top:14px;max-width:520px;font-size:0.85rem}
+.socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.social-btn{border:1px solid #3a3a37;color:#fff;padding:9px 15px;border-radius:4px;font-weight:700;font-size:0.8rem;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.social-btn:hover{border-color:var(--red);color:var(--red)}
+.copyright{border-top:1px solid #2c2c29;margin-top:22px;padding-top:15px;font-size:0.76rem;color:#8d8d8a}
+
+@media(min-width:820px){
+  .hero-grid{grid-template-columns:1.6fr 1fr}
+  .card-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:560px){
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== News front-page layout ===== */
+
+/* Navigation: white bar, dark text, red underline on the current section */
+.tabs{background:var(--paper);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs a,.tabs button{color:var(--ink);font-weight:700;padding:14px 16px;border-bottom:3px solid transparent}
+.tabs a.active,.tabs button.active{background:none;color:var(--ink);border-bottom-color:var(--red)}
+.tabs a:not(.active):hover,.tabs button:not(.active):hover{background:none;color:var(--red)}
+
+/* Top stories area */
+.hero-section{padding:22px 0}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:0}
+.secondary-list{display:contents}
+
+/* Lead story: picture on top, headline underneath */
+.lead-story{display:block;position:static;background:none;box-shadow:none;border-radius:0;min-height:0;overflow:visible;padding-bottom:18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.lead-story:hover{box-shadow:none}
+.lead-story img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;opacity:1;border-radius:2px}
+.lead-story .overlay{background:none;padding:14px 0 0}
+.lead-story h1{color:var(--ink);font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin-bottom:8px}
+.lead-story p{color:var(--muted);font-size:0.98rem}
+.lead-meta{color:var(--muted)}
+.lead-story:hover h1{color:var(--red)}
+
+/* Other top stories: headline list (phone) */
+.secondary-item{display:grid;grid-template-columns:1fr 104px;gap:14px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 0}
+.secondary-item:hover{box-shadow:none;transform:none}
+.secondary-item > :first-child{grid-column:2;grid-row:1}
+.secondary-item > :last-child{grid-column:1;grid-row:1}
+.secondary-item img{width:104px;height:78px;border-radius:2px;object-fit:cover}
+.secondary-item h3{font-size:1.08rem;line-height:1.28}
+.secondary-item:hover h3{color:var(--red)}
+
+/* Story cards: flat and clean */
+.story-card{background:none;border:0;border-radius:0;box-shadow:none}
+.story-card:hover{box-shadow:none;transform:none}
+.story-card:hover h3{color:var(--red)}
+.story-card img{border-radius:2px}
+.story-card .body{padding:12px 0}
+
+/* Wide screens: three columns */
+@media(min-width:820px){
+  .hero-grid{grid-template-columns:1fr 1.9fr 1fr}
+  .lead-story{grid-column:2;grid-row:1 / span 2;padding:0 24px;margin-bottom:0;border-bottom:0;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .secondary-item{display:block}
+  .secondary-item > :first-child,.secondary-item > :last-child{grid-column:auto;grid-row:auto}
+  .secondary-item img{width:100%;height:auto;aspect-ratio:3/2;margin-bottom:10px}
+  .secondary-item:nth-child(1){grid-column:1;grid-row:1;padding-right:24px}
+  .secondary-item:nth-child(2){grid-column:1;grid-row:2;padding-right:24px}
+  .secondary-item:nth-child(3){grid-column:3;grid-row:1;padding-left:24px}
+  .secondary-item:nth-child(4){grid-column:3;grid-row:2;padding-left:24px}
+  .secondary-item:nth-child(n+3) img{display:none}
+}
+
+/* ===== Lettering: bold, plain sans headlines ===== */
+.lead-story h1,.article-page h1{font-weight:700;letter-spacing:0;line-height:1.28}
+.secondary-item h3,.story-card h3{font-weight:700;line-height:1.28;letter-spacing:0}
+.secondary-item h3{font-size:1.08rem}
+.story-card h3{font-size:1.08rem}
+.cat-head h2{font-weight:800}
+.comments-section h3,.admin-card h2,.about-block h2{font-weight:800}
+.article-body{font-size:1.08rem;line-height:1.7}
+.lead-story p{font-size:1rem;line-height:1.45;font-family:var(--font)}
