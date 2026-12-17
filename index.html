@@ -36,7 +36,7 @@
   <link rel="canonical" href="https://davidgistmedia.onrender.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png">
@@ -65,8 +65,8 @@
     :root {
       --bg: #ffffff; --ink: #141414; --muted: #666666; --line: #e3e3e3; --card: #f4f4f4;
       --red: #c8102e; --dg-accent: #c8102e;
-      --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --serif: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     }
     html[data-theme="dark"] {
       --bg: #101010; --ink: #f0f0f0; --muted: #a6a6a2; --line: #2b2b2b; --card: #1b1b1b;
@@ -91,7 +91,7 @@
     /* ---------- black bar: menu, search, logo, night mode ---------- */
     .sp-top{background:#111;color:#fff}
     .sp-top .in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:6px}
-    .sp-brand{margin-left:6px;font:700 1.6rem/1 var(--serif);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+    .sp-brand{margin-left:6px;font:700 1.6rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}
     .sp-brand span{color:#e8344c}
     .sp-spacer{flex:1}
     .sp-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -102,7 +102,7 @@
     .sp-drawer .in{max-width:640px;margin:0 auto;padding:0 20px 48px}
     .dr-top{display:flex;align-items:center;gap:14px;padding:16px 0 12px;border-bottom:2px solid var(--ink)}
     .dr-x{border:0;background:transparent;color:var(--ink);cursor:pointer;padding:4px;display:grid;place-items:center}
-    .dr-logo{font:700 1.45rem/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+    .dr-logo{font:700 1.45rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em;color:var(--ink)}
     .dr-logo span{color:var(--dg-accent)}
     .dr-search{display:flex;margin:22px 0 6px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
     .dr-search input{flex:1;min-width:0;border:0;padding:14px;font-size:1rem;background:transparent;color:var(--ink);font-family:inherit;outline:none}
@@ -529,20 +529,52 @@ html[data-theme="dark"] {
 .sp-util { background: var(--card); }
 
 </style>
-  <!-- Typography: Newsreader (headlines, summaries, logo) + Public Sans (menus, labels, lists) -->
+  <!-- Typography: Roboto, bold headlines, big and easy to read (like the Daily Mail phone site) -->
   <style id="dgm-type">
-    body{font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:16px}
-    .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
-    .topstory .bt{font-size:1.95rem;line-height:1.1}
-    .topstory .bx,.big .bx,.cn-sum,.lead p{font-family:var(--serif);font-size:1.15rem;line-height:1.45;font-weight:400}
-    .big .bt{font-weight:700}
-    .t,.rwt,.tlt,.dev-t,.swt b{font-weight:600;letter-spacing:-.005em}
-    .rw .rwt,.tl .tlt{font-weight:500}
-    .kick{font-weight:700;letter-spacing:.005em}
+    body{font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:17px;line-height:1.4}
+    .t,.rwt,.tlt,.dev-t,.swt b,.big .bt,.cn-text .t,.cn-img .t,.cn-thumb .t{font-weight:700;letter-spacing:0;line-height:1.22}
+    .rw .rwt,.tl .tlt{font-size:1.2rem;font-weight:700;line-height:1.22}
+    .topstory .bt,.lead h2,.cn-headline h1,.lvh-cap h2,.sp-page,.big.plain .bt{font-family:var(--font);font-weight:900;letter-spacing:-.01em;line-height:1.1}
+    .topstory .bt{font-size:2.1rem}
+    .topstory .bx,.big .bx,.cn-sum{font-family:var(--font);font-size:1.1rem;line-height:1.45;font-weight:400}
+    .lead p{font-family:var(--font);font-size:1.08rem;line-height:1.4}
+    .kick{font-weight:700;letter-spacing:0;font-size:.85rem}
+    .kick.k-brk{display:inline-block;background:var(--dg-accent);color:#fff;padding:3px 8px;border-radius:2px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
     .meta,.dev-time,.dgv-meta{font-weight:500}
-    .head h2,.cat-head h2{font-weight:800}
-    @media (max-width:899px){.big .bt{font-size:1.5rem;line-height:1.14}}
+    .head h2,.cat-head h2{font-weight:900}
+    @media (max-width:899px){.big .bt{font-size:1.6rem;line-height:1.14;font-weight:900}}
     @media (min-width:900px){.cn-headline h1{font-size:clamp(2.2rem,3vw,3rem);line-height:1.08}.lead h2{font-size:2.3rem}}
+
+    /* Games (opens inside this page at #games) */
+    .gm{max-width:760px}
+    .gm .gs{color:var(--muted);margin:0 0 16px;font-size:1rem}
+    .gm-tabs{display:flex;border-bottom:2px solid var(--ink);margin:6px 0 20px;overflow-x:auto;scrollbar-width:none}
+    .gm-tabs::-webkit-scrollbar{display:none}
+    .gm-tabs button{flex:0 0 auto;padding:12px 16px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--muted);font:700 1rem var(--font);cursor:pointer}
+    .gm-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--dg-accent)}
+    .gm .gh{font-size:1.5rem;font-weight:900;margin:0 0 4px}
+    .gm .gbar{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--muted);font-size:.92rem;margin-bottom:12px}
+    .gm .gq{font-size:1.35rem;font-weight:700;line-height:1.25;margin:0 0 14px}
+    .gm .gopts{display:grid;gap:10px}
+    .gm .gopt{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:500 1.05rem var(--font);cursor:pointer}
+    .gm .gopt:hover:not(:disabled){background:var(--card)}
+    .gm .gopt.gright{border-color:#1a7f37;background:color-mix(in srgb,#1a7f37 16%,var(--bg))}
+    .gm .gopt.gwrong{border-color:#b00020;background:color-mix(in srgb,#b00020 14%,var(--bg))}
+    .gm .gfb{min-height:1.5em;margin:14px 0 0;font-weight:700}
+    .gm .gbtn{display:inline-block;margin-top:14px;padding:12px 22px;border:0;border-radius:6px;background:var(--dg-accent);color:#fff;font:700 1rem var(--font);cursor:pointer}
+    .gm .gbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:8px}
+    .gm .gscore{font-size:2.8rem;font-weight:900;line-height:1;margin:6px 0 8px}
+    .gm .gmem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px}
+    .gm .gmc{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--ink);color:var(--ink);font-size:2rem;cursor:pointer;display:grid;place-items:center;padding:0}
+    .gm .gmc span{visibility:hidden}
+    .gm .gmc.up{background:var(--card)}
+    .gm .gmc.up span,.gm .gmc.done span{visibility:visible}
+    .gm .gmc.done{background:color-mix(in srgb,#1a7f37 18%,var(--bg));border-color:#1a7f37;cursor:default}
+    .gm .gword{font-size:2.3rem;font-weight:900;letter-spacing:.16em;margin:6px 0 16px;word-break:break-all}
+    .gm .grow{display:flex;gap:8px;flex-wrap:wrap}
+    .gm .grow input{flex:1 1 200px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:1rem;background:var(--bg);color:var(--ink);font-family:inherit;text-transform:uppercase}
+    .gm .grow .gbtn{margin:0}
+    .gm .gnote{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -1180,16 +1212,153 @@ html[data-theme="dark"] {
         return html + '<div class="grid4">' + list.map(big).join("") + '</div>';
       }
 
+      /* ---------- Games (shown at #games, inside this page) ---------- */
+      function gamesPage() {
+        return '<div class="gm"><h1 class="sp-page">Games</h1><p class="gs">A short break between headlines. Test what you know, unscramble newsroom words, or match the pairs.</p>' +
+          '<div class="gm-tabs" role="tablist" aria-label="Choose a game">' +
+          '<button type="button" role="tab" aria-selected="true" data-p="quiz">News quiz</button>' +
+          '<button type="button" role="tab" aria-selected="false" data-p="word">Word scramble</button>' +
+          '<button type="button" role="tab" aria-selected="false" data-p="mem">Memory match</button></div>' +
+          '<section id="gm-quiz"></section><section id="gm-word" hidden></section><section id="gm-mem" hidden></section>' +
+          '<p class="gnote">Games are for fun and are not news. Scores are kept on this device only.</p></div>';
+      }
+      function initGames(root) {
+        var g = function (id) { return root.querySelector("#" + id); };
+        function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function bestHi(k, v) { try { if (v != null) { var o = Number(localStorage.getItem(k)); if (!o || v > o) localStorage.setItem(k, String(v)); } return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } }
+        function bestLo(k, v) { try { if (v != null) { var o = Number(localStorage.getItem(k)); if (!o || v < o) localStorage.setItem(k, String(v)); } return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } }
+
+        var tabs = [].slice.call(root.querySelectorAll(".gm-tabs button"));
+        tabs.forEach(function (b) {
+          b.addEventListener("click", function () {
+            tabs.forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+            ["quiz", "word", "mem"].forEach(function (id) { g("gm-" + id).hidden = id !== b.getAttribute("data-p"); });
+          });
+        });
+
+        /* News quiz */
+        var QS = [
+          ["What is the capital of Nigeria?", ["Abuja", "Lagos", "Kano", "Ibadan"], 0],
+          ["In which year did Nigeria become independent?", ["1957", "1960", "1963", "1966"], 1],
+          ["What is the currency of Nigeria?", ["Cedi", "Rand", "Naira", "Shilling"], 2],
+          ["The Niger and Benue rivers meet near which city?", ["Onitsha", "Lokoja", "Makurdi", "Jebba"], 1],
+          ["How many states does Nigeria have?", ["30", "32", "36", "37"], 2],
+          ["Who was the first African to win the Nobel Prize in Literature?", ["Chinua Achebe", "Wole Soyinka", "Ben Okri", "Ngugi wa Thiong'o"], 1],
+          ["What is the highest mountain in Nigeria?", ["Zuma Rock", "Olumo Rock", "Chappal Waddi", "Mount Kenya"], 2],
+          ["What is the nickname of Nigeria's national football team?", ["Black Stars", "Super Eagles", "Indomitable Lions", "Elephants"], 1],
+          ["Which is the longest river in Africa?", ["Niger", "Congo", "Zambezi", "Nile"], 3],
+          ["What does GDP stand for?", ["Gross Domestic Product", "General Daily Profit", "Global Development Plan", "Gross Direct Payment"], 0]
+        ];
+        var qi = 0, qs = 0, qOrder = [];
+        function quizStart() { qOrder = shuffle(QS.map(function (_, i) { return i; })); qi = 0; qs = 0; quizShow(); }
+        function quizShow() {
+          var el = g("gm-quiz");
+          if (qi >= qOrder.length) {
+            var b = bestHi("dg_quiz_best", qs);
+            el.innerHTML = '<h3 class="gh">Quiz complete</h3><div class="gscore">' + qs + ' / ' + qOrder.length + '</div><p class="gs">Best on this device: ' + b + ' / ' + qOrder.length + '</p><button class="gbtn" id="gm-qa" type="button">Play again</button>';
+            g("gm-qa").addEventListener("click", quizStart);
+            return;
+          }
+          var item = QS[qOrder[qi]], idx = shuffle([0, 1, 2, 3]);
+          el.innerHTML = '<h3 class="gh">News quiz</h3><p class="gs">Ten questions on Nigeria and the world.</p><div class="gbar"><span>Question ' + (qi + 1) + ' of ' + qOrder.length + '</span><span>Score ' + qs + '</span></div>' +
+            '<p class="gq"></p><div class="gopts"></div><p class="gfb" role="status"></p><button class="gbtn" id="gm-qn" type="button" hidden>Next question</button>';
+          el.querySelector(".gq").textContent = item[0];
+          var box = el.querySelector(".gopts");
+          idx.forEach(function (i) {
+            var o = document.createElement("button");
+            o.type = "button"; o.className = "gopt"; o.textContent = item[1][i];
+            o.addEventListener("click", function () {
+              var ok = i === item[2];
+              [].slice.call(box.children).forEach(function (c, k) { c.disabled = true; if (idx[k] === item[2]) c.classList.add("gright"); });
+              if (!ok) o.classList.add("gwrong"); else qs++;
+              el.querySelector(".gfb").textContent = ok ? "Correct." : "Not quite. The answer is " + item[1][item[2]] + ".";
+              var nx = g("gm-qn"); nx.hidden = false; nx.textContent = qi + 1 >= qOrder.length ? "See your score" : "Next question";
+            });
+            box.appendChild(o);
+          });
+          g("gm-qn").addEventListener("click", function () { qi++; quizShow(); });
+        }
+
+        /* Word scramble */
+        var WORDS = ["NEWSROOM", "HEADLINE", "BROADCAST", "REPORTER", "EDITORIAL", "JOURNALIST", "ELECTION", "ECONOMY", "PODCAST", "INTERVIEW", "BULLETIN", "CORRESPONDENT"];
+        var wl = [], wi = 0, ws = 0, cur = "", hinted = false;
+        function scramble(w) { var s; do { s = shuffle(w.split("")).join(""); } while (s === w); return s; }
+        function wordStart() { wl = shuffle(WORDS).slice(0, 8); wi = 0; ws = 0; wordShow(); }
+        function wordShow() {
+          var el = g("gm-word");
+          if (wi >= wl.length) {
+            var b = bestHi("dg_word_best", ws);
+            el.innerHTML = '<h3 class="gh">Round complete</h3><div class="gscore">' + ws + ' / ' + wl.length + '</div><p class="gs">Best on this device: ' + b + ' / ' + wl.length + '</p><button class="gbtn" id="gm-wa" type="button">Play again</button>';
+            g("gm-wa").addEventListener("click", wordStart);
+            return;
+          }
+          cur = wl[wi]; hinted = false;
+          el.innerHTML = '<h3 class="gh">Word scramble</h3><p class="gs">Unscramble the newsroom word.</p><div class="gbar"><span>Word ' + (wi + 1) + ' of ' + wl.length + '</span><span>Score ' + ws + '</span></div>' +
+            '<div class="gword" aria-label="Scrambled letters">' + scramble(cur) + '</div>' +
+            '<form class="grow" id="gm-wf"><input id="gm-wi" maxlength="20" autocomplete="off" aria-label="Your answer"><button class="gbtn" type="submit">Check</button></form>' +
+            '<p class="gfb" role="status" id="gm-wfb"></p><button class="gbtn ghost" id="gm-wh" type="button" style="margin-left:0">Show first letter</button><button class="gbtn ghost" id="gm-ws" type="button">Skip</button>';
+          g("gm-wf").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var v = g("gm-wi").value.trim().toUpperCase();
+            if (v === cur) { ws += hinted ? 0.5 : 1; g("gm-wfb").textContent = "Correct."; setTimeout(function () { wi++; wordShow(); }, 700); }
+            else g("gm-wfb").textContent = "Not yet. Try again.";
+          });
+          g("gm-wh").addEventListener("click", function () { hinted = true; g("gm-wfb").textContent = "It starts with " + cur.charAt(0) + ". (Half a point.)"; });
+          g("gm-ws").addEventListener("click", function () { g("gm-wfb").textContent = "It was " + cur + "."; setTimeout(function () { wi++; wordShow(); }, 900); });
+        }
+
+        /* Memory match */
+        var ICONS = ["\uD83D\uDCF0", "\uD83C\uDF99\uFE0F", "\uD83D\uDCFA", "\uD83C\uDFA7", "\uD83D\uDCF7", "\u270D\uFE0F"];
+        var open = [], moves = 0, matched = 0, lock = false;
+        function memStart() {
+          var deck = shuffle(ICONS.concat(ICONS)); open = []; moves = 0; matched = 0; lock = false;
+          var el = g("gm-mem"), b = bestLo("dg_mem_best");
+          el.innerHTML = '<h3 class="gh">Memory match</h3><p class="gs">Flip two cards. Match all six pairs in as few moves as you can.</p><div class="gbar"><span id="gm-mv">Moves 0</span><span>' + (b ? "Best " + b + " moves" : "No best yet") + '</span></div><div class="gmem" id="gm-grid"></div><p class="gfb" role="status" id="gm-mf"></p><button class="gbtn" id="gm-ma" type="button">New game</button>';
+          var grid = g("gm-grid");
+          deck.forEach(function (ic) {
+            var c = document.createElement("button");
+            c.type = "button"; c.className = "gmc"; c.setAttribute("aria-label", "Hidden card"); c.dataset.i = ic;
+            c.innerHTML = "<span>" + ic + "</span>";
+            c.addEventListener("click", function () {
+              if (lock || c.classList.contains("up") || c.classList.contains("done")) return;
+              c.classList.add("up"); c.setAttribute("aria-label", "Card");
+              open.push(c);
+              if (open.length === 2) {
+                moves++; g("gm-mv").textContent = "Moves " + moves; lock = true;
+                if (open[0].dataset.i === open[1].dataset.i) {
+                  open.forEach(function (x) { x.classList.remove("up"); x.classList.add("done"); });
+                  open = []; lock = false; matched++;
+                  if (matched === ICONS.length) { bestLo("dg_mem_best", moves); g("gm-mf").textContent = "All pairs found in " + moves + " moves."; }
+                } else {
+                  setTimeout(function () { open.forEach(function (x) { x.classList.remove("up"); x.setAttribute("aria-label", "Hidden card"); }); open = []; lock = false; }, 800);
+                }
+              }
+            });
+            grid.appendChild(c);
+          });
+          g("gm-ma").addEventListener("click", memStart);
+        }
+        quizStart(); wordStart(); memStart();
+      }
+
       function show() {
         if (!all.length && !sb) return;
         var key = location.hash.replace("#", "");
-        if (!LABEL[key] || key === "sports" || key === "yoruba") key = "home";
+        var isGames = key === "games";
+        if (!isGames && (!LABEL[key] || key === "sports" || key === "yoruba")) key = "home";
         var q = query.trim().toLowerCase();
         var vh = $("video-home");
         renderNav(q ? "" : key);
 
         if (q) {
           $("hero-section").innerHTML = searchPage(q);
+          $("dg-rest").innerHTML = "";
+          if (vh) vh.hidden = true;
+        } else if (isGames) {
+          if (!$("hero-section").querySelector(".gm")) {
+            $("hero-section").innerHTML = gamesPage();
+            initGames($("hero-section"));
+          }
           $("dg-rest").innerHTML = "";
           if (vh) vh.hidden = true;
         } else if (key === "home") {
@@ -1206,7 +1375,10 @@ html[data-theme="dark"] {
         wireLive($("hero-section"));
         fillDur($("hero-section")); fillDur($("dg-rest")); fireAds($("hero-section")); fireAds($("dg-rest"));
         document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
-        document.title = (key === "home" || q ? "David Gist Media | Home" : LABEL[key] + " | David Gist Media");
+        document.title = (isGames && !q ? "Games | David Gist Media" : (key === "home" || q ? "David Gist Media | Home" : LABEL[key] + " | David Gist Media"));
+        [].slice.call(document.querySelectorAll(".kick")).forEach(function (k) {
+          if (/^\s*breaking(\s+news)?\s*$/i.test(k.textContent || "")) k.classList.add("k-brk");
+        });
       }
 
       window.addEventListener("hashchange", function () { query = ""; $("search-input").value = ""; show(); window.scrollTo(0, 0); });
@@ -1256,7 +1428,7 @@ html[data-theme="dark"] {
           dl("index.html?go=dgm-weather", "Weather") + dl("index.html?go=dgm-features", "Features") +
           dl("index.html?q=Ukraine", "Ukraine-Russia War") + dl("index.html?q=Gaza", "Israel-Hamas War") +
           '<div class="dr-sep"></div>' +
-          dl("videos.html", "Videos") + dl("live-audio.html", "Live Audio") + dl("games.html", "Games") +
+          dl("videos.html", "Videos") + dl("live-audio.html", "Live Audio") + dl("#games", "Games") +
           '<div class="dr-sep"></div><div class="dr-small">' +
           dl("about.html", "About") + dl("contact.html", "Contact") + dl("editorial-policy.html", "Editorial Policy") +
           dl("privacy-policy.html", "Privacy") + dl("terms.html", "Terms") + dl("staff.html", "Staff login") + dl("admin.html", "Admin login") +
