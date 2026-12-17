@@ -93,7 +93,7 @@
   var wx = document.createElement("section");
   wx.id = "dgm-weather";
   wx.className = "dgm-box";
-  wx.innerHTML = '<div class="head"><h2>Weather</h2></div><div class="dgm-wx" id="dgm-wx-row"><div class="sp-empty" style="padding:14px 0;text-align:left">Loading weather...</div></div>';
+  wx.innerHTML = '<div class="head"><h2>Weather</h2></div><div class="dgm-wx" id="dgm-wx-row"><div class="sp-empty" style="padding:14px 0;text-align:left">Loading weather&hellip;</div></div>';
   /* FIXED: put Weather just under the top story, not above it */
   var hs = $("hero-section");
   if (hs && hs.parentNode) hs.parentNode.insertBefore(wx, hs.nextSibling);
@@ -141,9 +141,9 @@
   var nl = document.createElement("section");
   nl.id = "dgm-news";
   nl.className = "dgm-nl";
-  nl.innerHTML = '<div class="tx"><h2>Get the day\'s top stories</h2><p>One short email with the biggest Nigerian and world headlines. Free, and you can leave any time.</p></div>' +
+  nl.innerHTML = '<div class="tx"><h2>The day\'s top stories, in your inbox</h2><p>One short email with the biggest Nigerian and world headlines. It is free to join.</p></div>' +
     '<form id="dgm-nl-form" novalidate><input type="email" id="dgm-nl-email" placeholder="Your email address" aria-label="Email address" autocomplete="email">' +
-    '<button type="submit">Sign up</button><div class="msg" id="dgm-nl-msg" role="status"></div></form>';
+    '<button type="submit">Subscribe</button><div class="msg" id="dgm-nl-msg" role="status"></div></form>';
   main.appendChild(nl);
 
   $("dgm-nl-form").addEventListener("submit", function (e) {
@@ -151,12 +151,12 @@
     var msg = $("dgm-nl-msg"), email = $("dgm-nl-email").value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = "#ff8a8a"; msg.textContent = "Enter a valid email address."; return; }
     var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
-    if (!sb) { msg.style.color = "#ff8a8a"; msg.textContent = "Sign-up is not available right now."; return; }
-    msg.style.color = "#cfcfcf"; msg.textContent = "Signing you up...";
+    if (!sb) { msg.style.color = "#ff8a8a"; msg.textContent = "Subscriptions are unavailable right now. Please try again later."; return; }
+    msg.style.color = "#cfcfcf"; msg.textContent = "Subscribing...";
     sb.from("newsletter_subscribers").insert({ email: email }).then(function (r) {
       if (r.error && r.error.code === "23505") { msg.style.color = "#9be7b3"; msg.textContent = "You're already subscribed."; return; }
-      if (r.error) { msg.style.color = "#ff8a8a"; msg.textContent = "Couldn't sign you up. Try again."; return; }
-      msg.style.color = "#9be7b3"; msg.textContent = "You're in. Thank you!";
+      if (r.error) { msg.style.color = "#ff8a8a"; msg.textContent = "We couldn't subscribe you. Please try again."; return; }
+      msg.style.color = "#9be7b3"; msg.textContent = "You're subscribed. Thank you.";
       $("dgm-nl-email").value = "";
     });
   });
