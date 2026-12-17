@@ -27,10 +27,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>David Gist Media | Home</title>
-  <meta name="description" content="David Gist Media — your source for entertainment, Nigeria, sports and business news.">
+  <meta name="description" content="David Gist Media reports the news that matters in Nigeria and beyond: politics, business, entertainment, sport and more, with video and live coverage.">
   <meta name="theme-color" content="#111111">
   <meta property="og:title" content="David Gist Media">
-  <meta property="og:description" content="Your Source for Entertainment & Breaking News across Nigeria.">
+  <meta property="og:description" content="Breaking news, analysis, video and live coverage from Nigeria and around the world.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davidgistmedia.onrender.com/">
   <link rel="canonical" href="https://davidgistmedia.onrender.com/">
@@ -576,7 +576,7 @@ html[data-theme="dark"] {
 
   <div class="sp-search" id="search-bar" hidden>
     <form id="search-form">
-      <input type="text" id="search-input" placeholder="Search news..." aria-label="Search news">
+      <input type="text" id="search-input" placeholder="Search David Gist Media" aria-label="Search David Gist Media">
       <button type="submit">Search</button>
     </form>
   </div>
@@ -586,7 +586,7 @@ html[data-theme="dark"] {
   </nav>
 
   <main>
-    <div id="hero-section"><div class="sp-empty">Loading stories...</div></div>
+    <div id="hero-section"><div class="sp-empty">Loading the latest stories&hellip;</div></div>
     <div id="live-banner"></div>
     <div id="dg-media"></div>
     <div id="podcast-home"></div>
@@ -766,7 +766,7 @@ html[data-theme="dark"] {
           if (yt || isFile) {
             var s = await Promise.all([setting("live_headline"), setting("live_category"), setting("live_summary"), setting("live_audio_url")]);
             next = { yt: yt, file: isFile ? v : "", headline: s[0] || "David Gist Media Live", category: s[1] || "Live",
-              summary: s[2] || "We are live right now. Watch the broadcast as it happens.", audio: !!s[3] };
+              summary: s[2] || "We are live now. Watch our coverage as it happens.", audio: !!s[3] };
           }
         }
         var key = next ? JSON.stringify(next) : "";
@@ -780,7 +780,7 @@ html[data-theme="dark"] {
       }
       function liveTag() { return '<i class="lvh-live">LIVE</i><span class="lvh-cat">' + escapeHtml(live.category) + '</span>'; }
       function liveActs() {
-        return '<div class="lvh-acts"><a class="lvh-btn" href="live.html">Open the live page &rsaquo;</a>' +
+        return '<div class="lvh-acts"><a class="lvh-btn" href="live.html">Go to live coverage &rsaquo;</a>' +
           (live.audio ? '<button type="button" class="lvh-btn" data-dglive>Listen to audio only</button>' : '') + '</div>';
       }
       function liveDesk(C) {
@@ -1100,7 +1100,7 @@ html[data-theme="dark"] {
       /* ---------- Pages ---------- */
       function homePage() {
         var list = all.slice();
-        if (!list.length && !live) return { top: '<div class="sp-empty">No stories yet.</div>', rest: "" };
+        if (!list.length && !live) return { top: '<div class="sp-empty">No stories have been published yet. Please check back soon.</div>', rest: "" };
         if (isDesk()) { try {
           var dh = cnnHero(list), dpool = dh.pool, dlatest = dpool.splice(0, 8);
           var dgroups = CATS.map(function (c) {
@@ -1130,7 +1130,7 @@ html[data-theme="dark"] {
         top += adBlock();
         if (more.length) top += '<section class="sec">' + head("More top stories") + big(more[0], true) + more.slice(1).map(rw).join("") + '</section>';
         top += '<div class="cols"><div>' + head("Latest news") +
-          (latest.length ? latest.map(rw).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories soon.</div>') +
+          (latest.length ? latest.map(rw).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories are on the way.</div>') +
           '</div></div>';
         top += adBlock();
 
@@ -1148,7 +1148,7 @@ html[data-theme="dark"] {
         var gens = [
           function () { return likedAll.length > 1 ? swipeSec("Most liked", likedAll) : ""; },
           function () { var v = list.filter(function (a) { return videoList(a).length; }).slice(0, 8); return v.length > 1 ? swipeSec("Watch", v) : ""; },
-          function () { var m = pool.filter(function (a) { return !used[a.id]; }).slice(0, 8); return m.length > 1 ? swipeSec("More to explore", m) : ""; }
+          function () { var m = pool.filter(function (a) { return !used[a.id]; }).slice(0, 8); return m.length > 1 ? swipeSec("More stories", m) : ""; }
         ];
         var rest = "", g = 0;
         groups.forEach(function (gr, i) {
@@ -1163,7 +1163,7 @@ html[data-theme="dark"] {
       function categoryPage(key) {
         var list = all.filter(function (a) { return a.category === key; });
         var html = '<h1 class="sp-page">' + escapeHtml(LABEL[key]) + '</h1>';
-        if (!list.length) return html + '<div class="sp-empty">No ' + escapeHtml(LABEL[key]) + ' stories yet.</div>';
+        if (!list.length) return html + '<div class="sp-empty">No ' + escapeHtml(LABEL[key]) + ' stories have been published yet.</div>';
         var pool = list.slice();
         var lead0 = pool.shift(), side = pool.splice(0, 2), rest = pool;
         html += '<div class="hero"><div>' + lead(lead0) + '</div><div class="hero-side">' + side.map(big).join("") + '</div></div>';
@@ -1176,7 +1176,7 @@ html[data-theme="dark"] {
           return (a.title || "").toLowerCase().indexOf(q) > -1 || (a.excerpt || "").toLowerCase().indexOf(q) > -1;
         });
         var html = '<h1 class="sp-page">Search results</h1>';
-        if (!list.length) return html + '<div class="sp-empty">No stories match &ldquo;' + escapeHtml(q) + '&rdquo;.</div>';
+        if (!list.length) return html + '<div class="sp-empty">No results for &ldquo;' + escapeHtml(q) + '&rdquo;. Try a different word or check the spelling.</div>';
         return html + '<div class="grid4">' + list.map(big).join("") + '</div>';
       }
 
@@ -1338,7 +1338,7 @@ html[data-theme="dark"] {
         if (cached && cached.length) { all = cached.filter(isMain); show(); }
         if (sb) loadBadges().then(function () { if (all.length) show(); });
         if (!sb) {
-          if (!cached) $("hero-section").innerHTML = '<div class="sp-empty">Stories are not available right now.</div>';
+          if (!cached) $("hero-section").innerHTML = '<div class="sp-empty">We can\'t load stories right now. Check your connection and try again.</div>';
           return;
         }
         var base = "id,slug,title,excerpt,image_url,category,author,published_at,likes,featured";
@@ -1351,7 +1351,7 @@ html[data-theme="dark"] {
           if (!/images|video_url|label|column/i.test(res.error.message || "")) break;
         }
         if (res.error) {
-          if (!cached || !cached.length) $("hero-section").innerHTML = '<div class="sp-empty">Couldn\'t load stories right now. Please try again.</div>';
+          if (!cached || !cached.length) $("hero-section").innerHTML = '<div class="sp-empty">We couldn\'t load the latest stories. Check your connection and refresh the page.</div>';
           return;
         }
         all = (res.data || []).filter(function (a) { return a && a.slug && a.title && isMain(a); });
