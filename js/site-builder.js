@@ -63,6 +63,8 @@
   var SITES = ["home", "sport", "yoruba"];
   var SN = { home: "Homepage", sport: "Sport", yoruba: "Yoruba" };
   var PAGES = { home: "index.html", sport: "sport.html", yoruba: "yoruba.html" };
+  var ARTP = { home: "article.html", sport: "sport-article.html", yoruba: "yoruba-article.html" };
+  var pg = "front", sample = {};
   var store = {}, touched = {}, site = "home", dev = "all", pvmode = "desk", timer = null, loaded = false;
   SITES.forEach(function (s) { store[s] = D.build(D.siteBase(s)); touched[s] = false; });
 
@@ -140,6 +142,11 @@
       S("Headline look", "", '<div class="dgt-g">' + F("hweight", "Boldness", "select", { opts: [["400", "Light"], ["500", "Medium"], ["700", "Bold"], ["800", "Extra bold"], ["900", "Black"]], hint: "Single-weight fonts (Bebas, Anton, Abril...) ignore this." }) + F("hcase", "Letters", "select", { opts: [["none", "Normal"], ["uppercase", "ALL CAPITALS"]] }) + F("hspace", "Letter spacing", "select", { opts: [["-0.02", "Tight"], ["0", "Normal"], ["0.02", "Wide"], ["0.04", "Extra wide"]] }) + F("hitalic", "Italic headlines", "select", { opts: yn }) + F("hdeco", "Headline decoration", "select", { opts: [["none", "None"], ["bar", "Accent bar on the left"], ["under", "Accent line under the title"]] }) + "</div>" +
         '<div class="dgt-hs" id="dgt-hs"><span class="k">Politics</span><h4>This is how your headlines will look</h4><p>And this is the body text under it.</p></div>') +
       S("Body text", "", '<div class="dgt-g">' + F("bfont", "Body font", "select", { opts: fontOpts }) + F("scale", "Text size across the site", "range", { min: 85, max: 125 }) + "</div>"),
+    art: S("Story layout", "How a single story page is arranged. Phone and desktop can be different: pick the device above first.", '<div class="dgt-g">' + F("art.layout", "Layout", "select", { opts: [["cnn", "News (share icons left, ad column right)"], ["centered", "Centered (big picture, one column)"], ["sidebar", "With sidebar (Most popular beside the story)"], ["simple", "Simple (one narrow column)"]] }) + F("art.hero", "Main picture", "select", { opts: [["natural", "Natural shape"], ["wide", "Wide crop (16:9)"]] }) + F("art.share", "Share icons", "select", { opts: [["rail", "Left of the text (desktop) / above it (phone)"], ["inline", "Row above the text"], ["hidden", "Hide"]] }) + "</div>") +
+      S("Headline", "", '<div class="dgt-g">' + F("art.titlesize", "Headline size", "select", { opts: [["m", "Medium"], ["l", "Large"], ["xl", "Extra large"]] }) + F("art.bar", "Accent mark", "select", { opts: [["bar", "Accent bar beside the headline"], ["under", "Accent line under it"], ["none", "None"]] }) + "</div>") +
+      S("Story text", "", '<div class="dgt-g">' + F("art.bodyfont", "Text font", "select", { opts: [["serif", "Newspaper serif"], ["theme", "Same as the site body font"]] }) + F("art.bodysize", "Text size", "range", { min: 16, max: 24 }) + F("art.lineh", "Line spacing", "select", { opts: [["1.5", "Tight"], ["1.65", "Normal"], ["1.8", "Airy"]] }) + "</div>") +
+      S("Extras", "", '<div class="dgt-g">' + F("art.upnext", "Show \"Up next\" stories", "check") + F("art.popular", "Show \"Most popular\"", "check") + F("art.avatar", "Show the author picture", "check") + F("art.progress", "Reading progress bar", "check") + "</div>") +
+      S("Advertisement slot", "Paste your AdSense ad unit number to show an ADVERTISEMENT block inside the story (and in the right column of the News layout). Same on every device.", '<div class="dgt-g">' + F("art.adslot", "AdSense ad unit number", "text", { ph: "1234567890" }) + F("art.adafter", "Show after paragraph", "select", { opts: [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]] }) + "</div>"),
     sld: S("Slider", "A sliding feature strip. On the Homepage it sits in the middle (or top); on Sport and Yoruba it sits at the top and shows that site's stories.", '<div class="dgt-g">' + F("slider.on", "Show the slider", "check") + F("slider.arrows", "Show arrows (big style)", "check") + F("slider.excerpt", "Show the summary line", "check") + "</div>") +
       S("Slider design", "", '<div class="dgt-g">' + F("slider.style", "Style", "select", { opts: [["hero", "Big picture slides"], ["cards", "Swipe cards"]] }) + F("slider.pos", "Where", "select", { opts: [["middle", "Middle of the homepage"], ["top", "Top of the homepage"]], for: "home" }) + F("slider.height", "Height (big style)", "select", { opts: [["short", "Short"], ["medium", "Medium"], ["tall", "Tall"]] }) + F("slider.title", "Heading above it", "text", { ph: "Featured stories" }) + F("slider.count", "How many stories", "range", { min: 3, max: 10 }) + F("slider.speed", "Seconds per slide", "range", { min: 3, max: 12 }) + "</div>") +
       S("Which stories", "Stories need a main picture to appear.", '<div class="dgt-g">' + F("slider.source", "Pick from", "select", { opts: [["featured", "Featured stories first, then latest"], ["latest", "Latest stories"], ["category", "One section only"]] }) + F("slider.cat", "Section (if chosen above)", "select", { opts: HOMEC, for: "home" }) + "</div>"),
@@ -153,7 +160,7 @@
     adv: S("Custom CSS", "For developers. Applies on this site only. Leave empty if unsure.", F("css", "Custom CSS", "textarea", { h: 160, ph: ".lead h2{letter-spacing:-.02em}" })) +
       S("Backup", "Saves all three sites together.", '<div class="dgt-act"><button type="button" class="dgm-mini" id="dgt-exp">Download theme backup</button><label class="dgm-mini" style="cursor:pointer">Restore from backup<input type="file" id="dgt-imp" accept=".json" hidden></label></div>')
   };
-  var TABS = [["tpl", "🎨 Templates"], ["col", "🌈 Colours"], ["hd", "✍️ Headlines & fonts"], ["sld", "🖼️ Slider"], ["lay", "📐 Layout"], ["brd", "🏷️ Logo & menu"], ["hom", "👁️ Show / hide"], ["alr", "📢 Ticker & alerts"], ["adv", "⚙️ Advanced"]];
+  var TABS = [["tpl", "🎨 Templates"], ["col", "🌈 Colours"], ["hd", "✍️ Headlines & fonts"], ["art", "📰 Article pages"], ["sld", "🖼️ Slider"], ["lay", "📐 Layout"], ["brd", "🏷️ Logo & menu"], ["hom", "👁️ Show / hide"], ["alr", "📢 Ticker & alerts"], ["adv", "⚙️ Advanced"]];
 
   var card = document.createElement("div");
   card.className = "admin-card"; card.id = "builder-card";
@@ -166,7 +173,7 @@
     '<select id="dgt-copyto"><option value="">Copy design to...</option></select><button type="button" class="dgm-mini" id="dgt-copy">Copy</button><button type="button" class="dgm-mini" id="dgt-wide">Side-by-side preview</button><span class="sp"></span><span class="dgt-pill" id="dgt-status"></span></div>' +
     '<div class="dgt-tabs" id="dgt-tabs">' + TABS.map(function (t, i) { return '<button type="button" data-t="' + t[0] + '" class="' + (i ? "" : "on") + '">' + t[1] + "</button>"; }).join("") + "</div>" +
     '<div class="dgt-body"><div class="dgt-ctl">' + TABS.map(function (t, i) { return '<div class="dgt-pane' + (i ? "" : " on") + '" id="dgt-p-' + t[0] + '">' + panes[t[0]] + "</div>"; }).join("") + "</div>" +
-    '<div class="dgt-pvbox"><div class="dgt-pv"><div class="dgt-pvh"><b style="font-size:.78rem">Live preview</b><button type="button" data-pm="desk" class="on">Computer</button><button type="button" data-pm="phone">Phone</button><button type="button" id="dgt-dark">Dark / light</button><a id="dgt-open" target="_blank" rel="noopener" href="index.html?dgt_preview=1">New tab</a></div><div class="dgt-pvw" id="dgt-pvw"><iframe id="dgt-frame" title="Preview"></iframe></div></div></div></div>';
+    '<div class="dgt-pvbox"><div class="dgt-pv"><div class="dgt-pvh"><b style="font-size:.78rem">Live preview</b><select id="dgt-pg"><option value="front">Front page</option><option value="art">A story page</option></select><button type="button" data-pm="desk" class="on">Computer</button><button type="button" data-pm="phone">Phone</button><button type="button" id="dgt-dark">Dark / light</button><a id="dgt-open" target="_blank" rel="noopener" href="index.html?dgt_preview=1">New tab</a></div><div class="dgt-pvw" id="dgt-pvw"><iframe id="dgt-frame" title="Preview"></iframe></div></div></div></div>';
   var anchor = $("design-card");
   if (anchor && anchor.parentNode === app) app.insertBefore(card, anchor); else app.appendChild(card);
   arrange();
@@ -242,9 +249,18 @@
     if (mode === "phone") { wrap.style.width = "390px"; wrap.style.maxWidth = "100%"; wrap.style.height = H + "px"; fr.style.width = "390px"; fr.style.height = H + "px"; fr.style.transform = "none"; }
     else { var s = Math.min(1, avail / 1280); wrap.style.width = "100%"; wrap.style.maxWidth = "none"; wrap.style.height = H + "px"; fr.style.width = "1280px"; fr.style.height = Math.round(H / s) + "px"; fr.style.transform = "scale(" + s + ")"; fr.style.transformOrigin = "0 0"; }
   }
-  function loadFrame() {
+  async function getSample(s) {
+    if (sample[s] !== undefined) return sample[s];
+    var q = sb.from("articles").select("slug").order("published_at", { ascending: false }).limit(1);
+    if (s === "sport") q = q.eq("category", "sports"); else if (s === "yoruba") q = q.eq("category", "yoruba"); else q = q.not("category", "in", "(sports,yoruba)");
+    try { var r = await q; sample[s] = r && r.data && r.data[0] ? r.data[0].slug : ""; } catch (e) { sample[s] = ""; }
+    return sample[s];
+  }
+  async function loadFrame() {
     try { localStorage.setItem(D.PKEY, JSON.stringify(payload())); } catch (e) {}
-    $("dgt-frame").src = PAGES[site] + "?dgt_preview=1"; layoutPreview();
+    var url = PAGES[site] + "?dgt_preview=1";
+    if (pg === "art") { var sl = await getSample(site); if (sl) url = ARTP[site] + "?slug=" + encodeURIComponent(sl) + "&dgt_preview=1"; else { pg = "front"; $("dgt-pg").value = "front"; say("No published " + SN[site] + " story to preview yet.", false); } }
+    $("dgt-frame").src = url; $("dgt-open").href = url; layoutPreview();
   }
   window.addEventListener("resize", layoutPreview);
 
@@ -264,6 +280,8 @@
     if (t) {
       [].forEach.call(card.querySelectorAll("#dgt-tabs button"), function (b) { b.classList.toggle("on", b === t); });
       [].forEach.call(card.querySelectorAll(".dgt-pane"), function (n) { n.classList.toggle("on", n.id === "dgt-p-" + t.getAttribute("data-t")); });
+      var want = t.getAttribute("data-t") === "art" ? "art" : "front";
+      if (want !== pg) { pg = want; $("dgt-pg").value = pg; loadFrame(); }
     }
     if (s) { site = s.getAttribute("data-s"); fill(); loadFrame(); }
     if (d) { dev = d.getAttribute("data-dv"); fill(); layoutPreview(); }
@@ -283,11 +301,12 @@
       if (!confirm("Copy the " + SN[site] + " colours, fonts and layout (including desktop and phone settings) to " + SN[to] + "?")) return;
       var src = store[site], dst = store[to];
       D.STYLEKEYS.forEach(function (k) { dst[k] = src[k]; });
-      dst.preset = src.preset; dst.mode = src.mode; dst.desktop = JSON.parse(JSON.stringify(src.desktop || {})); dst.mobile = JSON.parse(JSON.stringify(src.mobile || {}));
+      dst.preset = src.preset; dst.mode = src.mode; dst.art = JSON.parse(JSON.stringify(src.art || {})); dst.desktop = JSON.parse(JSON.stringify(src.desktop || {})); dst.mobile = JSON.parse(JSON.stringify(src.mobile || {}));
       touched[to] = true; say("Copied to " + SN[to] + ". Open its tab to check, then Publish.", true);
     }
   });
   $("dgt-frame").addEventListener("load", push);
+  $("dgt-pg").addEventListener("change", function () { pg = this.value; loadFrame(); });
 
   async function save(text) {
     var u = await sb.from("settings").update({ value: text }).eq("key", D.SK).select();
