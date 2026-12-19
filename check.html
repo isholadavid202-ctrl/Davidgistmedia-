@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site checker</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;margin:0;padding:16px;background:#fff;color:#111;line-height:1.45}
+    h1{font-size:1.3rem;margin:0 0 4px}
+    h2{font-size:1rem;margin:22px 0 8px;padding-top:12px;border-top:2px solid #111}
+    .row{padding:8px 10px;margin:6px 0;border-radius:6px;font-size:.9rem;word-break:break-word}
+    .ok{background:#e6f6ea;border-left:5px solid #1a7f37}
+    .bad{background:#fdeaea;border-left:5px solid #b00020}
+    .warn{background:#fff6e0;border-left:5px solid #b26a00}
+    .info{background:#f2f2f2;border-left:5px solid #888}
+    button{font:700 .95rem system-ui;padding:12px 16px;margin:6px 6px 0 0;border:0;border-radius:6px;background:#c8102e;color:#fff;cursor:pointer}
+    button.g{background:#111}
+    input{font:inherit;padding:10px;width:100%;border:1px solid #bbb;border-radius:6px;margin:6px 0}
+    pre{white-space:pre-wrap;word-break:break-word;background:#f6f6f6;padding:10px;border-radius:6px;font-size:.8rem;max-height:260px;overflow:auto}
+    #verdict{font-size:1.05rem;font-weight:700;padding:14px;border-radius:8px;margin:14px 0;background:#f2f2f2}
+  </style>
+</head>
+<body>
+  <h1>David Gist Media: site checker</h1>
+  <p style="margin:0;color:#666;font-size:.85rem">Open this page, wait a few seconds, then read the verdict. Nothing here changes your site unless you tap the red buttons.</p>
+
+  <div id="verdict">Checking...</div>
+  <button id="fix">Fix this phone now (clear old copies and reload)</button>
+  <button class="g" id="rerun">Run the check again</button>
+
+  <h2>1. What is on the server right now</h2>
+  <div id="srv"></div>
+
+  <h2>2. What this phone has saved</h2>
+  <div id="loc"></div>
+
+  <h2>3. Does the story load from the database?</h2>
+  <input id="slug" placeholder="Story slug (the part after ?slug= in the story link)">
+  <button class="g" id="dbtest">Test this story</button>
+  <div id="db"></div>
+
+  <h2>4. Saved Site Builder design</h2>
+  <div id="theme"></div>
+
+  <h2>5. Errors caught on this page</h2>
+  <pre id="errs">None so far.</pre>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var problems = [];
+    var errs = [];
+    window.addEventListener("error", function (e) { errs.push((e.message || "error") + " (" + (e.filename || "") + ":" + (e.lineno || "") + ")"); $("errs").textContent = errs.join("\n"); });
+
+    function row(box, cls, text) {
+      var d = document.createElement("div");
+      d.className = "row " + cls; d.textContent = text;
+      $(box).appendChild(d);
+    }
+    function bad(box, text) { problems.push(text); row(box, "bad", text); }
+
+    async function get(path) {
+      var url = path + (path.indexOf("?") > -1 ? "&" : "?") + "nocache=" + Date.now();
+      var r = await fetch(url, { cache: "no-store" });
+      return { status: r.status, text: r.ok ? await r.text() : "" };
+    }
+
+    /* what each file must contain to be the NEW version */
+    var MUST = [
+      ["article.html", ["article-view.js?v=2", "site-themes.js?v=5"]],
+      ["js/article-view.js", ["dga-base", "ax-kick", "DGA_SITE"]],
+      ["js/site-themes.js", ["dgt_theme_v3"]]
+    ];
+
+    async function checkServer() {
+      $("srv").innerHTML = "";
+      for (var i = 0; i < MUST.length; i++) {
+        var f = MUST[i];
+        try {
+          var r = await get(f[0]);
+          if (r.status !== 200) { bad("srv", f[0] + " was NOT found on the server (status " + r.status + "). Upload it."); continue; }
+          row("srv", "info", f[0] + " found, " + Math.round(r.text.length / 1024) + " KB");
+          f[1].forEach(function (m) {
+            if (r.text.indexOf(m) > -1) row("srv", "ok", f[0] + " has the new code (\"" + m + "\")");
+            else bad("srv", f[0] + " on the server is still the OLD file (missing \"" + m + "\"). Upload the new one and wait for Render to finish deploying.");
+          });
+        } catch (e) { bad("srv", f[0] + " could not be read: " + e.message); }
+      }
+      try {
+        var sw = await get("service-worker.js");
+        if (sw.status === 200) {
+          var m = sw.text.match(/(?:CACHE|VERSION|CACHE_NAME)[A-Za-z_]*\s*=\s*['"]([^'"]+)['"]/);
+          row("srv", "info", "service-worker.js found. Cache name: " + (m ? m[1] : "not detected"));
+          if (/article\.html|article-view/.test(sw.text)) row("srv", "warn", "service-worker.js mentions the story files, so it may keep old copies. Change its cache name (for example dgm-v1 to dgm-v2).");
+        }
+      } catch (e) {}
+    }
+
+    async function checkPhone() {
+      $("loc").innerHTML = "";
+      var regs = [];
+      try { regs = await navigator.serviceWorker.getRegistrations(); } catch (e) {}
+      row("loc", regs.length ? "warn" : "info", "Service workers on this phone: " + regs.length + (regs.length ? " (they can serve old files)" : ""));
+      var names = [];
+      try { names = await caches.keys(); } catch (e) {}
+      row("loc", "info", "Saved cache boxes: " + (names.length ? names.join(", ") : "none"));
+
+      /* is the OLD article-view.js sitting in a cache? */
+      for (var i = 0; i < names.length; i++) {
+        try {
+          var c = await caches.open(names[i]);
+          var keys = await c.keys();
+          for (var k = 0; k < keys.length; k++) {
+            var u = keys[k].url;
+            if (/article-view\.js|\/article\.html|site-themes\.js/.test(u)) {
+              var resp = await c.match(keys[k]);
+              var t = resp ? await resp.text() : "";
+              var isNew = /dga-base|article-view\.js\?v=2|dgt_theme_v3/.test(t);
+              if (/article-view\.js/.test(u) && !/dga-base/.test(t)) bad("loc", "OLD copy of " + u.split("/").slice(3).join("/") + " is saved in cache \"" + names[i] + "\". This is why the page looks old.");
+              else row("loc", isNew ? "ok" : "warn", u.split("/").slice(3).join("/") + " in \"" + names[i] + "\": " + (isNew ? "new" : "old or unknown"));
+            }
+          }
+        } catch (e) {}
+      }
+      /* was the story page of this phone built by the new code? */
+      try {
+        var home = await fetch("article.html", { cache: "force-cache" });
+        var ht = await home.text();
+        if (ht.indexOf("article-view.js?v=2") === -1) bad("loc", "The article.html this phone would normally show is the OLD one.");
+        else row("loc", "ok", "This phone's article.html is the new one.");
+      } catch (e) {}
+    }
+
+    async function checkTheme() {
+      $("theme").innerHTML = "";
+      try {
+        var raw = localStorage.getItem("dgt_theme_v3");
+        row("theme", "info", "Theme saved on this phone: " + (raw ? Math.round(raw.length / 1024) + " KB" : "none"));
+        if (raw) {
+          var o = JSON.parse(raw), site = o.home || {};
+          if (site.css && String(site.css).trim()) row("theme", "warn", "Your theme has custom CSS. If it hides or stretches the story, clear it in Admin > Site Builder:\n" + String(site.css).slice(0, 300));
+          if (site.art) row("theme", "info", "Story page settings in the theme: layout=" + site.art.layout + ", accent=" + (site.art.accent || "default"));
+        }
+      } catch (e) { row("theme", "warn", "Theme data could not be read: " + e.message); }
+      try {
+        var d = localStorage.getItem("dgm_design_v1");
+        if (d) row("theme", "info", "Old Site design (dgm_design_v1) is saved here, " + d.length + " characters.");
+      } catch (e) {}
+      if (typeof supabaseClient !== "undefined") {
+        try {
+          var r = await supabaseClient.from("settings").select("key,value").in("key", ["site_theme_v3", "site_theme_v2", "site_design"]);
+          if (r.error) row("theme", "warn", "Could not read settings from the database: " + r.error.message);
+          else row("theme", "info", "Settings found in the database: " + ((r.data || []).map(function (x) { return x.key + " (" + String(x.value || "").length + " chars)"; }).join(", ") || "none"));
+        } catch (e) {}
+      }
+    }
+
+    async function testStory() {
+      var slug = $("slug").value.trim();
+      $("db").innerHTML = "";
+      if (!slug) { row("db", "warn", "Type a slug first."); return; }
+      if (typeof supabaseClient === "undefined") { row("db", "bad", "Supabase did not load (check js/config.js and js/supabase-client.js)."); return; }
+      var r = await supabaseClient.from("articles").select("*").eq("slug", slug).maybeSingle();
+      if (r.error) { row("db", "bad", "Database error: " + r.error.message); return; }
+      if (!r.data) { row("db", "bad", "No story with that slug."); return; }
+      var a = r.data;
+      row("db", "ok", "Story found: " + a.title);
+      row("db", "info", "Columns: " + Object.keys(a).join(", "));
+      row("db", a.image_url ? "ok" : "warn", "Main picture: " + (a.image_url || "none"));
+      row("db", a.content ? "ok" : "bad", "Story text: " + (a.content ? String(a.content).length + " characters" : "EMPTY"));
+    }
+
+    async function run() {
+      problems = [];
+      await checkServer(); await checkPhone(); await checkTheme();
+      var v = $("verdict");
+      var serverOld = problems.filter(function (p) { return /on the server|not found on the server/.test(p); }).length;
+      var phoneOld = problems.filter(function (p) { return /OLD copy|this phone/.test(p); }).length;
+      if (serverOld) {
+        v.style.background = "#fdeaea";
+        v.textContent = "PROBLEM: the new files are NOT on your live site yet. Upload article.html and js/article-view.js again (on Render, commit and push, then wait for \"Live\"). Phones cannot show what the server does not have.";
+      } else if (phoneOld) {
+        v.style.background = "#fff6e0";
+        v.textContent = "The server is fine, but this phone is showing saved OLD copies. Tap the red \"Fix this phone now\" button.";
+      } else if (problems.length) {
+        v.style.background = "#fff6e0";
+        v.textContent = "Some checks failed. Read the red lines below and send me a screenshot of this page.";
+      } else {
+        v.style.background = "#e6f6ea";
+        v.textContent = "Server and phone both look fine. If a story still looks wrong, test it in box 3 and send me a screenshot of this page.";
+      }
+    }
+
+    async function fixPhone() {
+      try { var regs = await navigator.serviceWorker.getRegistrations(); for (var i = 0; i < regs.length; i++) await regs[i].unregister(); } catch (e) {}
+      try { var names = await caches.keys(); for (var j = 0; j < names.length; j++) await caches.delete(names[j]); } catch (e) {}
+      try {
+        ["dgt_theme_v3", "dgm_design_v1", "dg_home_cache_v5", "dgt_preview_v3"].forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) {}
+      $("verdict").textContent = "Cleaned. Reloading...";
+      setTimeout(function () { location.replace("check.html?fixed=" + Date.now()); }, 800);
+    }
+
+    $("fix").addEventListener("click", fixPhone);
+    $("rerun").addEventListener("click", function () { $("srv").innerHTML = ""; $("loc").innerHTML = ""; $("theme").innerHTML = ""; $("verdict").textContent = "Checking..."; run(); });
+    $("dbtest").addEventListener("click", testStory);
+    run();
+  })();
+  </script>
+</body>
+</html>
