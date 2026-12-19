@@ -62,7 +62,7 @@
     ticker: { on: false, label: "BREAKING", items: "", bg: "" },
     announce: { on: false, text: "", link: "", bg: "" },
     slider: { on: false, pos: "middle", style: "hero", title: "Featured stories", source: "featured", cat: "", count: 5, speed: 5, height: "medium", excerpt: true, arrows: true },
-    art: { layout: "cnn", bodyfont: "serif", bodysize: 19, lineh: 1.65, bar: "bar", titlesize: "l", hero: "natural", share: "rail", upnext: true, popular: true, avatar: true, progress: false, adslot: "", adafter: 2 },
+    art: { layout: "cnn", bodyfont: "serif", bodysize: 19, lineh: 1.65, bar: "bar", titlesize: "l", hero: "natural", share: "rail", upnext: true, popular: true, avatar: true, progress: false, adslot: "", adafter: 2, bg: "", ink: "", accent: "", hfont: "", hweight: "", hcase: "", hspace: "", hitalic: "", tw: "m", rad: "site", dropcap: false, kick: "plain" },
     css: "",
     desktop: {}, mobile: {}
   };
@@ -91,6 +91,21 @@
     paper: { name: "Minimal Paper", desc: "Quiet black and white, elegant headlines", v: { accent: "#111111", bg: "#fcfcfa", line: "#e6e6e0", card: "#f4f4f0", header: "light", nav: "underline", radius: 0, hfont: "DM Serif Display", bfont: "Inter", hweight: "400", width: 1200 } },
     sunrise: { name: "Sunrise Lifestyle", desc: "Warm, rounded lifestyle magazine", v: { accent: "#f2543d", bg: "#fff9f5", card: "#ffeee6", line: "#f0ddd2", header: "light", nav: "pill", radius: 16, hfont: "Abril Fatface", bfont: "Lato", hweight: "400", width: 1300 } },
     tech: { name: "Modern Tech", desc: "Purple accent, big radius (The Verge-style)", v: { accent: "#5200ff", header: "light", nav: "pill", radius: 14, hfont: "Poppins", bfont: "Inter", hweight: "700", width: 1300, card: "#f4f2fb" } }
+  };
+
+  /* ready-made designs for story pages (Admin > Article design). Unlisted settings go back to their defaults. */
+  var ART_PRESETS = {
+    cnn: { name: "News Desk", desc: "Share icons left, big headline with accent bar, ad column right (CNN-style)", v: {} },
+    bbc: { name: "Clean Report", desc: "Bold sans headline, wide picture, coloured section tag (BBC-style)", v: { layout: "simple", bodyfont: "theme", bodysize: 18, bar: "none", hero: "wide", share: "inline", hfont: "Open Sans", hweight: "800", accent: "#bb1919", kick: "tag", rad: "0", popular: false } },
+    times: { name: "Newspaper", desc: "Centered serif headline and text (New York Times-style)", v: { layout: "centered", bodysize: 20, lineh: 1.7, bar: "none", titlesize: "xl", hfont: "Libre Baskerville", hweight: "700", share: "inline", accent: "#326891", rad: "0", popular: false } },
+    guardian: { name: "Long Read", desc: "Serif headline with underline, Most popular beside the story (Guardian-style)", v: { layout: "sidebar", bodysize: 20, lineh: 1.7, bar: "under", hfont: "Source Serif 4", hweight: "700", accent: "#c70000", hero: "wide", share: "inline", rad: "0", tw: "l" } },
+    magazine: { name: "Magazine Feature", desc: "Cream paper, drop cap and elegant headline", v: { layout: "centered", bodysize: 21, lineh: 1.8, bar: "bar", titlesize: "xl", hfont: "Playfair Display", hweight: "800", bg: "#faf6ee", ink: "#1d1d1b", accent: "#8a1c1c", dropcap: true, hero: "wide", share: "inline", rad: "0", popular: false } },
+    tabloid: { name: "Tabloid Bold", desc: "Heavy capital headlines and a red tag", v: { layout: "cnn", bodyfont: "theme", bodysize: 18, titlesize: "xl", hfont: "Oswald", hweight: "700", hcase: "uppercase", accent: "#e10600", hero: "wide", kick: "tag", rad: "0" } },
+    night: { name: "Night Reader", desc: "Always dark, easy on the eyes, with a reading progress bar", v: { layout: "centered", bodysize: 20, lineh: 1.75, bar: "under", bg: "#0b0f14", ink: "#eef2f6", accent: "#ff3b52", hfont: "Inter", hweight: "800", share: "inline", rad: "14", progress: true } },
+    minimal: { name: "Minimal Blog", desc: "Quiet single column, no share icons", v: { layout: "simple", bar: "none", titlesize: "m", hfont: "DM Serif Display", hweight: "400", share: "hidden", popular: false, avatar: false, rad: "0", tw: "s" } },
+    wire: { name: "Wire Report", desc: "Compact news-wire look with orange tag (Reuters-style)", v: { layout: "sidebar", bodyfont: "theme", bodysize: 17, lineh: 1.6, bar: "none", titlesize: "m", hfont: "Rubik", hweight: "700", accent: "#ff8000", kick: "tag", rad: "6", share: "inline" } },
+    afro: { name: "Afro Pulse Feature", desc: "Yellow accent, big capitals, rounded pictures", v: { layout: "centered", bodyfont: "theme", bodysize: 18, titlesize: "xl", hfont: "Anton", hweight: "400", hcase: "uppercase", hspace: "0.02", accent: "#f5a300", bg: "#fffdf5", ink: "#161616", kick: "tag", rad: "14", hero: "wide", share: "inline" } },
+    tech: { name: "Tech Blog", desc: "Purple accent, very round pictures", v: { layout: "centered", bodyfont: "theme", bodysize: 18, bar: "under", hfont: "Poppins", hweight: "700", accent: "#5200ff", rad: "24", hero: "wide", share: "inline", popular: false } }
   };
 
   var cur = null, preview = /[?&]dgt_preview=1/.test(location.search);
@@ -403,7 +418,7 @@
     if (!el) { el = document.createElement("style"); el.id = "dgt-style"; document.documentElement.appendChild(el); }
     el.textContent = fullCss(cur);
     var fam = [];
-    [cur.hfont, cur.bfont].concat([cur.desktop, cur.mobile].map(function (x) { return x && x.hfont; }), [cur.desktop, cur.mobile].map(function (x) { return x && x.bfont; })).forEach(function (n) {
+    [cur.hfont, cur.bfont, cur.art && cur.art.hfont].concat([cur.desktop, cur.mobile].map(function (x) { return x && x.art && x.art.hfont; }), [cur.desktop, cur.mobile].map(function (x) { return x && x.hfont; }), [cur.desktop, cur.mobile].map(function (x) { return x && x.bfont; })).forEach(function (n) {
       var f = FONTS[n]; if (f && f[1] && fam.indexOf(f[1]) < 0) fam.push(f[1]);
     });
     if (fam.length) {
@@ -420,7 +435,7 @@
     whenReady(decorate);
   }
 
-  window.DGT = { current: function () { return cur; }, FONTS: FONTS, HIDE: HIDE, PRESETS: PRESETS, PALETTES: PALETTES, BASE: BASE, STYLEKEYS: STYLEKEYS, OVR_KEYS: OVR_KEYS,
+  window.DGT = { current: function () { return cur; }, FONTS: FONTS, HIDE: HIDE, PRESETS: PRESETS, ART_PRESETS: ART_PRESETS, PALETTES: PALETTES, BASE: BASE, STYLEKEYS: STYLEKEYS, OVR_KEYS: OVR_KEYS,
     KEY: KEY, SK: SK, OLD: OLD, PKEY: PKEY, isOvr: isOvr, siteOf: siteOf, siteBase: siteBase, build: build, withPreset: withPreset,
     presetStyle: presetStyle, parseStore: parseStore, css: css, fullCss: fullCss, apply: apply };
   if (window.DGT_NOAPPLY) return;
