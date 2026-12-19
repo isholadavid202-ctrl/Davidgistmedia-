@@ -10,16 +10,21 @@
     ".ax .ax-by{font-size:.85rem;margin:10px 0 14px}" +
     ".ax .ax-av{flex:0 0 24px;width:24px;height:24px}" +
     ".ax .ax-text p{font-size:1.06rem}" +
+    /* Up next: bold headlines */
+    ".ax .ax-h{font-size:1.35rem;font-weight:800}" +
+    ".ax .ax-unt{font-size:.97rem;font-weight:700;line-height:1.28;color:var(--ink)}" +
+    ".ax .ax-unm{font-size:.68rem;font-weight:700;margin-top:6px}" +
+    /* Most popular */
     ".ax .ax-pl li::before{color:var(--ink);font-weight:800;font-size:1.05rem}" +
+    ".ax .ax-pl a{font-size:.97rem;font-weight:600;line-height:1.3}" +
     "@media(max-width:899px){" +
       ".ax .ax-titlewrap{margin-left:-20px}" +
       ".ax .ax-upgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}" +
       ".ax .ax-un{display:block;padding:0;border:0}.ax .ax-un:first-child{padding:0}" +
       ".ax .ax-un .im{display:block;margin-bottom:8px}" +
       ".ax .ax-un .im img,.ax .ax-un .im .noimg{aspect-ratio:16/10}" +
-      ".ax .ax-unt{font-size:.9rem;font-weight:500}" +
     "}" +
-    "@media(min-width:900px){.ax .ax-title{font-size:clamp(2.1rem,3.3vw,2.8rem)}.ax .ax-text p{font-size:1.2rem}}" +
+    "@media(min-width:900px){.ax .ax-title{font-size:clamp(2.1rem,3.3vw,2.8rem)}.ax .ax-text p{font-size:1.2rem}.ax .ax-unt{font-size:1.05rem}}" +
     ".ax-fail{margin:20px 0;padding:14px;border:2px solid #b00020;border-radius:8px;background:#fdeaea;color:#5c0010;font:.85rem/1.5 system-ui,sans-serif;word-break:break-word}";
   var st = document.createElement("style");
   st.id = "ax-compact";
