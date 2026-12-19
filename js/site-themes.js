@@ -62,6 +62,7 @@
     ticker: { on: false, label: "BREAKING", items: "", bg: "" },
     announce: { on: false, text: "", link: "", bg: "" },
     slider: { on: false, pos: "middle", style: "hero", title: "Featured stories", source: "featured", cat: "", count: 5, speed: 5, height: "medium", excerpt: true, arrows: true },
+    art: { layout: "cnn", bodyfont: "serif", bodysize: 19, lineh: 1.65, bar: "bar", titlesize: "l", hero: "natural", share: "rail", upnext: true, popular: true, avatar: true, progress: false, adslot: "", adafter: 2 },
     css: "",
     desktop: {}, mobile: {}
   };
@@ -70,7 +71,7 @@
   /* settings that may differ between Desktop and Phone (everything visual) */
   var STYLEKEYS = ["accent", "bg", "ink", "muted", "line", "card", "dbg", "dink", "dmuted", "dline", "dcard", "header", "hbg", "hink", "fbg", "fink", "hfont", "bfont", "hweight", "hcase", "hspace", "hitalic", "hdeco", "scale", "radius", "width", "nav"];
   var OVR_KEYS = STYLEKEYS.concat(["ticker.on", "announce.on", "slider.on", "slider.height"]);
-  function isOvr(k) { return OVR_KEYS.indexOf(k) > -1 || /^(hide|cats)\./.test(k); }
+  function isOvr(k) { return OVR_KEYS.indexOf(k) > -1 || /^(hide|cats)\./.test(k) || /^art\.(?!adslot$|adafter$)/.test(k); }
 
   var PRESETS = {
     classic: { name: "Classic Red", desc: "Your current look", v: {} },
@@ -114,9 +115,10 @@
   function withPreset(c, id, site) {
     var p = PRESETS[id]; if (!p) return c;
     var out = build(siteBase(site));
-    ["brand1", "brand2", "logo", "logoH", "footerNote", "links", "hide", "cats", "ticker", "announce", "slider", "css"].forEach(function (k) { out[k] = clone(c[k]); });
+    ["brand1", "brand2", "logo", "logoH", "footerNote", "links", "hide", "cats", "ticker", "announce", "slider", "art", "css"].forEach(function (k) { out[k] = clone(c[k]); });
     Object.keys(p.v).forEach(function (k) { out[k] = p.v[k]; });
     out.preset = id; out.desktop = {}; out.mobile = {};
+    ["desktop", "mobile"].forEach(function (d) { if (c[d] && c[d].art) out[d].art = clone(c[d].art); });
     return out;
   }
   /* the visual settings of a template, used when a template is applied to Desktop only or Phone only */
@@ -169,9 +171,9 @@
       ";--dg-accent:" + accent + ";--red:" + accent + "}");
     o.push("html[data-theme=\"dark\"]{--bg:" + col(c.dbg, "#0f0f10") + ";--ink:" + col(c.dink, "#f2f2ef") + ";--muted:" + col(c.dmuted, "#a9a9a4") + ";--line:" + col(c.dline, "#2a2a2c") + ";--card:" + col(c.dcard, "#1a1a1c") + ";--red:color-mix(in srgb," + accent + " 72%,#ffffff)}");
     o.push("html{font-size:" + S + "%}body{font-family:var(--font)}");
-    var HF = ".head h2,.cat-head h2,.dgs-cap h3,.dgs-card b,.t,.bt,.rwt,.tlt,.dev-t,.swt b,.lead h2,.cn-headline h1,.art h1,.sp-page,.lvh-cap h2,.cn-text .t,.cn-img .t,.cn-thumb .t,.mr a,.rel-t,.author-title,.topstory .bt";
+    var HF = ".ax-title,.ax-unt,.ax-pl a,.ax-h,.head h2,.cat-head h2,.dgs-cap h3,.dgs-card b,.t,.bt,.rwt,.tlt,.dev-t,.swt b,.lead h2,.cn-headline h1,.art h1,.sp-page,.lvh-cap h2,.cn-text .t,.cn-img .t,.cn-thumb .t,.mr a,.rel-t,.author-title,.topstory .bt";
     o.push(HF + "{font-family:" + h + "!important}");
-    var HM = ".bt,.lead h2,.cn-headline h1,.art h1,.sp-page,.lvh-cap h2,.author-title,.topstory .bt";
+    var HM = ".ax-title,.bt,.lead h2,.cn-headline h1,.art h1,.sp-page,.lvh-cap h2,.author-title,.topstory .bt";
     o.push(HM + "{font-weight:" + hw + "!important;letter-spacing:" + sp + "em" + (c.hitalic === "yes" ? ";font-style:italic" : "") + (c.hcase === "uppercase" ? ";text-transform:uppercase" : "") + "}");
     if (c.hdeco === "bar") o.push(".art h1,.sp-page,.topstory .bt,.lvh-cap h2{border-left:6px solid var(--dg-accent);padding-left:12px}");
     else if (c.hdeco === "under") o.push(".art h1,.sp-page{padding-bottom:12px;border-bottom:4px solid var(--dg-accent)}");
@@ -180,8 +182,8 @@
       o.push(".sp-brand{color:var(--dgt-hi)!important}.sp-brand span:not(.logo-tag){color:" + bs + "!important}");
       o.push(".sp-top .sp-btn,.sp-desk-link{color:var(--dgt-hi)!important}.sp-top .sp-btn{border-color:color-mix(in srgb,var(--dgt-hi) 30%,transparent)!important}");
     }
-    o.push("main,.sp-util .in,.sp-top .in,.sp-nav .in,.sp-search form,.sx .in{max-width:var(--dgt-w)!important}.art{max-width:820px!important}");
-    o.push(".ph img,.noimg,.lead,.swc,.rw .rwi img,.item .th img,.cn-thumb .th img,.cn-img .ph img,.hero-fig img,.rel-th img,.topstory .bph img,.big .bph img,.lvh-box,.side .box,.profile{border-radius:var(--dgt-r)!important}");
+    o.push("main,.sp-util .in,.sp-top .in,.sp-nav .in,.sp-search form,.sx .in{max-width:var(--dgt-w)!important}");
+    o.push(".ax-hero img,.ax-un .im img,.ph img,.noimg,.lead,.swc,.rw .rwi img,.item .th img,.cn-thumb .th img,.cn-img .ph img,.hero-fig img,.rel-th img,.topstory .bph img,.big .bph img,.lvh-box,.side .box,.profile{border-radius:var(--dgt-r)!important}");
     o.push(".lead .tag,.sp-search button,.engage-btn.liked,.gm .gbtn:not(.ghost),.ap-btn{background:var(--dg-accent);color:var(--dgt-on)!important}");
     var n = c.nav;
     if (n === "pill") o.push(".sp-nav a{margin:7px 3px!important;padding:8px 15px!important;border-radius:999px;border-bottom:0!important}.sp-nav a.on{background:var(--dg-accent);color:var(--dgt-on)!important}");
@@ -326,7 +328,7 @@
   }
 
   var obs = [];
-  function decorate() {
+  function decorateCore() {
     var c = cur;
     [].forEach.call(document.querySelectorAll(".dgt-x,#dgt-ticker,#dgt-ann,.dgt-fn,#dgt-pv"), function (e) { e.remove(); });
     obs.forEach(function (o) { o.disconnect(); }); obs = [];
@@ -378,6 +380,21 @@
   }
 
   /* store = { home: {...}, sport: {...}, yoruba: {...} }; this page uses the slice for its own site */
+  /* story-page look (from js/article-view.js), with separate Desktop / Phone settings */
+  function artStyle() {
+    var el = document.getElementById("dgt-art");
+    if (!cur || !window.DGA || !window.DGA.css) { if (el) el.remove(); return; }
+    var d = cur.desktop || {}, m = cur.mobile || {}, out;
+    if (!Object.keys(d).length && !Object.keys(m).length) out = window.DGA.css(cur.art);
+    else out = "@media(min-width:900px){" + window.DGA.css(mergeDev(cur, d).art) + "}\n@media(max-width:899px){" + window.DGA.css(mergeDev(cur, m).art) + "}";
+    if (!el) { el = document.createElement("style"); el.id = "dgt-art"; document.documentElement.appendChild(el); }
+    el.textContent = out;
+  }
+  function decorate() {
+    decorateCore(); artStyle();
+    try { window.dispatchEvent(new Event("dgt:apply")); } catch (e) {}
+  }
+
   function apply(store) {
     var raw = store && store[siteOf()] ? store[siteOf()] : null;
     var el = document.getElementById("dgt-style"), fl = document.getElementById("dgt-fonts");
@@ -403,7 +420,7 @@
     whenReady(decorate);
   }
 
-  window.DGT = { FONTS: FONTS, HIDE: HIDE, PRESETS: PRESETS, PALETTES: PALETTES, BASE: BASE, STYLEKEYS: STYLEKEYS, OVR_KEYS: OVR_KEYS,
+  window.DGT = { current: function () { return cur; }, FONTS: FONTS, HIDE: HIDE, PRESETS: PRESETS, PALETTES: PALETTES, BASE: BASE, STYLEKEYS: STYLEKEYS, OVR_KEYS: OVR_KEYS,
     KEY: KEY, SK: SK, OLD: OLD, PKEY: PKEY, isOvr: isOvr, siteOf: siteOf, siteBase: siteBase, build: build, withPreset: withPreset,
     presetStyle: presetStyle, parseStore: parseStore, css: css, fullCss: fullCss, apply: apply };
   if (window.DGT_NOAPPLY) return;
