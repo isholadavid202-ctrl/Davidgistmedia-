@@ -1,5 +1,5 @@
-/* David Gist Media - story page (CNN-style). Self-contained: it carries its own styles,
-   so the page looks right even if no Site Builder theme was ever saved. */
+/* David Gist Media - story page (CNN-style, compact on phones, two columns on computers).
+   Self-contained: it carries its own styles, so it looks right even if no Site Builder theme was saved. */
 (function () {
   "use strict";
 
@@ -10,7 +10,11 @@
   var SITE = window.DGA_SITE || "home";
   var PAGE = SITE === "sport" ? "sport-article.html" : SITE === "yoruba" ? "yoruba-article.html" : "article.html";
   var HOME = SITE === "sport" ? "sport.html" : SITE === "yoruba" ? "yoruba.html" : "index.html";
-  var AUTHOR_PAGE = "author.html"; /* change this if your author page has another name */
+  var AUTHOR_PAGE = "author.html";
+
+  /* ADS inside the story: put your AdSense "ad unit" number between the quotes to turn them on. */
+  var AD_CLIENT = "ca-pub-3106219138870596";
+  var AD_SLOT = "";
 
   var LABEL = {
     nigeria: "Nigeria", africa: "Africa", politics: "Politics", business: "Business", markets: "Markets",
@@ -52,56 +56,68 @@
     var dd = Math.floor(h / 24); if (dd < 7) return dd + (dd === 1 ? " day" : " days") + " ago";
     return when(d).split(",")[0];
   }
+  function readMins(text) {
+    var w = (String(text || "").trim().match(/\S+/g) || []).length;
+    return Math.max(1, Math.round(w / 200));
+  }
 
-  /* ---------- the styles for the story page ---------- */
+  /* ---------- styles ---------- */
   var BASE_CSS =
-    ".ax{max-width:1180px;margin:0 auto;padding:22px 20px 10px;font-family:var(--font)}" +
-    ".ax-wrap{display:grid;gap:30px}" +
-    "@media(min-width:1000px){.ax-wrap{grid-template-columns:minmax(0,1fr) 300px;gap:48px}}" +
-    ".ax-main{min-width:0;max-width:760px}" +
-    ".ax-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;font-weight:700;font-size:1rem;color:var(--muted)}" +
+    ".ax{max-width:1180px;margin:0 auto;padding:16px 20px 10px;font-family:var(--font)}" +
+    ".ax-back{display:inline-block;margin:0 0 14px;font-size:.85rem;font-weight:700;color:var(--muted)}" +
     ".ax-back:hover{color:var(--ink)}" +
-    ".ax-kick{display:block;margin:0 0 12px;font-size:.95rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--dg-accent)}" +
-    ".ax-title{margin:0 0 18px;font-size:clamp(1.9rem,6.4vw,2.9rem);line-height:1.12;font-weight:700;letter-spacing:-.01em;color:var(--ink)}" +
-    ".ax-sum{margin:0 0 18px;font-size:1.2rem;line-height:1.5;color:var(--muted)}" +
-    ".ax-by{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:1.05rem;flex-wrap:wrap}" +
-    ".ax-av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--card);border:1px solid var(--line)}" +
-    ".ax-name{font-weight:700;border-bottom:2px solid var(--ink);line-height:1.25}" +
-    ".ax-badge{display:inline-block;vertical-align:-3px;margin-left:5px}" +
-    ".ax-meta{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:1.02rem;color:var(--muted);flex-wrap:wrap}" +
-    ".ax-meta i{width:1px;height:1.1em;background:var(--muted);opacity:.5}" +
-    ".ax-fig{margin:0 0 26px}" +
-    ".ax-fig img,.ax-vid,.ax-gal img{display:block;width:100%;height:auto;border-radius:var(--dgt-r,14px);background:var(--card)}" +
-    ".ax-cap{margin:0;padding:12px 0 12px 16px;border-left:5px solid var(--dg-accent);font-size:1.15rem;color:var(--ink)}" +
-    ".ax-vid{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;margin:0 0 26px}" +
+    ".ax-kick{margin:0 0 9px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}" +
+    ".ax-kick b{color:var(--dg-accent);font-weight:800}" +
+    ".ax-title{margin:0 0 14px -20px;padding:2px 0 2px 14px;border-left:6px solid var(--dg-accent);font-size:clamp(1.5rem,5.8vw,2rem);line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--ink)}" +
+    ".ax-by{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 5px;font-size:.85rem}" +
+    ".ax-av{width:22px;height:22px;border-radius:50%;object-fit:cover;background:var(--card)}" +
+    ".ax-name{font-weight:700;border-bottom:1px solid var(--ink);line-height:1.2}" +
+    ".ax-badge{width:16px;height:16px;flex:0 0 auto}" +
+    ".ax-meta{margin:0 0 16px;font-size:.78rem;color:var(--muted)}" +
+    ".ax-fig{margin:0}" +
+    ".ax-fig img{display:block;width:100%;height:auto;border-radius:var(--dgt-r,3px);background:var(--card)}" +
+    ".ax-cap{margin:8px 0 0;font:.8rem/1.45 Georgia,'Times New Roman',serif;color:var(--muted)}" +
+    ".ax-act{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}" +
+    ".ax-act a,.ax-act button{display:inline-block;padding:6px 11px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);font:500 .78rem var(--font);cursor:pointer}" +
+    ".ax-act a:hover,.ax-act button:hover{background:var(--card)}" +
+    ".ax-wrap{display:grid;gap:10px}" +
+    ".ax-main{min-width:0}" +
+    ".ax-vid{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;margin:0 0 20px;border-radius:var(--dgt-r,3px)}" +
     ".ax-vid iframe,.ax-vid video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}" +
-    ".ax-gal{display:grid;gap:12px;margin:0 0 26px}" +
-    ".ax-body{font-family:Georgia,'Times New Roman',serif;font-size:1.2rem;line-height:1.75;color:var(--ink)}" +
-    ".ax-body p{margin:0 0 1.25em}" +
-    ".ax-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}" +
-    ".ax-tags a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;font-weight:700;color:var(--muted)}" +
+    ".ax-body{font-family:Georgia,'Times New Roman',serif;font-size:1.06rem;line-height:1.65;color:var(--ink)}" +
+    ".ax-body p{margin:0 0 1.15em}" +
+    ".ax-body h2{margin:1.5em 0 .5em;font:800 1.3rem/1.25 var(--font);color:var(--ink)}" +
+    ".ax-gal{display:grid;gap:14px;margin:6px 0 20px}" +
+    ".ax-gal img{display:block;width:100%;height:auto;border-radius:var(--dgt-r,3px)}" +
+    ".ax-ad{margin:22px 0;padding:6px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;min-height:120px}" +
+    ".ax-ad span{display:block;margin-bottom:8px;font-size:.65rem;letter-spacing:.08em;color:var(--muted)}" +
+    ".ax-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}" +
+    ".ax-tags a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;font-weight:700;color:var(--muted)}" +
     ".ax-tags a:hover{color:var(--ink);border-color:var(--ink)}" +
-    ".ax-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}" +
-    ".ax-share b{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}" +
-    ".ax-share a,.ax-share button{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1rem;padding:0}" +
-    ".ax-share a:hover,.ax-share button:hover{background:var(--dg-accent);border-color:var(--dg-accent);color:#fff}" +
-    ".ax-side h2,.ax-rel h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}" +
-    ".ax-side h2::before,.ax-rel h2::before{content:'';width:5px;height:1.15em;background:var(--dg-accent)}" +
-    ".ax-side{align-self:start}" +
-    "@media(min-width:1000px){.ax-side{position:sticky;top:20px}}" +
-    ".ax-pl{list-style:none;margin:0;padding:0;counter-reset:pl}" +
-    ".ax-pl li{counter-increment:pl;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}" +
-    ".ax-pl li:first-child{border-top:0;padding-top:0}" +
-    ".ax-pl li::before{content:counter(pl);flex:0 0 auto;min-width:26px;font-size:1.6rem;font-weight:800;line-height:1;color:var(--dg-accent)}" +
-    ".ax-pl a{font-weight:700;line-height:1.3}.ax-pl a:hover,.ax-r a:hover b{text-decoration:underline}" +
-    ".ax-rel{margin-top:42px}" +
-    ".ax-rg{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}" +
-    "@media(min-width:900px){.ax-rg{grid-template-columns:repeat(4,minmax(0,1fr))}}" +
-    ".ax-r a{display:block}.ax-r img,.ax-r .no{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--dgt-r,8px);background:var(--card);margin:0 0 8px}" +
-    ".ax-r b{display:block;font-size:1rem;line-height:1.3;font-weight:700}" +
-    ".ax-r small{display:block;margin-top:5px;color:var(--muted);font-size:.8rem}" +
+    ".ax-side h2,.ax-up h2{margin:0 0 12px;font-size:1.3rem;font-weight:800;color:var(--ink)}" +
+    ".ax-pl{list-style:none;margin:0;padding:0}" +
+    ".ax-pl li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}" +
+    ".ax-pl li:first-child{border-top:0;padding-top:2px}" +
+    ".ax-pl b{flex:0 0 auto;min-width:22px;font-size:1.05rem;font-weight:800;line-height:1.3}" +
+    ".ax-pl a{font-size:.95rem;font-weight:500;line-height:1.3}.ax-pl a:hover,.ax-u:hover .t{text-decoration:underline}" +
+    ".ax-up{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}" +
+    ".ax-ug{display:grid;gap:20px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}" +
+    ".ax-u{display:block}" +
+    ".ax-u img,.ax-u .no{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--dgt-r,3px);background:var(--card);margin:0 0 7px}" +
+    ".ax-u .t{display:block;font-size:.9rem;font-weight:500;line-height:1.3}" +
+    ".ax-u small{display:block;margin-top:6px;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}" +
     ".ax-err{padding:70px 10px;text-align:center;color:var(--muted)}.ax-err a{color:var(--dg-accent);font-weight:700}" +
-    "#ax-prog{position:fixed;left:0;top:0;height:4px;width:0;background:var(--dg-accent);z-index:999}";
+    "@media(min-width:900px){.ax-ug{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.ax-u .t{font-size:1rem}}" +
+    "@media(min-width:1000px){" +
+      ".ax{padding-top:28px}" +
+      ".ax-title{margin-left:0;padding-left:20px;border-left-width:8px;font-size:clamp(2.1rem,3.3vw,2.9rem)}" +
+      ".ax-kick{font-size:.78rem}.ax-by,.ax-meta{font-size:.95rem}.ax-cap{font-size:.88rem}.ax-act a,.ax-act button{font-size:.88rem}" +
+      ".ax-fig img{aspect-ratio:16/9;object-fit:cover}" +
+      ".ax-wrap{grid-template-columns:minmax(0,1fr) 320px;gap:60px}" +
+      ".ax-main{max-width:720px}.ax-body{font-size:1.22rem}.ax-body h2{font-size:1.6rem}" +
+      ".ax-side{align-self:start;position:sticky;top:20px}" +
+      ".ax-up{margin-top:40px}" +
+    "}";
 
   function addBaseStyle() {
     if (document.getElementById("dga-base")) return;
@@ -116,8 +132,7 @@
     css: function (a) {
       a = a || {};
       var o = [], F = (window.DGT && window.DGT.FONTS) || {};
-      var HW = ".ax-title,.ax-sum{";
-      if (a.hfont && F[a.hfont]) o.push(".ax-title{font-family:" + F[a.hfont][0] + "}");
+      if (a.hfont && F[a.hfont]) o.push(".ax-title,.ax-body h2{font-family:" + F[a.hfont][0] + "}");
       if (/^(400|500|700|800|900)$/.test(String(a.hweight || ""))) o.push(".ax-title{font-weight:" + a.hweight + "}");
       if (a.hcase === "uppercase") o.push(".ax-title{text-transform:uppercase}");
       if (/^#[0-9a-f]{6}$/i.test(a.accent || "")) o.push(".ax{--dg-accent:" + a.accent + "}");
@@ -126,12 +141,10 @@
       if (a.bodysize >= 15 && a.bodysize <= 26) o.push(".ax-body{font-size:" + Number(a.bodysize) / 16 + "rem}");
       if (a.lineh >= 1.3 && a.lineh <= 2.2) o.push(".ax-body{line-height:" + Number(a.lineh) + "}");
       if (a.bodyfont === "theme") o.push(".ax-body{font-family:var(--font)}");
-      void HW;
       return o.join("\n");
     }
   };
 
-  /* ---------- badge (orange for the owner, blue for verified authors) ---------- */
   function badge(b) {
     if (!b) return "";
     var color = b.kind === "owner" ? "#f97316" : "#1d9bf0", pts = [];
@@ -140,12 +153,23 @@
       pts.push((12 + r * Math.cos(ang)).toFixed(2) + "," + (12 + r * Math.sin(ang)).toFixed(2));
     }
     var t = esc(b.title || "Verified");
-    return '<svg class="ax-badge" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="' + t + '"><title>' + t + '</title><polygon points="' + pts.join(" ") + '" fill="' + color + '"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<svg class="ax-badge" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><title>' + t + '</title><polygon points="' + pts.join(" ") + '" fill="' + color + '"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
-  function paragraphs(text) {
-    return String(text || "").replace(/\r\n/g, "\n").split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean)
-      .map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  function adHtml() {
+    return '<div class="ax-ad"><span>ADVERTISEMENT</span><ins class="adsbygoogle" style="display:block" data-ad-client="' + AD_CLIENT + '" data-ad-slot="' + AD_SLOT + '" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
+  }
+  /* Blank line = new paragraph. A line that starts with "## " becomes a bold sub-heading. Ads go after paragraph 2, then every 6. */
+  function bodyHtml(text) {
+    var blocks = String(text || "").replace(/\r\n/g, "\n").split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var out = "", n = 0;
+    blocks.forEach(function (p) {
+      if (/^##\s+/.test(p)) { out += "<h2>" + esc(p.replace(/^##\s+/, "")) + "</h2>"; return; }
+      out += "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
+      n++;
+      if (AD_SLOT && (n === 2 || (n > 2 && (n - 2) % 6 === 0))) out += adHtml();
+    });
+    return out;
   }
   function pictureList(v) {
     var l = v;
@@ -156,7 +180,7 @@
   function setMeta(a) {
     document.title = a.title + " | David Gist Media";
     var t = document.getElementById("page-title"); if (t) t.textContent = document.title;
-    function meta(sel, attr, val) {
+    function meta(sel, val) {
       var m = document.querySelector(sel);
       if (!m) {
         m = document.createElement("meta");
@@ -164,31 +188,30 @@
         m.setAttribute(k[1], k[2]);
         document.head.appendChild(m);
       }
-      m.setAttribute(attr, val);
+      m.setAttribute("content", val);
     }
     var desc = a.excerpt || String(a.content || "").slice(0, 160);
-    meta('meta[name="description"]', "content", desc);
-    meta('meta[property="og:title"]', "content", a.title);
-    meta('meta[property="og:description"]', "content", desc);
-    meta('meta[property="og:type"]', "content", "article");
-    meta('meta[property="og:url"]', "content", location.href);
-    if (isHttps(a.image_url)) meta('meta[property="og:image"]', "content", a.image_url);
+    meta('meta[name="description"]', desc);
+    meta('meta[property="og:title"]', a.title);
+    meta('meta[property="og:description"]', desc);
+    meta('meta[property="og:type"]', "article");
+    meta('meta[property="og:url"]', location.href);
+    if (isHttps(a.image_url)) meta('meta[property="og:image"]', a.image_url);
   }
 
-  function shareBar(a) {
+  function actions(a) {
     var u = encodeURIComponent(location.href), t = encodeURIComponent(a.title);
-    return '<div class="ax-share"><b>Share</b>' +
-      '<a href="https://wa.me/?text=' + t + "%20" + u + '" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>' +
-      '<a href="https://twitter.com/intent/tweet?text=' + t + "&url=" + u + '" target="_blank" rel="noopener" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>' +
-      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>' +
-      '<button type="button" id="ax-copy" aria-label="Copy link"><i class="fa-solid fa-link"></i></button></div>';
+    return '<div class="ax-act">' +
+      (navigator.share ? '<button type="button" data-share="1">Share</button>' : "") +
+      '<a href="https://wa.me/?text=' + t + "%20" + u + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<a href="https://twitter.com/intent/tweet?text=' + t + "&url=" + u + '" target="_blank" rel="noopener">X</a>' +
+      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener">Facebook</a>' +
+      '<button type="button" data-copy="1">Copy link</button></div>';
   }
 
   function render(a, auth) {
     var pics = [a.image_url].concat(pictureList(a.images)).filter(isHttps);
     var hero = pics[0], more = pics.slice(1, 7);
-    var words = (String(a.content || "").trim().match(/\S+/g) || []).length;
-    var mins = Math.max(1, Math.round(words / 200));
     var kick = String(a.label == null ? "" : a.label).trim() || LABEL[a.category] || a.category || "News";
     var name = a.author || "Davidgistmedia";
     var tags = String(a.tags || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
@@ -201,54 +224,69 @@
         : '<div class="ax-vid"><video controls playsinline preload="metadata" src="' + esc(u) + '"></video></div>';
     });
 
+    var act = actions(a);
     root.innerHTML =
-      '<div class="ax-wrap"><article class="ax-main">' +
+      '<div class="ax-in">' +
       '<a class="ax-back" href="' + HOME + '">&larr; Back to home</a>' +
-      '<span class="ax-kick">' + esc(kick) + '</span>' +
+      '<div class="ax-kick"><b>' + esc(kick) + '</b> &middot; ' + readMins(a.content) + ' min read</div>' +
       '<h1 class="ax-title">' + esc(a.title) + '</h1>' +
       '<div class="ax-by"><span>By</span>' +
-      (auth.avatar ? '<img class="ax-av" src="' + esc(optImg(auth.avatar, 160)) + '" alt="">' : "") +
+      (auth.avatar ? '<img class="ax-av" src="' + esc(optImg(auth.avatar, 80)) + '" alt="">' : "") +
       '<a class="ax-name" href="' + AUTHOR_PAGE + "?name=" + encodeURIComponent(name) + '">' + esc(name) + '</a>' + badge(auth.badge) + '</div>' +
-      '<div class="ax-meta"><span><i class="fa-regular fa-clock"></i> ' + esc(when(a.published_at)) + '</span><i></i><span>' + mins + ' min read</span></div>' +
-      (hero ? '<figure class="ax-fig"><img src="' + esc(optImg(hero, 1200)) + '" alt="' + esc(a.image_caption || a.title) + '" fetchpriority="high">' +
+      '<div class="ax-meta">Published ' + esc(when(a.published_at)) + '</div>' +
+      (hero ? '<figure class="ax-fig"><img src="' + esc(optImg(hero, 1400)) + '" alt="' + esc(a.image_caption || a.title) + '" fetchpriority="high">' +
         (a.image_caption ? '<figcaption class="ax-cap">' + esc(a.image_caption) + '</figcaption>' : "") + '</figure>' : "") +
+      act +
+      '<div class="ax-wrap"><article class="ax-main">' +
       video +
-      '<div class="ax-body">' + paragraphs(a.content) + '</div>' +
+      '<div class="ax-body">' + bodyHtml(a.content) + '</div>' +
       (more.length ? '<div class="ax-gal">' + more.map(function (u) { return '<img src="' + esc(optImg(u, 1000)) + '" alt="" loading="lazy">'; }).join("") + '</div>' : "") +
       (tags.length ? '<div class="ax-tags">' + tags.map(function (t) { return '<a href="' + HOME + "?q=" + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join("") + '</div>' : "") +
-      shareBar(a) +
+      act +
       '</article>' +
-      '<aside class="ax-side"><h2>Most popular</h2><ol class="ax-pl" id="ax-pop"></ol></aside></div>' +
-      '<section class="ax-rel" id="ax-rel" hidden><h2>Related stories</h2><div class="ax-rg" id="ax-rg"></div></section>';
+      '<aside class="ax-side" id="ax-side"><h2>Most popular</h2><ol class="ax-pl" id="ax-pop"></ol></aside></div>' +
+      '<section class="ax-up" id="ax-up" hidden><h2>Up next</h2><div class="ax-ug" id="ax-ug"></div></section>' +
+      '</div>';
 
-    var copy = document.getElementById("ax-copy");
-    if (copy) copy.addEventListener("click", function () {
-      var done = function () { copy.innerHTML = '<i class="fa-solid fa-check"></i>'; setTimeout(function () { copy.innerHTML = '<i class="fa-solid fa-link"></i>'; }, 1800); };
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); else done();
+    root.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-copy]"), s = e.target.closest("[data-share]");
+      if (c) {
+        var done = function () { var old = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = old; }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); else done();
+      }
+      if (s && navigator.share) navigator.share({ title: a.title, url: location.href }).catch(function () {});
     });
+
+    if (AD_SLOT) {
+      root.querySelectorAll("ins.adsbygoogle").forEach(function () {
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      });
+    }
   }
 
   async function loadExtras(a) {
     try {
-      var rel = await sb.from("articles").select("slug,title,image_url,published_at,category")
-        .eq("category", a.category).neq("slug", a.slug).order("published_at", { ascending: false }).limit(4);
-      var list = (rel && rel.data) || [];
+      var rel = await sb.from("articles").select("slug,title,image_url,category,content,published_at")
+        .neq("slug", a.slug).not("category", "in", "(sports,yoruba)").order("published_at", { ascending: false }).limit(24);
+      var all = (rel && rel.data) || [];
+      var same = all.filter(function (r) { return r.category === a.category; });
+      var list = same.concat(all.filter(function (r) { return r.category !== a.category; })).slice(0, 4);
       if (list.length) {
-        document.getElementById("ax-rg").innerHTML = list.map(function (r) {
-          return '<div class="ax-r"><a href="' + PAGE + "?slug=" + encodeURIComponent(r.slug) + '">' +
+        document.getElementById("ax-ug").innerHTML = list.map(function (r) {
+          return '<a class="ax-u" href="' + PAGE + "?slug=" + encodeURIComponent(r.slug) + '">' +
             (isHttps(r.image_url) ? '<img src="' + esc(optImg(r.image_url, 500)) + '" alt="" loading="lazy">' : '<span class="no"></span>') +
-            '<b>' + esc(r.title) + '</b><small>' + esc(timeAgo(r.published_at)) + '</small></a></div>';
+            '<span class="t">' + esc(r.title) + '</span><small>' + readMins(r.content) + ' min read</small></a>';
         }).join("");
-        document.getElementById("ax-rel").hidden = false;
+        document.getElementById("ax-up").hidden = false;
       }
     } catch (e) {}
     try {
       var pop = await sb.from("articles").select("slug,title,likes").neq("slug", a.slug)
         .not("category", "in", "(sports,yoruba)").order("published_at", { ascending: false }).limit(30);
-      var pl = ((pop && pop.data) || []).sort(function (x, y) { return (y.likes || 0) - (x.likes || 0); }).slice(0, 5);
+      var pl = ((pop && pop.data) || []).sort(function (x, y) { return (y.likes || 0) - (x.likes || 0); }).slice(0, 8);
       var ol = document.getElementById("ax-pop");
-      if (ol) ol.innerHTML = pl.map(function (p) { return '<li><a href="' + PAGE + "?slug=" + encodeURIComponent(p.slug) + '">' + esc(p.title) + '</a></li>'; }).join("");
-      if (!pl.length && ol) ol.parentNode.hidden = true;
+      if (ol) ol.innerHTML = pl.map(function (p, i) { return '<li><b>' + (i + 1) + '</b><a href="' + PAGE + "?slug=" + encodeURIComponent(p.slug) + '">' + esc(p.title) + '</a></li>'; }).join("");
+      if (!pl.length) { var sd = document.getElementById("ax-side"); if (sd) sd.hidden = true; }
     } catch (e) {}
   }
 
@@ -280,7 +318,6 @@
     var auth = await authorInfo(a.author || "Davidgistmedia");
     render(a, auth);
     loadExtras(a);
-    /* let the Site Builder restyle the story page after it is drawn */
     try { window.dispatchEvent(new Event("dgt:apply")); } catch (e) {}
   }
 
