@@ -722,6 +722,7 @@ html[data-theme="dark"] {
 
   <script src="js/live-banner.js?v=1"></script>
 
+    <script src="js/home-cnn.js?v=1"></script>
   <!-- The homepage, drawn in the same style as the Sport page -->
   <script>
     (function () {
@@ -1142,6 +1143,10 @@ html[data-theme="dark"] {
       function homePage() {
         var list = all.slice();
         if (!list.length && !live) return { top: '<div class="sp-empty">No stories have been published yet. Please check back soon.</div>', rest: "" };
+                if (isDesk() && window.DGH) { try {
+          var hp = window.DGH.page(list, { live: live, liveDesk: liveDesk, esc: escapeHtml, href: href, picture: picture, timeAgo: timeAgo, videoList: videoList, dur: dur, head: head, devBlock: devBlock, cats: CATS, sectionLink: sectionLink, label: LABEL });
+          if (hp) return hp;
+        } catch (err) { if (window.console) console.error("home-cnn", err); } }
         if (isDesk()) { try {
           var dh = cnnHero(list), dpool = dh.pool, dlatest = dpool.splice(0, 8);
           var dgroups = CATS.map(function (c) {
