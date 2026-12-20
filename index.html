@@ -11,7 +11,7 @@
     })();
   </script>
   <!-- NEW: Site Builder theme engine (colours, fonts, ticker, templates). Keep it right here. -->
-  <script src="js/site-themes.js?v=1"></script>
+  <script src="js/site-themes.js?v=5"></script>
 
   <!-- Old links such as index.html#sports now go to the Sport page -->
   <script>
@@ -722,7 +722,9 @@ html[data-theme="dark"] {
 
   <script src="js/live-banner.js?v=1"></script>
 
-    <script src="js/home-cnn.js?v=1"></script>
+  <!-- NEW: the CNN-style homepage for phones and computers (js/home-cnn.js). If this file is missing, the old layout below is used. -->
+  <script src="js/home-cnn.js?v=2"></script>
+
   <!-- The homepage, drawn in the same style as the Sport page -->
   <script>
     (function () {
@@ -1143,10 +1145,19 @@ html[data-theme="dark"] {
       function homePage() {
         var list = all.slice();
         if (!list.length && !live) return { top: '<div class="sp-empty">No stories have been published yet. Please check back soon.</div>', rest: "" };
-                if (isDesk() && window.DGH) { try {
-          var hp = window.DGH.page(list, { live: live, liveDesk: liveDesk, esc: escapeHtml, href: href, picture: picture, timeAgo: timeAgo, videoList: videoList, dur: dur, head: head, devBlock: devBlock, cats: CATS, sectionLink: sectionLink, label: LABEL });
+
+        /* NEW: the CNN-style homepage (js/home-cnn.js) for phones AND computers.
+           If that file is missing or fails, the old layout below is used instead. */
+        if (window.DGH) { try {
+          var hp = window.DGH.page(list, {
+            live: live,
+            liveDesk: function (c) { return isDesk() ? liveDesk(c) : liveMob(); },
+            esc: escapeHtml, href: href, picture: picture, timeAgo: timeAgo, videoList: videoList, dur: dur,
+            head: head, devBlock: devBlock, cats: CATS, sectionLink: sectionLink, label: LABEL
+          });
           if (hp) return hp;
         } catch (err) { if (window.console) console.error("home-cnn", err); } }
+
         if (isDesk()) { try {
           var dh = cnnHero(list), dpool = dh.pool, dlatest = dpool.splice(0, 8);
           var dgroups = CATS.map(function (c) {
