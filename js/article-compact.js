@@ -1,11 +1,12 @@
-/* David Gist Media - compact CNN look for story pages. Load it BEFORE article-view.js. */
+/* David Gist Media - compact CNN look for story pages (main, Sport and Yoruba). Load it BEFORE article-view.js. */
 (function () {
   var errs = [];
   window.addEventListener("error", function (e) { errs.push((e.message || "error") + " (" + String(e.filename || "").split("/").pop() + ":" + (e.lineno || "?") + ")"); });
   window.addEventListener("unhandledrejection", function (e) { errs.push("Promise error: " + ((e.reason && e.reason.message) || e.reason)); });
 
   var css =
-    ".ax .ax-kick b{color:var(--dg-accent);font-weight:800}" +
+    /* the section name in the label line is red on every site (the Sport yellow would be hard to read) */
+    ".ax .ax-kick b{color:var(--red);font-weight:800}" +
     ".ax .ax-title{font-size:clamp(1.5rem,5.8vw,2rem);line-height:1.2;font-weight:700}" +
     ".ax .ax-by{font-size:.85rem;margin:10px 0 14px}" +
     ".ax .ax-av{flex:0 0 24px;width:24px;height:24px}" +
