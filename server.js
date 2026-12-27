@@ -2,6 +2,7 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const canonical = require("./canonical");
 
 const app = express();
 const ROOT = __dirname;
@@ -194,11 +195,15 @@ function homeBlock(rows) {
 }
 
 app.use((req, res, next) => {
-  if (/^\/(server\.js|package(-lock)?\.json|node_modules)/i.test(req.path)) {
+  if (/^\/(server\.js|canonical\.js|package(-lock)?\.json|node_modules)/i.test(req.path)) {
     return res.status(404).end();
   }
   next();
 });
+
+// One correct canonical tag on every page, and one clean address for every page
+// (see canonical.js: /index.html -> /, /about -> /about.html, utm_ and other tracking removed, http -> https)
+app.use(canonical(ROOT));
 
 // ---------- News alerts (push notifications) ----------
 // Needs these settings in Render (Environment): VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, SUPABASE_SERVICE_KEY
@@ -497,10 +502,10 @@ app.get(["/article.html", "/article"], async (req, res) => {
         status = 404;
       }
 
-      // Sport and Yoruba stories belong to their own sections, so the link shows where they were published
+      // Sport and Yoruba stories belong to their own sections: one permanent address for each story
       if (a && (a.category === "yoruba" || a.category === "sports")) {
         const section = a.category === "yoruba" ? "/yoruba-article.html" : "/sport-article.html";
-        return res.redirect(302, section + "?slug=" + encodeURIComponent(slug));
+        return res.redirect(301, section + "?slug=" + encodeURIComponent(slug));
       }
 
       if (a) {
@@ -624,8 +629,8 @@ app.get(["/videos.html", "/videos"], async (req, res) => {
           img = origin + "/" + img.replace(/^\/+/, "");
         }
 
+        // No canonical tag here: canonical.js adds the one correct tag (the main Videos page) to every Videos address
         const tags = `
-  <link rel="canonical" href="${esc(pageUrl)}">
   <meta name="description" content="${esc(desc)}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Davidgistmedia">
@@ -672,6 +677,11 @@ function sectionArticleRoute(fileName, siteName, locale) {
 
         if (Array.isArray(rows) && !a) {
           status = 404;
+        }
+
+        // A story that belongs to another section has ONE permanent address: send this copy there
+        if (a && pageFor(a.category) !== fileName) {
+          return res.redirect(301, "/" + pageFor(a.category) + "?slug=" + encodeURIComponent(slug));
         }
 
         if (a) {
