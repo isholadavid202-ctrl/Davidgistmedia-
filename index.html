@@ -709,6 +709,13 @@ html[data-theme="dark"] {
       html body .missed .head::before{background:#fff}
     }
   </style>
+  <!-- The newsletter box in light colours instead of black -->
+  <style id="dgm-light-news">
+    html:not([data-theme="dark"]) body .dg-light-box{background:#f4f4f4 !important;color:#111 !important}
+    html:not([data-theme="dark"]) body .dg-light-box :is(h1,h2,h3,h4,p,span,small,label){color:#111 !important;background:transparent !important}
+    html:not([data-theme="dark"]) body .dg-light-box input{background:#fff !important;color:#111 !important;border:1px solid #ccc !important}
+    html:not([data-theme="dark"]) body .dg-light-box button{background:#c8102e !important;color:#fff !important;border:0 !important}
+  </style>
 </head>
 <body>
 
@@ -1269,6 +1276,12 @@ html[data-theme="dark"] {
 
       /* ---------- Phone extras: Shorts, photo gallery, story card ---------- */
       var shorts = [], explain = null, extrasAsked = false;
+      /* which blocks are on (set in Admin, "Phone homepage blocks") */
+      var blocks = { shorts: true, gallery: true, story: true, analysis: true, tall: true, plain: true, missed: false };
+      function useBlocks(text) {
+        try { var c = JSON.parse(text || "{}"); Object.keys(blocks).forEach(function (k) { if (typeof c[k] === "boolean") blocks[k] = c[k]; }); } catch (e) {}
+      }
+      try { useBlocks(localStorage.getItem("dg_home_blocks")); } catch (e) {}
       var GAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M5 6h14"/><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 19l4-5 3 3 2-2 3 4"/></svg>';
       function shortsBlock() {
         if (!shorts.length) return "";
@@ -1336,6 +1349,8 @@ html[data-theme="dark"] {
       async function loadExtras() {
         if (!sb || extrasAsked) return;
         extrasAsked = true;
+        var saved = await setting("home_blocks");
+        if (saved) { useBlocks(saved); try { localStorage.setItem("dg_home_blocks", saved); } catch (e) {} }
         try {
           var v = await sb.from("videos").select("id,title,video_url,thumbnail_url").eq("kind", "short").eq("published", true).order("created_at", { ascending: false }).limit(10);
           shorts = (v.data || []).filter(function (x) { return isHttps(x.video_url); });
@@ -1387,17 +1402,17 @@ html[data-theme="dark"] {
           return out;
         }
         function drop(a) { pool = pool.filter(function (x) { return x.id !== a.id; }); }
-        if (explain) drop(explain.a);
-        var gal = pool.filter(function (a) { return leadPictures(a).length > 1; })[0];
+        if (explain && blocks.story) drop(explain.a);
+        var gal = blocks.gallery && pool.filter(function (a) { return leadPictures(a).length > 1; })[0];
         if (gal) drop(gal);
-        var extra = [shortsBlock(), galleryBlock(gal), storyCard(explain)];
+        var extra = [blocks.shorts ? shortsBlock() : "", galleryBlock(gal), blocks.story ? storyCard(explain) : ""];
         /* stories you label Analysis or Interactive are kept for the end of the page */
         function labelled(name) {
           var a = pool.filter(function (x) { return String(x.label || "").trim().toLowerCase() === name; })[0];
           if (a) drop(a);
           return a;
         }
-        var endA = labelled("analysis"), endT = labelled("interactive");
+        var endA = blocks.analysis && labelled("analysis"), endT = blocks.tall && labelled("interactive");
         var top = lead0 ? pack(lead0, related(lead0, 1)) : liveMob();
         top += devBlock(list);
         top += adBlock();
@@ -1422,19 +1437,19 @@ html[data-theme="dark"] {
           return '<a class="cnp-main" ' + href(a) + '>' + (label ? '<span class="kick">' + escapeHtml(label) + '</span>' : '') +
             '<h2 class="cnp-h">' + escapeHtml(a.title) + '</h2><span class="cnp-img">' + picture(a, 900) + '</span></a>';
         }
-        endA = endA || next();
+        endA = blocks.analysis && (endA || next());
         if (endA) rest += '<section class="cnp end">' + simple(endA, hasLabel(endA) ? kickerOf(endA) : "") + '</section>';
-        endT = endT || pool.filter(function (a) { return a.image_url; })[0];
+        endT = blocks.tall && (endT || pool.filter(function (a) { return a.image_url; })[0]);
         if (endT) {
           drop(endT);
           rest += '<section class="cnp end"><a class="tall" ' + href(endT) + '>' + picture(endT, 900) + '<span class="tall-t">' +
-            (hasLabel(endT) ? '<i>' + escapeHtml(kickerOf(endT)) + '</i>' : '') + '<b>' + escapeHtml(endT.title) + '</b>' +
+            '<i>' + escapeHtml(kickerOf(endT)) + '</i><b>' + escapeHtml(endT.title) + '</b>' +
             (endT.excerpt ? '<span>' + escapeHtml(endT.excerpt) + '</span>' : '') + '</span></a></section>';
         }
-        var plain = next();
+        var plain = blocks.plain && next();
         if (plain) rest += '<section class="cnp end">' + simple(plain, "") + '</section>';
         /* the most liked story that has not appeared higher up */
-        var missed = pool.slice().sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); })[0];
+        var missed = blocks.missed && pool.slice().sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); })[0];
         if (missed) rest += '<section class="cnp end missed">' + head("In case you missed it") + simple(missed, "") + '</section>';
         return { top: top, rest: rest };
       }
@@ -1621,7 +1636,7 @@ html[data-theme="dark"] {
         wireLead($("hero-section"));
         wireLive($("hero-section"));
         wireExtras($("hero-section"));
-        document.body.classList.toggle("has-shorts", shorts.length > 0);
+        document.body.classList.toggle("has-shorts", blocks.shorts && shorts.length > 0);
         fillDur($("hero-section")); fillDur($("dg-rest")); fireAds($("hero-section")); fireAds($("dg-rest"));
         document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
         document.body.classList.toggle("cn-home", key === "home" && !q && !isGames);
@@ -1844,5 +1859,22 @@ html[data-theme="dark"] {
   <script src="mini-player.js"></script>
   <script src="media-tiles.js"></script>
   <script src="js/notifications.js?v=1"></script>
+  <script>
+    /* finds the "Never Miss a Story" box (drawn by another script) and marks it to be light */
+    (function () {
+      function mark() {
+        var h = [].slice.call(document.querySelectorAll("h1,h2,h3,h4")).filter(function (x) { return /never miss a story/i.test(x.textContent); })[0];
+        if (!h) return false;
+        for (var el = h.parentElement; el && el !== document.body; el = el.parentElement) {
+          var c = getComputedStyle(el), m = c.backgroundColor.match(/[\d.]+/g);
+          var dark = m && (m.length < 4 || +m[3] > 0) && +m[0] + +m[1] + +m[2] < 150;
+          if (dark || /gradient/.test(c.backgroundImage)) { el.classList.add("dg-light-box"); return true; }
+        }
+        return false;
+      }
+      var tries = 0;
+      (function loop() { if (!mark() && ++tries < 40) setTimeout(loop, 500); })();
+    })();
+  </script>
 </body>
 </html>
