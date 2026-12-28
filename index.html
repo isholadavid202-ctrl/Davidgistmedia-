@@ -581,164 +581,6 @@ html[data-theme="dark"] {
     .gm .grow .gbtn{margin:0}
     .gm .gnote{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
   </style>
-  <!-- Clean newsroom layout: calmer headline weights and a clear order on the homepage -->
-  <style id="dgm-clean">
-    /* only the main story is bold; everything else is medium */
-    html body .topstory .bt, html body .lead h2, html body .cn-headline h1, html body .sp-page{font-weight:700;line-height:1.22;letter-spacing:-.005em}
-    html body .rw .rwt, html body .tl .tlt, html body .dev-t, html body .swt b, html body .big .bt, html body .big.plain .bt,
-    html body .item .t, html body .pic .t, html body .mr a, html body .cn-img .t{font-weight:500;line-height:1.35;letter-spacing:0}
-    html body .head h2, html body .cat-head h2{font-weight:700}
-
-    @media (max-width:899px){
-      html body .topstory{padding-bottom:18px;border-bottom:1px solid var(--line)}
-      html body .topstory .kick{font-size:.72rem;margin-bottom:6px}
-      html body .topstory .bt{font-size:clamp(1.4rem,6vw,1.75rem)}
-      html body .topstory .bx{font-size:1rem;margin-top:8px}
-      html body .topstory .bph{margin-top:12px}
-
-      /* story rows: words on the left, small picture on the right */
-      html body .rw{flex-direction:row-reverse;gap:14px;padding:14px 0;align-items:flex-start}
-      html body .rw .rwi{flex:0 0 32%}
-      html body .rw .rwi img, html body .rw .rwi .noimg{aspect-ratio:4/3;border-radius:4px}
-      html body .rw .rwt{font-size:1.02rem}
-      html body .rw .kick{font-size:.68rem}
-      html body .bm{font-size:.78rem;margin-top:6px;gap:8px}
-      html body .hero{gap:0}
-      html body .hero-side{margin-top:0}
-      html body .hero-side .rw:first-child{border-top:0}
-
-      html body .big{padding:4px 0 14px;border-top:0}
-      html body .big .bt{font-size:1.2rem}
-      html body .big .bph{margin-top:10px}
-      html body .sec, html body .cols{margin-top:20px;border-top-width:6px;padding-top:16px}
-      html body .swc{flex-basis:min(62%,240px)}
-      html body .swt b{font-size:.98rem}
-    }
-  </style>
-  <!-- Phone homepage in the CNN arrangement: headline, serif summary, wide picture, text links -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Noto+Serif:wght@400&display=swap">
-  <style id="dgm-cnp">
-    @media (max-width:899px){
-      html body.cn-home main{padding:0 16px 8px}
-
-      html body .cnp{padding:20px 0 4px}
-      html body .cnp + .cnp, html body .cnsec, html body .dev{margin:0 -16px;padding-left:16px;padding-right:16px;border-top:8px solid var(--card)}
-      html body .cnsec .cnp{margin:0;padding:12px 0 4px;border:0}
-      html body .cnsec{padding-top:18px}
-      html body .cnp .kick{margin:0 0 6px}
-      html body .cnp-main{display:block}
-      html body .cnp-h{display:block;font-family:Arimo,Arial,sans-serif;font-size:1.3rem;font-weight:600;line-height:1.27}
-      html body .cnp-x{display:block;margin-top:10px;font-family:'Noto Serif',Georgia,serif;font-size:.9rem;line-height:1.42;color:var(--ink);opacity:.85}
-      html body .cnp-img{display:block;position:relative;margin-top:16px}
-      html body .cnp-img img, html body .cnp-img .noimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--card)}
-      html body .cnp .tl{padding:16px 0 12px;margin-top:0}
-      html body .cnp-main + .tl{margin-top:16px}
-      html body .cnp .tl .kick{display:none}
-      html body .cnp .tl .tlt, html body .dev-t{font-family:Arimo,Arial,sans-serif;font-size:.92rem;font-weight:500;line-height:1.4}
-      html body .dev{margin-top:0;padding-top:20px}
-      html body .dev-time{flex-basis:28%;font-size:.78rem}
-      html body .cnsec + .cnsec{margin-top:0}
-    }
-  </style>
-  <!-- Phone: Shorts row, photo gallery block, story card, and section rows -->
-  <style id="dgm-extra-blocks">
-    @media (max-width:899px){
-      html body.cn-home.has-shorts #video-home{display:none}
-      html body .cnsec .rw{flex-direction:row;padding:14px 0;gap:12px}
-      html body .cnsec .rw:first-of-type{border-top:0;padding-top:0}
-      html body .cnsec .rw .rwi{flex:0 0 29%}
-      html body .cnsec .rw .rwi img, html body .cnsec .rw .rwi .noimg{aspect-ratio:1/1}
-      html body .cnsec .rw .rwt{font-family:Arimo,Arial,sans-serif;font-weight:400;font-size:1rem}
-      html body .cnsec .rw .bm, html body .cnsec .rw .kick{display:none}
-      html body .cnsec .head h2{font-family:Arimo,Arial,sans-serif;font-size:.95rem}
-      html body .cnsec .head::before{background:var(--ink)}
-
-      html body .sh-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-16px;padding:0 16px 8px 0}
-      html body .sh-row::-webkit-scrollbar{display:none}
-      html body .sh{position:relative;flex:0 0 68%;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#222;scroll-snap-align:start;color:#fff}
-      html body .sh > img, html body .sh > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-      html body .sh button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;color:#fff;cursor:pointer;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0) 45%);font:700 1rem/1.3 Arimo,Arial,sans-serif}
-      html body .sh .vt{color:#fff;margin-top:8px;font-size:.82rem;background:rgba(0,0,0,.45);border-radius:999px;padding:4px 10px}
-      html body .sh .vt svg{width:16px;height:16px}
-
-      html body .gal-tag{display:flex;align-items:center;gap:6px;margin-top:8px;font:700 .85rem Arimo,Arial,sans-serif}
-      html body .gal-tag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
-      html body .cnp-img .gal-tag{position:absolute;left:8px;bottom:8px;margin:0;color:#fff;background:rgba(0,0,0,.65);padding:8px 12px;border-radius:4px}
-      html body .gal{padding-bottom:20px}
-
-      html body .stc{position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:#3a2228;color:#fff;margin-bottom:16px}
-      html body .stc-s{position:absolute;inset:0;display:none;background:center/cover no-repeat}
-      html body .stc-s.on{display:block}
-      html body .stc-s::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.45) 60%,rgba(0,0,0,.35))}
-      html body .stc-s p{position:absolute;z-index:1;left:24px;right:20px;top:26%;margin:0;padding-left:14px;border-left:4px solid #fff;font:700 1.2rem/1.35 Arimo,Arial,sans-serif}
-      html body .stc-bars{position:absolute;z-index:2;left:12px;right:12px;top:12px;display:flex;gap:4px}
-      html body .stc-bars i{flex:1;height:3px;background:rgba(255,255,255,.35);overflow:hidden}
-      html body .stc-bars b{display:block;height:100%;width:0;background:#fff}
-      html body .stc-bars i.done b{width:100%}
-      html body .stc-bars i.on b{animation:stcbar 6s linear forwards}
-      html body .stc.paused .stc-bars b{animation-play-state:paused}
-      @keyframes stcbar{to{width:100%}}
-      html body .stc-pause{position:absolute;z-index:3;right:12px;top:24px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.3rem;cursor:pointer}
-      html body .stc-tap{position:absolute;z-index:1;inset:0;width:100%;border:0;background:none;cursor:pointer}
-      html body .stc-foot{position:absolute;z-index:2;left:24px;right:20px;bottom:24px}
-      html body .stc-foot h2{font:700 1.25rem/1.3 Arimo,Arial,sans-serif;margin-bottom:16px}
-      html body .stc-foot a{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:8px 14px;font:700 .85rem Arimo,Arial,sans-serif}
-    }
-  </style>
-  <!-- Phone: the closing blocks at the bottom of the homepage -->
-  <style id="dgm-end-blocks">
-    @media (max-width:899px){
-      html body .cnp.end{margin:0 -16px;padding:22px 16px 20px;border-top:8px solid var(--card)}
-      html body .cnp.end .kick{font-family:Arimo,Arial,sans-serif;font-size:.9rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);background:none;padding:0}
-      html body .tall{display:block;position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:#222;color:#fff}
-      html body .tall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-      html body .tall::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.45) 30%,rgba(0,0,0,0) 55%)}
-      html body .tall-t{position:absolute;z-index:1;left:20px;right:20px;bottom:22px}
-      html body .tall-t i{display:inline-block;font:700 .85rem Arimo,Arial,sans-serif;background:#fff;color:#111;border-radius:999px;padding:5px 9px;margin-bottom:12px}
-      html body .tall-t b{display:block;font:700 1.15rem/1.3 Arimo,Arial,sans-serif}
-      html body .tall-t span{display:block;margin-top:8px;font:400 .9rem/1.4 'Noto Serif',Georgia,serif}
-      html body .cnp.missed{background:#0c0c0c;color:#fff;border-top:0;padding-top:30px;margin-bottom:-8px}
-      html body .missed .head h2{font-family:Arimo,Arial,sans-serif;font-size:.95rem;color:#fff}
-      html body .missed .head::before{background:#fff}
-    }
-  </style>
-  <!-- Phone: red story tag, "Across our coverage" and "Catch up" blocks -->
-  <style id="dgm-across">
-    @media (max-width:899px){
-      html body .cnp:not(.end) .cnp-main .kick{display:block;background:none;padding:0;color:var(--red);font:700 .9rem Arimo,Arial,sans-serif;text-transform:none;letter-spacing:0}
-      html body .dev + .cnp, html body .dev + .adb + .cnp{margin:0 -16px;padding-left:16px;padding-right:16px;border-top:8px solid var(--card)}
-      html body .ac{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
-      html body .ac:first-of-type{border-top:0;padding-top:0}
-      html body .ac-i{flex:0 0 29%}
-      html body .ac-i img, html body .ac-i .noimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:var(--card)}
-      html body .ac-b{flex:1;min-width:0;font:400 1rem/1.35 Arimo,Arial,sans-serif}
-      html body .ac-b i{display:block;font-style:normal;font-weight:700;font-size:.82rem;margin-bottom:3px}
-    }
-  </style>
-  <!-- Phone: bigger writing. To change a size, edit the numbers here (bigger number = bigger writing). -->
-  <style id="dgm-bigger">
-    @media (max-width:899px){
-      html body .cnp-h{font-size:1.5rem}
-      html body .cnp-x{font-size:1.08rem;line-height:1.5}
-      html body .cnp .tl .tlt, html body .dev-t{font-size:1.12rem}
-      html body .cnsec .rw .rwt, html body .ac-b{font-size:1.15rem}
-      html body .ac-b i{font-size:.95rem}
-      html body .dev-time{font-size:.9rem}
-      /* category names: section titles, names above headlines, "More ..." links and the menu */
-      html body .cnsec .head h2, html body .dev .head h2, html body .missed .head h2{font-size:1.35rem}
-      html body .ac .ac-b i{font-size:1.1rem}
-      html body .cnsec .head a{font-size:1rem}
-      html body .sp-drawer a.dr-l{font-size:1.25rem}
-      html body .sp-drawer .dr-small a.dr-l{font-size:1.05rem}
-      html body .cnp:not(.end) .cnp-main .kick, html body .cnp.end .kick{font-size:1.02rem}
-      html body .cnsec .head h2, html body .missed .head h2, html body .dev .head h2{font-size:1.12rem}
-      html body .sh button{font-size:1.15rem}
-      html body .stc-s p, html body .stc-foot h2{font-size:1.4rem}
-      html body .tall-t b{font-size:1.4rem}
-      html body .tall-t span{font-size:1.05rem}
-      html body .tall-t i, html body .gal-tag, html body .stc-foot a, html body .cnp .vt, html body .ac .vt, html body .cnsec .rw .vt{font-size:1rem}
-    }
-  </style>
 </head>
 <body>
 
@@ -1297,98 +1139,6 @@ html[data-theme="dark"] {
         if (cnnMq.addEventListener) cnnMq.addEventListener("change", cnnRedraw); else if (cnnMq.addListener) cnnMq.addListener(cnnRedraw);
       }
 
-      /* ---------- Phone extras: Shorts, photo gallery, story card ---------- */
-      var shorts = [], explain = null, extrasAsked = false;
-      /* which blocks are on (set in Admin, "Phone homepage blocks") */
-      var blocks = { shorts: true, gallery: true, story: true, analysis: true, tall: true, plain: true, across: true, catchup: true, missed: false };
-      function useBlocks(text) {
-        try { var c = JSON.parse(text || "{}"); Object.keys(blocks).forEach(function (k) { if (typeof c[k] === "boolean") blocks[k] = c[k]; }); } catch (e) {}
-      }
-      try { useBlocks(localStorage.getItem("dg_home_blocks")); } catch (e) {}
-      var GAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M5 6h14"/><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 19l4-5 3 3 2-2 3 4"/></svg>';
-      function shortsBlock() {
-        if (!shorts.length) return "";
-        return '<section class="cnsec">' + head("DGM Shorts", "videos.html", "More &rsaquo;") + '<div class="sh-row">' + shorts.map(function (v) {
-          var src = escapeHtml(v.video_url);
-          return '<div class="sh">' + (v.thumbnail_url ? '<img src="' + escapeHtml(v.thumbnail_url) + '" alt="" loading="lazy">' : '<video preload="metadata" muted playsinline src="' + src + '#t=0.1"></video>') +
-            '<button type="button" data-src="' + src + '">' + escapeHtml(v.title) + '<span class="vt" data-src="' + src + '">' + PLAYI + '<em></em></span></button></div>';
-        }).join("") + '</div></section>';
-      }
-      function galleryBlock(a) {
-        if (!a) return "";
-        return '<section class="cnp gal"><a class="cnp-main" ' + href(a) + '><h2 class="cnp-h">' + escapeHtml(a.title) + '</h2>' +
-          '<span class="gal-tag">' + GAL + 'Gallery</span><span class="cnp-img">' + picture(a, 900) + '<span class="gal-tag">' + GAL + 'Gallery</span></span></a></section>';
-      }
-      /* one slide = the first sentence of one paragraph of the story */
-      function points(text) {
-        return String(text || "").split(/\n\s*\n/).map(function (p) {
-          p = p.replace(/\s+/g, " ").trim();
-          var m = p.match(/^.{30,}?[.!?](?=\s|$)/), line = m ? m[0] : p;
-          return line.length > 170 ? line.slice(0, 167).replace(/\s+\S*$/, "") + "\u2026" : line;
-        }).filter(function (l) { return l.length > 20; }).slice(0, 8);
-      }
-      function storyCard(e) {
-        if (!e) return "";
-        var pics = leadPictures(e.a);
-        return '<section class="cnp"><div class="stc"><div class="stc-bars">' + e.lines.map(function () { return '<i><b></b></i>'; }).join("") + '</div>' +
-          e.lines.map(function (l, i) {
-            var u = pics.length ? getOptimizedImage(pics[i % pics.length], 900) : "";
-            return '<div class="stc-s"' + (u ? ' style="background-image:url(\'' + escapeHtml(u) + '\')"' : '') + '><p>' + escapeHtml(l) + '</p></div>';
-          }).join("") +
-          '<button type="button" class="stc-tap" aria-label="Next point"></button><button type="button" class="stc-pause" aria-label="Pause">&#10074;&#10074;</button>' +
-          '<div class="stc-foot"><h2>' + escapeHtml(e.a.title) + '</h2><a ' + href(e.a) + '>Read more</a></div></div></section>';
-      }
-      function wireExtras(root) {
-        root.querySelectorAll(".sh button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            root.querySelectorAll(".sh > video[controls]").forEach(function (v) { v.pause(); });
-            var v = document.createElement("video");
-            v.src = b.getAttribute("data-src"); v.controls = true; v.playsInline = true;
-            b.parentNode.appendChild(v);
-            b.remove();
-            var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-          });
-        });
-        var card = root.querySelector(".stc");
-        if (!card) return;
-        var slides = card.querySelectorAll(".stc-s"), bars = card.querySelectorAll(".stc-bars i"), at = 0;
-        function go(n) {
-          at = (n + slides.length) % slides.length;
-          slides.forEach(function (x, i) { x.classList.toggle("on", i === at); });
-          bars.forEach(function (x, i) { x.classList.remove("on"); x.classList.toggle("done", i < at); });
-          void card.offsetWidth; /* restarts the bar */
-          bars[at].classList.add("on");
-        }
-        card.addEventListener("animationend", function () { go(at + 1); });
-        card.querySelector(".stc-tap").addEventListener("click", function () { go(at + 1); });
-        var pause = card.querySelector(".stc-pause");
-        pause.addEventListener("click", function () {
-          var off = card.classList.toggle("paused");
-          pause.innerHTML = off ? "&#9654;" : "&#10074;&#10074;";
-          pause.setAttribute("aria-label", off ? "Play" : "Pause");
-        });
-        go(0);
-      }
-      async function loadExtras() {
-        if (!sb || extrasAsked) return;
-        extrasAsked = true;
-        var saved = await setting("home_blocks");
-        if (saved) { useBlocks(saved); try { localStorage.setItem("dg_home_blocks", saved); } catch (e) {} }
-        try {
-          var v = await sb.from("videos").select("id,title,video_url,thumbnail_url").eq("kind", "short").eq("published", true).order("created_at", { ascending: false }).limit(10);
-          shorts = (v.data || []).filter(function (x) { return isHttps(x.video_url); });
-        } catch (e) {}
-        try {
-          var a = all.filter(function (x) { return /^explainer$/i.test(String(x.label || "").trim()); })[0];
-          if (a) {
-            var r = await sb.from("articles").select("content").eq("slug", a.slug).maybeSingle();
-            var lines = points(r.data && r.data.content);
-            if (lines.length > 1) explain = { a: a, lines: lines };
-          }
-        } catch (e) {}
-        show();
-      }
-
       /* ---------- Pages ---------- */
       function homePage() {
         var list = all.slice();
@@ -1404,98 +1154,55 @@ html[data-theme="dark"] {
           }).filter(function (g) { return g.items.length; });
           return { top: dh.html + devBlock(list) + cnnCols(dlatest, list, "Latest news", "Most liked"), rest: cnnRows(dgroups) };
         } catch (err) { if (window.console) console.error("desktop layout", err); } }
-        /* Phone: CNN-style blocks. One main story (headline, summary, picture), then related text links. */
         var lead0 = live ? null : (list.find(function (a) { return a.featured; }) || list[0]);
         var pool = lead0 ? list.filter(function (a) { return a.id !== lead0.id; }) : list.slice();
-        function pack(a, links) {
-          return '<section class="cnp"><a class="cnp-main" ' + href(a) + '>' +
-            (hasLabel(a) ? '<span class="kick">' + escapeHtml(kickerOf(a)) + '</span>' : '') +
-            '<h2 class="cnp-h">' + escapeHtml(a.title) + '</h2>' +
-            (a.excerpt ? '<span class="cnp-x">' + escapeHtml(a.excerpt) + '</span>' : '') +
-            '<span class="cnp-img">' + picture(a, 900) +
-            (videoList(a).length ? '<span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' : '') +
-            '</span></a>' + links.map(tl).join("") + '</section>';
-        }
-        /* "Across our coverage": four stories, each from a different section where possible */
-        function acrossBlock() {
-          var picks = [], seen = {};
-          pool.forEach(function (a) { if (picks.length < 4 && !seen[a.category]) { seen[a.category] = 1; picks.push(a); } });
-          if (picks.length < 2) return "";
-          pool = pool.filter(function (a) { return picks.indexOf(a) < 0; });
-          return '<section class="cnsec">' + head("Across our coverage") + picks.map(function (a) {
-            return '<a class="ac" ' + href(a) + '><span class="ac-i">' + picture(a, 400) + '</span><span class="ac-b"><i>' +
-              escapeHtml(LABEL[a.category] || "News") + '</i>' + escapeHtml(a.title) + dur(a) + '</span></a>';
-          }).join("") + '</section>';
-        }
-        /* "Catch up": the newest story with a video that is not already higher up */
-        function catchBlock() {
-          var a = pool.filter(function (x) { return videoList(x).length; })[0];
-          if (!a) return "";
-          pool = pool.filter(function (x) { return x !== a; });
-          return '<section class="cnp end"><a class="cnp-main" ' + href(a) + '><h2 class="cnp-h">' + escapeHtml(a.title) + '</h2>' +
-            '<span class="cnp-img">' + picture(a, 900) + '<span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span></a></section>';
-        }
-        /* related links come from the same section as the main story, when there are any */
-        function related(a, n) {
-          var out = [];
-          for (var i = 0; i < pool.length && out.length < n; i++) {
-            if (pool[i].category === a.category) out.push(pool.splice(i--, 1)[0]);
-          }
-          return out;
-        }
-        function drop(a) { pool = pool.filter(function (x) { return x.id !== a.id; }); }
-        if (explain && blocks.story) drop(explain.a);
-        var gal = blocks.gallery && pool.filter(function (a) { return leadPictures(a).length > 1; })[0];
-        if (gal) drop(gal);
-        var extra = [blocks.shorts ? shortsBlock() : "", galleryBlock(gal), blocks.story ? storyCard(explain) : ""];
-        /* stories you label Analysis or Interactive are kept for the end of the page */
-        function labelled(name) {
-          var a = pool.filter(function (x) { return String(x.label || "").trim().toLowerCase() === name; })[0];
-          if (a) drop(a);
-          return a;
-        }
-        var endA = blocks.analysis && labelled("analysis"), endT = blocks.tall && labelled("interactive");
-        var leadLinks = lead0 ? related(lead0, 3) : [];
-        while (lead0 && leadLinks.length < 3 && pool.length) leadLinks.push(pool.shift());
-        var top = lead0 ? pack(lead0, leadLinks) : liveMob();
+        function take(n) { return pool.splice(0, n); }
+        var side = take(2), links = take(4), swipe = take(6), more = take(5), latest = take(8);
+
+        var liked = list.filter(function (a) { return (a.likes || 0) > 0; })
+          .sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 5);
+        if (!liked.length) liked = list.slice(0, 5);
+
+        /* two "packages": a main story with its summary and picture, then plain links under it */
+        var pk1 = (side[0] ? big(side[0]) : "") + [links[0], links[1]].filter(Boolean).map(tl).join("");
+        var pk2 = (side[1] ? big(side[1]) : "") + [links[2], links[3]].filter(Boolean).map(tl).join("");
+        /* FIXED: a story with one picture (even with a video) opens like CNN: label, headline, grey summary, picture + play button.
+           Only a story with many pictures keeps the slideshow card. */
+        var useTop = lead0 && leadPictures(lead0).length < 2;
+        var leadHtml = lead0 ? (useTop ? topStory(lead0) : lead(lead0)) : liveMob();
+        var top = '<div class="hero"><div>' + leadHtml + '</div><div class="hero-side"><div class="pkg">' + pk1 + '</div><div class="pkg">' + pk2 + '</div></div></div>';
         top += devBlock(list);
+        if (swipe.length > 1) top += '<section class="sec swp">' + head("Top stories") + '<div class="swrow">' + swipe.map(swc).join("") + '</div></section>';
         top += adBlock();
-        for (var n = 0; n < 4; n++) {
-          if (pool.length) { var m = pool.shift(); top += pack(m, related(m, 2)); }
-          if (n === 2) top += (blocks.across ? acrossBlock() : "") + (blocks.catchup ? catchBlock() : "");
-          top += extra[n] || "";
-        }
+        if (more.length) top += '<section class="sec">' + head("More top stories") + big(more[0], true) + more.slice(1).map(rw).join("") + '</section>';
+        top += '<div class="cols"><div>' + head("Latest news") +
+          (latest.length ? latest.map(rw).join("") : '<div class="sp-empty" style="padding:20px 0;text-align:left">More stories are on the way.</div>') +
+          '</div></div>';
+        top += adBlock();
 
-        var rest = "";
-        var vids = list.filter(function (a) { return videoList(a).length; }).slice(0, 8);
-        if (vids.length > 1) rest += '<section class="cnsec">' + head("Watch") + '<div class="swrow">' + vids.map(swc).join("") + '</div></section>';
+        /* each category the way CNN does it: a big headline + picture, a grey band, then the section title with picture rows.
+           Swipe-left rows are placed between the categories. */
+        function swipeSec(title, arr) { return '<section class="sec swp">' + head(title) + '<div class="swrow">' + arr.map(swc).join("") + '</div></section>'; }
+        var groups = [], used = {};
         CATS.forEach(function (c) {
-          var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 3);
-          if (!items.length) return;
-          rest += '<section class="cnsec">' + head(c[1], sectionLink(c[0]), "More " + escapeHtml(c[1]) + " &rsaquo;") + items.map(rw).join("") + '</section>';
-          items.forEach(drop);
+          var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 5);
+          if (items.length < 2) return;
+          items.forEach(function (a) { used[a.id] = 1; });
+          groups.push({ c: c, items: items });
         });
-
-        /* The end of the page: Analysis, tall picture card, headline and picture, In case you missed it */
-        function next() { return pool.shift(); }
-        function simple(a, label) {
-          return '<a class="cnp-main" ' + href(a) + '>' + (label ? '<span class="kick">' + escapeHtml(label) + '</span>' : '') +
-            '<h2 class="cnp-h">' + escapeHtml(a.title) + '</h2><span class="cnp-img">' + picture(a, 900) + '</span></a>';
-        }
-        endA = blocks.analysis && (endA || next());
-        if (endA) rest += '<section class="cnp end">' + simple(endA, hasLabel(endA) ? kickerOf(endA) : "") + '</section>';
-        endT = blocks.tall && (endT || pool.filter(function (a) { return a.image_url; })[0]);
-        if (endT) {
-          drop(endT);
-          rest += '<section class="cnp end"><a class="tall" ' + href(endT) + '>' + picture(endT, 900) + '<span class="tall-t">' +
-            '<i>' + escapeHtml(kickerOf(endT)) + '</i><b>' + escapeHtml(endT.title) + '</b>' +
-            (endT.excerpt ? '<span>' + escapeHtml(endT.excerpt) + '</span>' : '') + '</span></a></section>';
-        }
-        var plain = blocks.plain && next();
-        if (plain) rest += '<section class="cnp end">' + simple(plain, "") + '</section>';
-        /* the most liked story that has not appeared higher up */
-        var missed = blocks.missed && pool.slice().sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); })[0];
-        if (missed) rest += '<section class="cnp end missed">' + head("In case you missed it") + simple(missed, "") + '</section>';
+        var likedAll = list.filter(function (a) { return (a.likes || 0) > 0; }).sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 8);
+        var gens = [
+          function () { return likedAll.length > 1 ? swipeSec("Most liked", likedAll) : ""; },
+          function () { var v = list.filter(function (a) { return videoList(a).length; }).slice(0, 8); return v.length > 1 ? swipeSec("Watch", v) : ""; },
+          function () { var m = pool.filter(function (a) { return !used[a.id]; }).slice(0, 8); return m.length > 1 ? swipeSec("More stories", m) : ""; }
+        ];
+        var rest = "", g = 0;
+        groups.forEach(function (gr, i) {
+          rest += '<section class="sec">' + bigp(gr.items[0]) + '</section>' +
+            '<section class="sec catrows">' + head(gr.c[1], sectionLink(gr.c[0]), "More " + escapeHtml(gr.c[1]) + " &rsaquo;") + gr.items.slice(1).map(rw).join("") + '</section>';
+          if ((i + 1) % 2 === 0 && g < gens.length) rest += gens[g++]();
+        });
+        while (g < gens.length) rest += gens[g++]();
         return { top: top, rest: rest };
       }
 
@@ -1680,11 +1387,8 @@ html[data-theme="dark"] {
         }
         wireLead($("hero-section"));
         wireLive($("hero-section"));
-        wireExtras($("hero-section"));
-        document.body.classList.toggle("has-shorts", blocks.shorts && shorts.length > 0);
         fillDur($("hero-section")); fillDur($("dg-rest")); fireAds($("hero-section")); fireAds($("dg-rest"));
         document.body.classList.toggle("dg-live-hero", !!live && key === "home" && !q);
-        document.body.classList.toggle("cn-home", key === "home" && !q && !isGames);
         document.title = (isGames && !q ? "Games | David Gist Media" : (key === "home" || q ? "David Gist Media | Home" : LABEL[key] + " | David Gist Media"));
         [].slice.call(document.querySelectorAll(".kick")).forEach(function (k) {
           var kt = k.textContent || "";
@@ -1842,7 +1546,6 @@ html[data-theme="dark"] {
         await loadBadges();
         writeCache(all);
         show();
-        loadExtras();
       }
       var startQuery = new URLSearchParams(location.search).get("q");
       if (startQuery) { query = startQuery; $("search-input").value = startQuery; $("search-bar").hidden = false; }
