@@ -64,13 +64,13 @@ module.exports = function canonical(ROOT, opts) {
     // files, scripts, the API and similar are not pages
     if (/^\/(api|js|css|\.well-known)(\/|$)/i.test(pathname)) return next();
     if (pathname.indexOf("..") > -1) return next();
-    const last = pathname.split("/").pop();
-    const hasExt = last.indexOf(".") > -1;
-    if (hasExt && !/\.html$/i.test(last)) return next();
 
     // ----- find the one clean address of this page -----
     let target = pathname;
-    if (target.length > 1) target = target.replace(/\/+$/, "") || "/";
+    if (target.length > 1) target = target.replace(/\/+$/, "") || "/";   // no slash at the end
+    const last = target.split("/").pop();
+    const hasExt = last.indexOf(".") > -1;
+    if (hasExt && !/\.html$/i.test(last)) return next();                  // pictures, scripts, xml, txt ... are not pages
     if (target !== "/" && !hasExt) {
       if (fs.existsSync(path.join(ROOT, target + ".html"))) target = target + ".html";
       else return next();
@@ -85,7 +85,8 @@ module.exports = function canonical(ROOT, opts) {
     const qs = keepParams.toString();
 
     // ----- one permanent redirect to the clean address -----
-    const proto = String(req.get("x-forwarded-proto") || req.protocol || "").split(",")[0].trim();
+    // only redirect when the host (Render) says the visitor really came in over plain http
+    const proto = String(req.get("x-forwarded-proto") || "").split(",")[0].trim().toLowerCase();
     if (target !== pathname || dropped || proto === "http") {
       const loc = encodeURI(target) + (qs ? "?" + qs : "");
       return res.redirect(301, proto === "http" ? "https://" + req.get("host") + loc : loc);
