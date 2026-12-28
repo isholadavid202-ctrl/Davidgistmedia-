@@ -113,6 +113,26 @@
       #theme-toggle-btn{order:3}
     }
   </style>
+  <!-- CNN-style story page -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Noto+Serif:wght@400;700&display=swap">
+  <style id="dgm-cnn-article">
+    html body h1.ax-title, html body .ax :is(.ax-h,.ax-unt,.ax-pl a,.comments-section h3){font-family:Arimo,Arial,sans-serif}
+    html body h1.ax-title{font-weight:700;line-height:1.2;letter-spacing:0}
+    html body .ax .ax-titlewrap{border:0;padding-left:0;padding-bottom:0}
+    html body .ax .ax-titlewrap::before{display:none}
+    html body .ax .ax-text p{font-family:'Noto Serif',Georgia,serif;line-height:1.6}
+    html body .ax .ax-kick{font-family:Arimo,Arial,sans-serif;color:var(--ink);font-size:.9rem;text-transform:none;letter-spacing:0}
+    @media (max-width:899px){
+      html body .sp-util{display:none}
+      html body .sp-top{position:sticky;top:0;z-index:60;background:var(--bg);color:var(--ink)}
+      html body .sp-top .in{margin:0 16px;padding:8px 0;border-bottom:2px solid #404040;gap:8px}
+      html body #menu-btn, html body #theme-toggle-btn{border:0;color:var(--ink)}
+      html body .sp-brand{margin:0;font:700 1.3rem/1.2 Arimo,Arial,sans-serif;color:var(--ink)}
+      html body .ax{padding:18px 16px 0}
+      html body h1.ax-title{font-size:1.75rem}
+      html body .ax .ax-text p{font-size:1.15rem}
+    }
+  </style>
 </head>
 <body>
 
@@ -126,7 +146,7 @@
   <div class="sp-top">
     <div class="in">
       <button type="button" class="sp-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <a class="sp-brand" href="/">David<span>gistmedia</span></a>
+      <a class="sp-brand" href="/">David <span>Gist Media</span></a>
       <span class="sp-spacer"></span><a class="sp-desk-link" href="live.html"><i class="dot"></i>Watch</a><a class="sp-desk-link" href="podcasts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
       <button type="button" class="sp-btn" id="theme-toggle-btn" aria-label="Switch between light and dark"><span id="theme-icon" style="display:grid;place-items:center"></span></button>
     </div>
@@ -241,7 +261,5 @@
     }
   </script>
   <script src="js/notifications.js?v=1"></script>
-  <!-- News templates (chosen in Admin) -->
-  <script src="js/dgm-templates.js?v=1"></script>
 </body>
 </html>
