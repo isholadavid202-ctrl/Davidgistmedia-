@@ -113,6 +113,7 @@
         <a href="#videos-card">Videos</a>
         <a href="#subs-card">Newsletter</a>
         <a href="#design-card">Design</a>
+        <a href="#blocks-card">Homepage blocks</a>
         <a href="#comments-card">Comments</a>
         <a href="index.html" target="_blank" rel="noopener">View site &#8599;</a>
         <a href="#" id="dgm-pw">Change password</a>
@@ -184,7 +185,7 @@
             <option value="Explainer">Explainer</option>
             <option value="Interactive">Interactive</option>
           </select>
-          <small class="dgm-hint">Choose "Developing" to put this story in the DEVELOPING box on the homepage.</small>
+          <small class="dgm-hint">Developing: the Developing list. Explainer: the tap-through story card. Analysis: the Analysis block near the bottom. Interactive: the tall picture card. A gallery is any story with two or more pictures.</small>
 
           <!-- Sport: appears when the category is Sports. It adds the sport's tag for you, so the story shows under that sport on the Sport page. -->
           <div id="sport-pick" style="display:none">
@@ -421,6 +422,24 @@
           <button class="primary" type="submit" id="dsg-save" style="margin-top:18px">Save design</button>
           <button type="button" class="primary" id="dsg-reset" style="background:#eee;color:#111;margin-top:8px">Reset to the original design</button>
           <p class="admin-status" id="dsg-status"></p>
+        </form>
+      </div>
+
+      <div class="admin-card" id="blocks-card">
+        <h2>Phone homepage blocks</h2>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px">Tick the blocks you want on the homepage, then tap Save.</p>
+        <form id="blocks-form">
+          <div class="dsg-checks">
+            <label><input type="checkbox" data-block="shorts" checked> Shorts row (videos of type Short video)</label>
+            <label><input type="checkbox" data-block="gallery" checked> Photo gallery</label>
+            <label><input type="checkbox" data-block="story" checked> Story card (Explainer)</label>
+            <label><input type="checkbox" data-block="analysis" checked> Analysis block</label>
+            <label><input type="checkbox" data-block="tall" checked> Tall picture card</label>
+            <label><input type="checkbox" data-block="plain" checked> Headline and picture block</label>
+            <label><input type="checkbox" data-block="missed"> "In case you missed it" (black section)</label>
+          </div>
+          <button class="primary" type="submit" style="margin-top:14px">Save homepage blocks</button>
+          <p class="admin-status" id="blocks-status"></p>
         </form>
       </div>
 
@@ -1478,6 +1497,43 @@
           if (event === "SIGNED_OUT") loaded = false;
           else if (session) loadDesign();
         }, 0);
+      });
+    })();
+  </script>
+
+  <!-- Phone homepage blocks: load and save the switches -->
+  <script>
+    (function () {
+      var sb = typeof supabaseClient !== "undefined" ? supabaseClient : null;
+      var form = document.getElementById("blocks-form"), st = document.getElementById("blocks-status");
+      if (!sb || !form) return;
+      var boxes = [].slice.call(form.querySelectorAll("input[data-block]"));
+      function say(t, ok) { st.textContent = t; st.style.color = ok ? "#1a7f37" : "#b00020"; }
+      async function load(session) {
+        if (!session) return;
+        try {
+          var r = await sb.from("settings").select("value").eq("key", "home_blocks").maybeSingle();
+          var c = JSON.parse((r.data && r.data.value) || "{}");
+          boxes.forEach(function (b) { var v = c[b.getAttribute("data-block")]; if (typeof v === "boolean") b.checked = v; });
+        } catch (e) {}
+      }
+      sb.auth.getSession().then(function (r) { load(r.data && r.data.session); });
+      sb.auth.onAuthStateChange(function (ev, session) { if (ev === "SIGNED_IN") setTimeout(function () { load(session); }, 0); });
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var c = {};
+        boxes.forEach(function (b) { c[b.getAttribute("data-block")] = b.checked; });
+        say("Saving...", true);
+        try {
+          var value = JSON.stringify(c);
+          var u = await sb.from("settings").update({ value: value }).eq("key", "home_blocks").select();
+          if (u.error) throw u.error;
+          if (!u.data || !u.data.length) {
+            var i = await sb.from("settings").insert({ key: "home_blocks", value: value });
+            if (i.error) throw i.error;
+          }
+          say("Saved. Refresh your homepage to see it.", true);
+        } catch (err) { say("Couldn't save: " + ((err && err.message) || "please try again."), false); }
       });
     })();
   </script>
