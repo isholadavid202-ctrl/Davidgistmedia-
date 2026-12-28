@@ -709,6 +709,19 @@ html[data-theme="dark"] {
       html body .missed .head::before{background:#fff}
     }
   </style>
+  <!-- Phone: red story tag, "Across our coverage" and "Catch up" blocks -->
+  <style id="dgm-across">
+    @media (max-width:899px){
+      html body .cnp:not(.end) .cnp-main .kick{display:block;background:none;padding:0;color:var(--red);font:700 .9rem Arimo,Arial,sans-serif;text-transform:none;letter-spacing:0}
+      html body .dev + .cnp, html body .dev + .adb + .cnp{margin:0 -16px;padding-left:16px;padding-right:16px;border-top:8px solid var(--card)}
+      html body .ac{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+      html body .ac:first-of-type{border-top:0;padding-top:0}
+      html body .ac-i{flex:0 0 29%}
+      html body .ac-i img, html body .ac-i .noimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:var(--card)}
+      html body .ac-b{flex:1;min-width:0;font:400 1rem/1.35 Arimo,Arial,sans-serif}
+      html body .ac-b i{display:block;font-style:normal;font-weight:700;font-size:.82rem;margin-bottom:3px}
+    }
+  </style>
 </head>
 <body>
 
@@ -1270,7 +1283,7 @@ html[data-theme="dark"] {
       /* ---------- Phone extras: Shorts, photo gallery, story card ---------- */
       var shorts = [], explain = null, extrasAsked = false;
       /* which blocks are on (set in Admin, "Phone homepage blocks") */
-      var blocks = { shorts: true, gallery: true, story: true, analysis: true, tall: true, plain: true, missed: false };
+      var blocks = { shorts: true, gallery: true, story: true, analysis: true, tall: true, plain: true, across: true, catchup: true, missed: false };
       function useBlocks(text) {
         try { var c = JSON.parse(text || "{}"); Object.keys(blocks).forEach(function (k) { if (typeof c[k] === "boolean") blocks[k] = c[k]; }); } catch (e) {}
       }
@@ -1386,6 +1399,25 @@ html[data-theme="dark"] {
             (videoList(a).length ? '<span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' : '') +
             '</span></a>' + links.map(tl).join("") + '</section>';
         }
+        /* "Across our coverage": four stories, each from a different section where possible */
+        function acrossBlock() {
+          var picks = [], seen = {};
+          pool.forEach(function (a) { if (picks.length < 4 && !seen[a.category]) { seen[a.category] = 1; picks.push(a); } });
+          if (picks.length < 2) return "";
+          pool = pool.filter(function (a) { return picks.indexOf(a) < 0; });
+          return '<section class="cnsec">' + head("Across our coverage") + picks.map(function (a) {
+            return '<a class="ac" ' + href(a) + '><span class="ac-i">' + picture(a, 400) + '</span><span class="ac-b"><i>' +
+              escapeHtml(LABEL[a.category] || "News") + '</i>' + escapeHtml(a.title) + dur(a) + '</span></a>';
+          }).join("") + '</section>';
+        }
+        /* "Catch up": the newest story with a video that is not already higher up */
+        function catchBlock() {
+          var a = pool.filter(function (x) { return videoList(x).length; })[0];
+          if (!a) return "";
+          pool = pool.filter(function (x) { return x !== a; });
+          return '<section class="cnp end"><a class="cnp-main" ' + href(a) + '><h2 class="cnp-h">' + escapeHtml(a.title) + '</h2>' +
+            '<span class="cnp-img">' + picture(a, 900) + '<span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span></a></section>';
+        }
         /* related links come from the same section as the main story, when there are any */
         function related(a, n) {
           var out = [];
@@ -1406,11 +1438,14 @@ html[data-theme="dark"] {
           return a;
         }
         var endA = blocks.analysis && labelled("analysis"), endT = blocks.tall && labelled("interactive");
-        var top = lead0 ? pack(lead0, related(lead0, 1)) : liveMob();
+        var leadLinks = lead0 ? related(lead0, 3) : [];
+        while (lead0 && leadLinks.length < 3 && pool.length) leadLinks.push(pool.shift());
+        var top = lead0 ? pack(lead0, leadLinks) : liveMob();
         top += devBlock(list);
         top += adBlock();
         for (var n = 0; n < 4; n++) {
           if (pool.length) { var m = pool.shift(); top += pack(m, related(m, 2)); }
+          if (n === 2) top += (blocks.across ? acrossBlock() : "") + (blocks.catchup ? catchBlock() : "");
           top += extra[n] || "";
         }
 
