@@ -41,6 +41,14 @@
       "html body :is(.kick,.lvh-cat){color:var(--red)}" +
       "html body :is(.sp-nav a.on){border-bottom-color:" + col + " !important}" +
       "html body .head::before{background:" + col + " !important}";
+    /* the story page (article-view.js) */
+    s += "html body .ax{--ax-body:" + body + "}" +
+      "html body h1.ax-title{font-size:calc(clamp(1.75rem,5vw,2.9rem) * " + z + ") !important;line-height:1.15 !important}" +
+      "html body .ax-text p{font-family:" + body + " !important}" +
+      "html body :is(.ax-unt,.ax-pl a,.ax-h){font-family:" + head + " !important;font-weight:" + w + " !important}";
+    if (t.l === 1) s += "html body :is(.ax-un,.ax-pop,.comment-gate){border:1px solid var(--line) !important;border-radius:12px;padding:12px !important;margin-bottom:12px}";
+    if (t.l === 2) s += "html body .ax-text p{margin-bottom:.8em !important}html body .ax-un{padding-top:8px !important;padding-bottom:8px !important}";
+    if (t.l === 3) s += "@media(max-width:899px){html body .ax-un{display:block !important}html body .ax-un .im{display:block;margin-bottom:8px}html body .ax-un .im img{aspect-ratio:16/9 !important}}";
     if (t.l === 1) s += "html body :is(.pic,.item,.rw,.big,.topstory,.tl){border:1px solid var(--line) !important;border-radius:12px;padding:12px !important;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)}" +
       "html body :is(img){border-radius:8px}";
     if (t.l === 2) s += "html body :is(.pic,.item,.rw,.tl){padding-top:10px !important;padding-bottom:10px !important}" +
