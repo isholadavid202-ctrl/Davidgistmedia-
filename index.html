@@ -692,6 +692,23 @@ html[data-theme="dark"] {
       html body .stc-foot a{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:8px 14px;font:700 .85rem Arimo,Arial,sans-serif}
     }
   </style>
+  <!-- Phone: the closing blocks at the bottom of the homepage -->
+  <style id="dgm-end-blocks">
+    @media (max-width:899px){
+      html body .cnp.end{margin:0 -16px;padding:22px 16px 20px;border-top:8px solid var(--card)}
+      html body .cnp.end .kick{font-family:Arimo,Arial,sans-serif;font-size:.9rem;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);background:none;padding:0}
+      html body .tall{display:block;position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:#222;color:#fff}
+      html body .tall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      html body .tall::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.45) 30%,rgba(0,0,0,0) 55%)}
+      html body .tall-t{position:absolute;z-index:1;left:20px;right:20px;bottom:22px}
+      html body .tall-t i{display:inline-block;font:700 .85rem Arimo,Arial,sans-serif;background:#fff;color:#111;border-radius:999px;padding:5px 9px;margin-bottom:12px}
+      html body .tall-t b{display:block;font:700 1.15rem/1.3 Arimo,Arial,sans-serif}
+      html body .tall-t span{display:block;margin-top:8px;font:400 .9rem/1.4 'Noto Serif',Georgia,serif}
+      html body .cnp.missed{background:#0c0c0c;color:#fff;border-top:0;padding-top:30px;margin-bottom:-8px}
+      html body .missed .head h2{font-family:Arimo,Arial,sans-serif;font-size:.95rem;color:#fff}
+      html body .missed .head::before{background:#fff}
+    }
+  </style>
 </head>
 <body>
 
@@ -1374,6 +1391,13 @@ html[data-theme="dark"] {
         var gal = pool.filter(function (a) { return leadPictures(a).length > 1; })[0];
         if (gal) drop(gal);
         var extra = [shortsBlock(), galleryBlock(gal), storyCard(explain)];
+        /* stories you label Analysis or Interactive are kept for the end of the page */
+        function labelled(name) {
+          var a = pool.filter(function (x) { return String(x.label || "").trim().toLowerCase() === name; })[0];
+          if (a) drop(a);
+          return a;
+        }
+        var endA = labelled("analysis"), endT = labelled("interactive");
         var top = lead0 ? pack(lead0, related(lead0, 1)) : liveMob();
         top += devBlock(list);
         top += adBlock();
@@ -1389,7 +1413,29 @@ html[data-theme="dark"] {
           var items = pool.filter(function (a) { return a.category === c[0]; }).slice(0, 3);
           if (!items.length) return;
           rest += '<section class="cnsec">' + head(c[1], sectionLink(c[0]), "More " + escapeHtml(c[1]) + " &rsaquo;") + items.map(rw).join("") + '</section>';
+          items.forEach(drop);
         });
+
+        /* The end of the page: Analysis, tall picture card, headline and picture, In case you missed it */
+        function next() { return pool.shift(); }
+        function simple(a, label) {
+          return '<a class="cnp-main" ' + href(a) + '>' + (label ? '<span class="kick">' + escapeHtml(label) + '</span>' : '') +
+            '<h2 class="cnp-h">' + escapeHtml(a.title) + '</h2><span class="cnp-img">' + picture(a, 900) + '</span></a>';
+        }
+        endA = endA || next();
+        if (endA) rest += '<section class="cnp end">' + simple(endA, hasLabel(endA) ? kickerOf(endA) : "") + '</section>';
+        endT = endT || pool.filter(function (a) { return a.image_url; })[0];
+        if (endT) {
+          drop(endT);
+          rest += '<section class="cnp end"><a class="tall" ' + href(endT) + '>' + picture(endT, 900) + '<span class="tall-t">' +
+            (hasLabel(endT) ? '<i>' + escapeHtml(kickerOf(endT)) + '</i>' : '') + '<b>' + escapeHtml(endT.title) + '</b>' +
+            (endT.excerpt ? '<span>' + escapeHtml(endT.excerpt) + '</span>' : '') + '</span></a></section>';
+        }
+        var plain = next();
+        if (plain) rest += '<section class="cnp end">' + simple(plain, "") + '</section>';
+        /* the most liked story that has not appeared higher up */
+        var missed = pool.slice().sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); })[0];
+        if (missed) rest += '<section class="cnp end missed">' + head("In case you missed it") + simple(missed, "") + '</section>';
         return { top: top, rest: rest };
       }
 
