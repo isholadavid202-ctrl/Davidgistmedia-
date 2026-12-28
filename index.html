@@ -709,13 +709,6 @@ html[data-theme="dark"] {
       html body .missed .head::before{background:#fff}
     }
   </style>
-  <!-- The newsletter box in light colours instead of black -->
-  <style id="dgm-light-news">
-    html:not([data-theme="dark"]) body .dg-light-box{background:#f4f4f4 !important;color:#111 !important}
-    html:not([data-theme="dark"]) body .dg-light-box :is(h1,h2,h3,h4,p,span,small,label){color:#111 !important;background:transparent !important}
-    html:not([data-theme="dark"]) body .dg-light-box input{background:#fff !important;color:#111 !important;border:1px solid #ccc !important}
-    html:not([data-theme="dark"]) body .dg-light-box button{background:#c8102e !important;color:#fff !important;border:0 !important}
-  </style>
 </head>
 <body>
 
@@ -1859,22 +1852,5 @@ html[data-theme="dark"] {
   <script src="mini-player.js"></script>
   <script src="media-tiles.js"></script>
   <script src="js/notifications.js?v=1"></script>
-  <script>
-    /* finds the "Never Miss a Story" box (drawn by another script) and marks it to be light */
-    (function () {
-      function mark() {
-        var h = [].slice.call(document.querySelectorAll("h1,h2,h3,h4")).filter(function (x) { return /never miss a story/i.test(x.textContent); })[0];
-        if (!h) return false;
-        for (var el = h.parentElement; el && el !== document.body; el = el.parentElement) {
-          var c = getComputedStyle(el), m = c.backgroundColor.match(/[\d.]+/g);
-          var dark = m && (m.length < 4 || +m[3] > 0) && +m[0] + +m[1] + +m[2] < 150;
-          if (dark || /gradient/.test(c.backgroundImage)) { el.classList.add("dg-light-box"); return true; }
-        }
-        return false;
-      }
-      var tries = 0;
-      (function loop() { if (!mark() && ++tries < 40) setTimeout(loop, 500); })();
-    })();
-  </script>
 </body>
 </html>
