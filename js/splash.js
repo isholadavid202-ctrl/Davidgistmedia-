@@ -1,6 +1,9 @@
 /* DGM opening animation. Save as js/splash.js (replaces the old splash). */
 (function () {
   var NAME = "DAVID GIST MEDIA", TAGLINE = "News \u2022 Stories \u2022 Live";
+  /* Installed app only: skip in a normal browser tab */
+  var inApp = window.navigator.standalone === true || (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches));
+  if (!inApp) return;
   try { if (sessionStorage.getItem("dgmSplash")) return; sessionStorage.setItem("dgmSplash", "1"); } catch (e) {}
   var el = document.createElement("div");
   el.id = "dgm-splash";
