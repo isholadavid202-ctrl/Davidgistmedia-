@@ -31,5 +31,5 @@
   function close() { el.style.opacity = "0"; setTimeout(function () { el.remove(); }, 460); }
   el.onclick = close;
   document.body.appendChild(el);
-  setTimeout(close, 3200);
+  setTimeout(close, 5500);
 })();
