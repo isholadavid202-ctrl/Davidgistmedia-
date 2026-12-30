@@ -870,16 +870,11 @@ html[data-theme="dark"] {
       var query = "";
       var CACHE_KEY = "dg_home_cache_v5";
 
-      function ncLead(a) {
-  var name = a.author || "Davidgistmedia";
-  return '<a class="nc-big nc-lead" ' + href(a) + '>' + ncImg(a, 1200) +
-    '<h2>' + escapeHtml(a.title) + '</h2>' +
-    (a.excerpt ? '<span class="nc-sum">' + escapeHtml(a.excerpt) + '</span>' : '') +
-    '<span class="nc-when" style="flex-wrap:wrap">' +
-    '<span>' + escapeHtml(name) + badgeFor(name) + '</span><i></i>' +
-    '<span>' + timeAgo(a.published_at) + '</span><i></i>' +
-    '<span>' + escapeHtml(LABEL[a.category] || a.category || "News") + '</span></span></a>';
-}
+            function href(a) { return 'href="article.html?slug=' + encodeURIComponent(a.slug) + '"'; }
+      function kickerOf(a) {
+        var l = String(a.label == null ? "" : a.label).trim();
+        return l || LABEL[a.category] || a.category || "News";
+      }
       function by(a) { return escapeHtml(a.author || "Davidgistmedia") + " &middot; " + timeAgo(a.published_at); }
       function sectionLink(key) { return key === "sports" ? "sport.html" : key === "yoruba" ? "yoruba.html" : "#" + key; }
 
@@ -1281,9 +1276,15 @@ html[data-theme="dark"] {
         if (hasLabel(a)) bits.unshift('<b>' + escapeHtml(a.label) + '</b>');
         return '<span class="nc-meta">' + bits.filter(Boolean).join(" &middot; ") + '</span>';
       }
-      function ncLead(a) {
-        return '<a class="nc-big nc-lead" ' + href(a) + '>' + ncImg(a, 1200) + '<h2>' + escapeHtml(a.title) + '</h2>' +
-          (a.excerpt ? '<span class="nc-sum">' + escapeHtml(a.excerpt) + '</span>' : '') + ncMeta(a) + '</a>';
+            function ncLead(a) {
+        var name = a.author || "Davidgistmedia";
+        return '<a class="nc-big nc-lead" ' + href(a) + '>' + ncImg(a, 1200) +
+          '<h2>' + escapeHtml(a.title) + '</h2>' +
+          (a.excerpt ? '<span class="nc-sum">' + escapeHtml(a.excerpt) + '</span>' : '') +
+          '<span class="nc-when" style="flex-wrap:wrap">' +
+          '<span>' + escapeHtml(name) + badgeFor(name) + '</span><i></i>' +
+          '<span>' + timeAgo(a.published_at) + '</span><i></i>' +
+          '<span>' + escapeHtml(LABEL[a.category] || a.category || "News") + '</span></span></a>';
       }
       function ncBig(a) { return '<a class="nc-big" ' + href(a) + '>' + ncImg(a, 900) + '<h3>' + escapeHtml(a.title) + '</h3>' + ncMeta(a) + '</a>'; }
       function ncRow(a) { return '<a class="nc-row" ' + href(a) + '>' + ncImg(a, 400) + '<span class="nc-body"><h3>' + escapeHtml(a.title) + '</h3>' + ncMeta(a) + '</span></a>'; }
