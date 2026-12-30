@@ -687,7 +687,7 @@
   </script>
 
   <script src="js/media-upload.js?v=1"></script>
-  <script src="js/admin.js?v=2"></script>
+  <script src="js/admin.js?v=3"></script>
 
   <!-- Video posting and editing (works on its own, does not change admin.js) -->
   <script>
@@ -962,7 +962,8 @@
       }
 
       cat.addEventListener("change", function () {
-        if (cat.value !== "sports") { sel.value = ""; apply(); }
+        if (cat.value !== "sports" && lastCat === "sports") { sel.value = ""; apply(); }
+        lastCat = cat.value;
         refresh();
         if (cat.value === "sports") { sel.value = currentSport(); }
       });
@@ -1013,7 +1014,8 @@
         sel.value = on ? currentKind() : "";
       }
       cat.addEventListener("change", function () {
-        if (cat.value !== "yoruba") { sel.value = ""; apply(); }
+        if (cat.value !== "yoruba" && lastCat === "yoruba") { sel.value = ""; apply(); }
+        lastCat = cat.value;
         refresh();
       });
       sel.addEventListener("change", apply);
