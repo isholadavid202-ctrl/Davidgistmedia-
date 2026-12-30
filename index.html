@@ -585,7 +585,7 @@ html[data-theme="dark"] {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&display=swap">
   <style id="dgm-look">
     :root{--nc-red:#c20f18;--nc-serif:"Noto Serif",Georgia,"Times New Roman",serif}
-    html body .sp-util,html body #search-btn,html body .sp-desk-link,html body .sp-spacer{display:none}
+    html body .sp-util,html body .sp-desk-link,html body .sp-spacer{display:none}
 
     /* red masthead */
     html body .sp-top{background:var(--nc-red);color:#fff}
@@ -597,6 +597,7 @@ html[data-theme="dark"] {
     html body #menu-btn{left:8px}
     html body .sp-top #menu-btn{color:#fff}
     html body #theme-toggle-btn{right:8px}
+    html body #search-btn{right:46px}
 
     html body .sp-brand{white-space:normal}
     .nc-logo{display:block;box-sizing:content-box;width:150px;height:auto;margin:0 auto;padding:7px 9px;background:#fff;border-radius:6px}
@@ -674,6 +675,35 @@ html[data-theme="dark"] {
     html:root body div.sp-top div.in{background:transparent !important}
     html:root body div.sp-top .nc-tag,html:root body div.sp-top .sp-btn{color:#fff !important}
   </style>
+  <style id="dgm-menu">
+    /* search button on the left, beside the menu button; logo stays in the middle */
+    html:root body div.sp-top #search-btn{left:46px;right:auto}
+    html body .sp-top #menu-btn,html body .sp-top #search-btn,html body .sp-top #theme-toggle-btn{width:36px;height:36px;margin:0}
+    html body #theme-icon,html body #theme-icon svg{display:block;line-height:0}
+
+    /* the menu that opens from the menu button */
+    html:root body div.sp-drawer{position:fixed;inset:0;z-index:200;overflow-y:auto;border:0;background:var(--bg);color:var(--ink)}
+    html:root body div.sp-drawer div.in{display:block;max-width:640px;margin:0 auto;padding:0 0 40px}
+    html:root body .sp-drawer .dr-top{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:#c20f18}
+    html:root body .sp-drawer .dr-x{display:grid;place-items:center;padding:4px;border:0;background:transparent;color:#fff;cursor:pointer}
+    html body .sp-drawer .dr-top a{display:block;padding:0;border:0}
+    html body .sp-drawer .dr-top .nc-logo{width:96px}
+    html body .sp-drawer .dr-search{display:flex;margin:14px 14px 6px;border:1px solid var(--line);border-radius:3px}
+    html body .sp-drawer .dr-search input{flex:1;min-width:0;border:0;padding:12px 14px;font:inherit;background:transparent;color:var(--ink)}
+    html body .sp-drawer .dr-search button{border:0;background:transparent;color:var(--ink);padding:0 14px}
+    html:root body .sp-drawer a.dr-l,html:root body .sp-drawer a.dr-big{display:block;padding:13px 16px;border:0;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:700;text-transform:uppercase;color:var(--ink)}
+    html:root body .sp-drawer a.dr-big{color:var(--red)}
+    html body .sp-drawer .dr-sep{height:8px;margin:0;background:var(--card)}
+    html:root body .sp-drawer .dr-small a.dr-l{font-weight:500;text-transform:none;color:var(--muted)}
+    body:has(#drawer:not([hidden])){overflow:hidden}
+  </style>
+  <style id="dgm-menu-top">
+    /* top of the menu arranged like the homepage header: logo in the middle, slogan under it */
+    html:root body .sp-drawer .dr-top{position:relative;display:block;padding:9px 8px 7px;text-align:center}
+    html:root body .sp-drawer .dr-x{position:absolute;left:8px;top:9px;width:36px;height:36px}
+    html body .sp-drawer .dr-top .nc-logo{margin:0 auto}
+    .sp-drawer .dr-top a::after{content:"Your source for breaking news and entertainment news";display:block;margin-top:5px;font-size:clamp(.6rem,2.9vw,.72rem);font-weight:500;color:#fff;white-space:nowrap}
+  </style>
 </head>
 <body>
 
@@ -708,7 +738,7 @@ html[data-theme="dark"] {
     <div class="in" id="sp-nav"></div>
   </nav>
 
-  <div class="sp-search" id="search-bar">
+  <div class="sp-search" id="search-bar" hidden>
     <form id="search-form">
       <input type="text" id="search-input" placeholder="Search David Gist Media" aria-label="Search David Gist Media">
       <button type="submit">Search</button>
@@ -1499,6 +1529,7 @@ html[data-theme="dark"] {
         bar.hidden = !bar.hidden;
         this.setAttribute("aria-expanded", String(!bar.hidden));
         if (!bar.hidden) $("search-input").focus();
+        else if (query) { query = ""; $("search-input").value = ""; show(); }
       });
       $("search-form").addEventListener("submit", function (e) { e.preventDefault(); query = $("search-input").value; show(); });
       $("search-input").addEventListener("input", function (e) { query = e.target.value; show(); });
@@ -1512,7 +1543,7 @@ html[data-theme="dark"] {
         }).join("");
         $("drawer-in").innerHTML =
           '<div class="dr-top"><button type="button" class="dr-x" id="drawer-close" aria-label="Close menu">' + XI + '</button>' +
-          '<a class="dr-logo" href="/">David<span> Gist Media</span></a></div>' +
+          '<a href="/"><img class="nc-logo" src="' + document.querySelector(".sp-top .nc-logo").src + '" alt="David Gist Media"></a></div>' +
           '<form class="dr-search" id="drawer-search"><input type="text" id="drawer-q" placeholder="Search David Gist Media..." aria-label="Search">' +
           '<button type="submit" aria-label="Search">' + SI + '</button></form>' +
           '<a class="dr-big" id="drawer-account" href="profile.html">Sign in</a>' +
@@ -1626,7 +1657,7 @@ html[data-theme="dark"] {
         show();
       }
       var startQuery = new URLSearchParams(location.search).get("q");
-      if (startQuery) { query = startQuery; $("search-input").value = startQuery; }
+      if (startQuery) { query = startQuery; $("search-input").value = startQuery; $("search-bar").hidden = false; $("search-btn").setAttribute("aria-expanded", "true"); }
       renderNav("home");
       load();
       loadLive();
