@@ -220,9 +220,9 @@ async function loadCommentsAdmin() {
 
 async function deleteComment(id) {
   if (!confirm("Delete this comment? This can't be undone.")) return;
-  const { error } = await supabaseClient.from("comments").delete().eq("id", id);
-  if (error) {
-    alert(error.message);
+  const { data, error } = await supabaseClient.from("comments").delete().eq("id", id).select("id");
+  if (error || !data || !data.length) {
+    alert(error ? error.message : "The comment was not deleted. Log in again, or check that this account is allowed to delete.");
     return;
   }
   loadCommentsAdmin();
@@ -248,10 +248,12 @@ document.getElementById("live-form").addEventListener("submit", async (e) => {
   status.textContent = "Saving...";
   status.className = "admin-status";
 
-  const { error } = await supabaseClient
-    .from("settings")
-    .update({ value })
-    .eq("key", "live_stream_url");
+  /* Update the row; if it doesn't exist yet, create it */
+  const res = await supabaseClient.from("settings").update({ value }).eq("key", "live_stream_url").select();
+  let error = res.error;
+  if (!error && (!res.data || res.data.length === 0)) {
+    error = (await supabaseClient.from("settings").insert({ key: "live_stream_url", value })).error;
+  }
 
   btn.disabled = false;
 
@@ -357,6 +359,7 @@ cancelEditBtn.addEventListener("click", resetForm);
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (saveBtn.disabled) return; /* stops Ctrl+S publishing the same story twice */
 
   if (window.DGMedia && DGMedia.isBusy()) {
     saveStatus.textContent = "Please wait until the uploads finish, then publish.";
@@ -400,7 +403,10 @@ form.addEventListener("submit", async (e) => {
   let result;
   if (id) {
     payload.updated_at = new Date().toISOString();
-    result = await supabaseClient.from("articles").update(payload).eq("id", id);
+    result = await supabaseClient.from("articles").update(payload).eq("id", id).select("id");
+    if (!result.error && (!result.data || !result.data.length)) {
+      result.error = { message: "Nothing was saved. Log in again, or check that this account is allowed to edit stories." };
+    }
   } else {
     payload.slug = await uniqueSlug(slugify(title));
     result = await supabaseClient.from("articles").insert(payload);
@@ -471,7 +477,7 @@ async function loadAdminList() {
 }
 
 function editArticle(id, list) {
-  const a = list.find((x) => x.id === id);
+  const a = list.find((x) => String(x.id) === String(id));
   if (!a) return;
   document.getElementById("article-id").value = a.id;
   document.getElementById("title").value = a.title;
@@ -492,9 +498,9 @@ function editArticle(id, list) {
 
 async function deleteArticle(id) {
   if (!confirm("Delete this story? This can't be undone.")) return;
-  const { error } = await supabaseClient.from("articles").delete().eq("id", id);
-  if (error) {
-    alert(error.message);
+  const { data, error } = await supabaseClient.from("articles").delete().eq("id", id).select("id");
+  if (error || !data || !data.length) {
+    alert(error ? error.message : "The story was not deleted. Log in again, or check that this account is allowed to delete.");
     return;
   }
   loadAdminList();
