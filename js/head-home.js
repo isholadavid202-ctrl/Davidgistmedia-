@@ -60,7 +60,8 @@
   font.href = "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Serif:wght@700&display=swap";
   document.head.appendChild(font);
   var style = document.createElement("style");
-  style.textContent = css;
+  style.textContent = css + "html:not(.dg-ready) .sp-brand,html:not(.dg-ready) .sp-nav a{visibility:hidden}";
+  document.head.appendChild(style);
 
   var KEY = "dg_logo_v1", TAG = "Your source for breaking news and entertainment news";
   function saved() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
@@ -82,7 +83,8 @@
   }
 
   function build() {
-    document.head.appendChild(style); /* added last so it wins over the page's own styles */
+    if (done) return;
+    done = true;
     var page = location.pathname.split("/").pop().replace(".html", "");
     if (page === "podcast") page = "podcasts";
     var cats = [["nigeria","Nigeria"],["africa","Africa"],["politics","Politics"],["business","Business"],["markets","Markets"],["health","Health"],["opinion","Opinion"],["entertainment","Entertainment"],["technology","Technology"],["science","Science"],["climate","Climate"],["education","Education"],["fashion","Fashion"],["travel","Travel"],["europe","Europe"],["world","World"],["local","Local News"]];
@@ -112,9 +114,17 @@
       });
     }
     paint(saved());
+    document.documentElement.classList.add("dg-ready");
     getLogo();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  /* swap the header as soon as it has been read, without waiting for the rest of the page */
+  var done = false;
+  function ready() { var n = document.querySelector(".sp-nav"); return n && n.nextElementSibling; }
+  if (document.readyState !== "loading" || ready()) build();
+  else {
+    var watch = new MutationObserver(function () { if (ready()) { watch.disconnect(); build(); } });
+    watch.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", function () { watch.disconnect(); build(); });
+  }
   window.addEventListener("load", function () { paint(saved()); });
 })();
