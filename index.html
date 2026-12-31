@@ -704,6 +704,19 @@ html[data-theme="dark"] {
     html body .sp-drawer .dr-top .nc-logo{margin:0 auto}
     .sp-drawer .dr-top a::after{content:"Your source for breaking news and entertainment news";display:block;margin-top:5px;font-size:clamp(.6rem,2.9vw,.72rem);font-weight:500;color:#fff;white-space:nowrap}
   </style>
+  <style id="dgm-lead">
+  @import url("https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&display=swap");
+  html body main .nc-lead h2,
+  html body main .nc-big h3,
+  html body main .nc-row h3{font-family:"Noto Serif",Georgia,serif;font-weight:500;line-height:1.25;color:var(--ink)}
+  html body main .nc-lead h2{font-size:1.45rem}
+  html body main .nc-big h3{font-size:1.15rem}
+  html body main .nc-row h3{font-size:1rem}
+  @media (max-width:899px){
+    html body main .nc-lead .nc-img{margin:0 -14px}
+    html body main .nc-lead:first-child .nc-img{margin-top:-24px}
+  }
+</style>
 </head>
 <body>
 
@@ -1714,17 +1727,7 @@ html[data-theme="dark"] {
   <script src="mini-player.js"></script>
   <script src="media-tiles.js"></script>
   <script src="js/notifications.js?v=1"></script>
-  <style>
-  @import url("https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&display=swap");
-  html body main .nc-lead h2{margin-top:16px;font-family:"Noto Serif",Georgia,serif;font-size:1.45rem;font-weight:500;line-height:1.22;color:var(--ink)}
-  html body main .nc-lead .nc-sum{font-family:"Noto Serif",Georgia,serif;font-size:.95rem;line-height:1.45}
-  .nc-when{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.82rem;color:var(--muted)}
-  .nc-when i{width:1px;height:18px;background:var(--muted)}
-  @media (max-width:899px){
-    html body main .nc-lead .nc-img{margin:0 -14px}
-    html body main .nc-lead:first-child .nc-img{margin-top:-24px}
-  }
-</style>
+  
 
 </body>
 </html>
