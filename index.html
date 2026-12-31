@@ -1725,23 +1725,6 @@ html[data-theme="dark"] {
     html body main .nc-lead:first-child .nc-img{margin-top:-24px}
   }
 </style>
-<script>
-(function () {
-  var box = document.getElementById("hero-section");
-  function fix() {
-    var meta = box.querySelector(".nc-lead .nc-meta");
-    if (!meta) return;
-    var parts = meta.textContent.split("·").map(function (t) { return t.trim(); });
-    var date = parts.pop();
-    var section = parts.length > 2 ? parts[1] : parts[0];
-    meta.className = "nc-when";
-    meta.innerHTML = "<span></span><i></i><span></span>";
-    meta.firstChild.textContent = date;
-    meta.lastChild.textContent = section;
-  }
-  new MutationObserver(fix).observe(box, { childList: true });
-  fix();
-})();
-</script>
+
 </body>
 </html>
