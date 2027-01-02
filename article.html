@@ -506,5 +506,40 @@
       if (!bar.hidden) bar.querySelector("input").focus();
     });
   </script>
+  <style>
+  #dg-latest{display:none}
+  @media (min-width:900px){
+    #dg-wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;max-width:1200px;margin:0 auto;padding:0 24px;align-items:start}
+    html body #dg-wrap main.ax{max-width:none;min-width:0;margin:0;padding:24px 0}
+    html body div.sp-nav .in{max-width:1200px;flex-wrap:wrap;justify-content:center}
+    html body div.sp-nav a{padding:10px 11px 8px;font-size:.8rem}
+    html:root body #article-root .ax-title{font-size:2.3rem !important;line-height:1.2 !important}
+    #dg-latest{display:block;padding-top:24px}
+    #dg-latest h2{font-size:.88rem;text-transform:uppercase;border-bottom:3px solid #c20f18;padding-bottom:8px}
+    #dg-latest a{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font:700 .95rem/1.35 "Noto Serif",Georgia,serif}
+    #dg-latest img{flex:0 0 90px;width:90px;height:60px;object-fit:cover}
+  }
+</style>
+<script>
+(async function () {
+  if (typeof supabaseClient === "undefined" || window.innerWidth < 900) return;
+  var main = document.getElementById("article-root");
+  var wrap = document.createElement("div"), side = document.createElement("aside");
+  wrap.id = "dg-wrap";
+  side.id = "dg-latest";
+  main.parentNode.insertBefore(wrap, main);
+  wrap.appendChild(main);
+  wrap.appendChild(side);
+  var slug = new URLSearchParams(location.search).get("slug");
+  var r = await supabaseClient.from("articles").select("slug,title,image_url")
+    .not("category", "in", "(sports,yoruba)").order("published_at", { ascending: false }).limit(9);
+  if (!r.data) return;
+  side.innerHTML = "<h2>Latest News</h2>" + r.data.filter(function (a) { return a.slug !== slug; }).map(function (a) {
+    return '<a href="article.html?slug=' + encodeURIComponent(a.slug) + '">' +
+      (a.image_url ? '<img src="' + escapeHtml(a.image_url) + '" alt="" loading="lazy">' : "") +
+      "<span>" + escapeHtml(a.title) + "</span></a>";
+  }).join("");
+})();
+</script>
 </body>
 </html>
