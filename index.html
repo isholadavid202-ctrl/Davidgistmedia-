@@ -717,6 +717,38 @@ html[data-theme="dark"] {
     html body main .nc-lead:first-child .nc-img{margin-top:-24px}
   }
 </style>
+  <style id="dgm-desktop">
+@media (min-width:900px){
+  /* date and sign-in bar */
+  html body div.sp-util{display:block}
+  html body div.sp-util .in,
+  html body div.sp-nav .in,
+  html body main{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+  /* section menu */
+  html body div.sp-nav{box-shadow:0 2px 8px rgba(0,0,0,.2);border-bottom:4px solid #c20f18}
+  html body div.sp-nav .in{flex-wrap:wrap;justify-content:center;overflow:visible}
+  html body div.sp-nav a{padding:10px 11px 8px;font-size:.8rem}
+
+  /* lead story on the left, Most Recent on the right */
+  html body #hero-section:not(:has(.sp-page,.sp-empty,.gm)){
+    display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+    grid-template-rows:repeat(7,auto) 1fr;column-gap:30px;align-content:start}
+  html body #hero-section:not(:has(.sp-page)) > *{grid-column:2;min-width:0}
+  html body #hero-section:not(:has(.sp-page)) > .nc-lead,
+  html body #hero-section:not(:has(.sp-page)) > .lvh{grid-column:1;grid-row:1 / span 8;align-self:start}
+  html body main #hero-section .nc-lead h2{font-size:2.1rem;line-height:1.2}
+  html body #hero-section:not(:has(.sp-page)) > .nc-head{margin-top:0}
+  html body #hero-section .nc-row{padding:10px 0}
+  html body #hero-section .nc-row .nc-img{flex-basis:34%}
+  html body main #hero-section .nc-row h3{font-size:.95rem}
+  html body #hero-section .nc-row .nc-meta{font-size:.72rem}
+
+  /* sections in three columns */
+  html body .nc-secs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--line);margin-top:28px}
+  html body main .nc-secs h3{font-size:1.1rem}
+}
+</style>
 </head>
 <body>
 
